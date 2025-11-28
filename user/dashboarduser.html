@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dasbor Pengguna - Santri Hub</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Memuat Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* Default background */
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Ukuran spesifik untuk kalender */
+      .calendar-container {
+        max-width: 400px;
+      }
+      /* Kustomisasi Chart.js Tooltip */
+      .chartjs-tooltip {
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+        font-family: "Inter", sans-serif;
+      }
+      /* Style untuk Tab Monitor yang aktif */
+      .monitor-tab-active {
+        border-bottom-color: #14b8a6; /* teal-500 */
+        color: #0f766e; /* teal-700 */
+      }
+      .dark .monitor-tab-active {
+        border-bottom-color: #2dd4bf; /* teal-400 */
+        color: #2dd4bf; /* teal-400 */
+      }
+      /* Style untuk Tab Monitor yang tidak aktif */
+      .monitor-tab-inactive {
+        border-bottom-color: transparent;
+        color: #6b7280; /* gray-500 */
+      }
+      .monitor-tab-inactive:hover {
+        color: #374151; /* gray-700 */
+        border-bottom-color: #d1d5db; /* gray-300 */
+      }
+      .dark .monitor-tab-inactive:hover {
+        color: #e5e7eb; /* gray-200 */
+        border-bottom-color: #4b5563; /* gray-600 */
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+          <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" onerror="this.src='https://placehold.co/100x100/cccccc/FFFFFF?text=Logo'" />
+        </div>
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+            <a href="donasi.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-hand-holding-heart fa-fw w-5 mr-4"></i>
+              <span>Donasi</span>
+            </a>
+            <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4"></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="../home.html" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Latar belakang overlay untuk mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar / Header -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <!-- Tombol Menu Mobile -->
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <!-- Search bar di Top Bar -->
+              <div class="relative hidden lg:block">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 pointer-events-none">
+                  <i class="fas fa-search text-sm"></i>
+                </span>
+                <input
+                  type="text"
+                  placeholder="Cari beasiswa, event..."
+                  class="w-full pl-9 pr-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+
+              <!-- Ikon Kanan (Notifikasi & Profil) -->
+              <div class="flex items-center space-x-5">
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">4</span>
+                </a>
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski Julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="home.html" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- KONTEN HALAMAN -->
+        <!-- ======================================================= -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-full space-y-8">
+            <!-- 1. Sapaan Pengguna & Progress -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+              <div class="flex flex-col md:flex-row justify-between md:items-center gap-4">
+                <div>
+                  <h2 class="text-2xl font-bold text-gray-800 dark:text-white">Selamat datang, Riski Julianti! 👋</h2>
+                  <p class="text-gray-600 dark:text-gray-300 mt-1">Ayo segera lengkapi profilemu agar kami bisa menyesuaikan rekomendasi <br> kampus, beasiswa, jalur masuk dan event yang tepatt </p>
+                </div>
+                <div class="w-full md:w-1/3">
+                  <div class="flex justify-between mb-1">
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Kelengkapan Profil</span>
+                    <span class="text-sm font-medium text-teal-600 dark:text-teal-400">80%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                    <div class="bg-teal-500 h-2.5 rounded-full transition-all duration-500" style="width: 80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Kartu Statistik Cepat -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <a href="beasiswa.html" class="block bg-white dark:bg-gray-800 rounded-lg shadow p-5 hover:shadow-lg transition-shadow duration-300">
+                <div class="flex items-center space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-teal-100 dark:bg-teal-900 rounded-full">
+                    <i class="fas fa-graduation-cap text-xl text-teal-600 dark:text-teal-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Beasiswa Tersedia</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">128</p>
+                  </div>
+                </div>
+              </a>
+              <a href="eventsaya.html" class="block bg-white dark:bg-gray-800 rounded-lg shadow p-5 hover:shadow-lg transition-shadow duration-300">
+                <div class="flex items-center space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-blue-100 dark:bg-blue-900 rounded-full">
+                    <i class="fas fa-calendar-check text-xl text-blue-600 dark:text-blue-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Event Aktif</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">32</p>
+                  </div>
+                </div>
+              </a>
+              <a href="beasiswa.html#pendaftaran-saya" class="block bg-white dark:bg-gray-800 rounded-lg shadow p-5 hover:shadow-lg transition-shadow duration-300">
+                <div class="flex items-center space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-indigo-100 dark:bg-indigo-900 rounded-full">
+                    <i class="fas fa-file-signature text-xl text-indigo-600 dark:text-indigo-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Sedang Diikuti</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">4</p>
+                  </div>
+                </div>
+              </a>
+              <a href="pesan.html#notifikasi" class="block bg-white dark:bg-gray-800 rounded-lg shadow p-5 hover:shadow-lg transition-shadow duration-300">
+                <div class="flex items-center space-x-4">
+                  <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-red-100 dark:bg-red-900 rounded-full">
+                    <i class="fas fa-bell text-xl text-red-600 dark:text-red-400"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Favorit Saya</p>
+                    <p class="text-2xl font-bold text-gray-800 dark:text-white">4</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- 3. SECTION MONITOR 30 HARI (PENGGANTI REKOMENDASI) -->
+            <!-- ======================================================= -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+              <!-- HEADER SECTION -->
+              <div class="p-6 border-b dark:border-gray-700 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-800 dark:text-white"><i class="fas fa-stopwatch text-teal-500 mr-2"></i>Monitor 30 Hari Mendatang</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Statistik peluang yang akan dibuka atau ditutup dalam bulan ini.</p>
+                </div>
+              </div>
+
+              <!-- ALERT PEMBERITAHUAN PENTING -->
+              <div class="px-6 pt-6">
+                <div class="bg-yellow-50 dark:bg-yellow-900/30 border-l-4 border-yellow-400 p-4 rounded-r-lg flex items-start">
+                  <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-400 text-lg mt-0.5"></i>
+                  </div>
+                  <div class="ml-3">
+                    <h3 class="text-sm font-bold text-yellow-800 dark:text-yellow-200">Perhatian: Peluang Segera Hadir!</h3>
+                    <p class="text-sm text-yellow-700 dark:text-yellow-300 mt-1">
+                      Dalam <span class="font-bold">30 hari lagi</span>, akan ada <strong>2 Beasiswa Besar</strong> yang dibuka, <strong>1 Jalur Masuk PTN</strong> dimulai, dan <strong>3 Event Webinar</strong> akan dilaksanakan. Siapkan berkasmu sekarang!
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TABS NAVIGATION (BARU) -->
+              <div class="border-b border-gray-200 dark:border-gray-700 px-6 mt-4">
+                <nav class="-mb-px flex space-x-8 overflow-x-auto" aria-label="Tabs">
+                  <!-- Tab Beasiswa -->
+                  <button
+                    onclick="switchMonitorTab('beasiswa')"
+                    id="tab-monitor-beasiswa"
+                    class="monitor-tab-active group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap"
+                  >
+                    <i class="fas fa-graduation-cap mr-2 text-lg"></i>
+                    <span>Beasiswa</span>
+                    <span class="ml-2 bg-teal-100 text-teal-600 py-0.5 px-2 rounded-full text-xs dark:bg-teal-900 dark:text-teal-300">2</span>
+                  </button>
+
+                  <!-- Tab Jalur Masuk -->
+                  <button
+                    onclick="switchMonitorTab('jalur')"
+                    id="tab-monitor-jalur"
+                    class="monitor-tab-inactive group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200"
+                  >
+                    <i class="fas fa-university mr-2 text-lg"></i>
+                    <span>Jalur Masuk</span>
+                    <span class="ml-2 bg-gray-100 text-gray-600 py-0.5 px-2 rounded-full text-xs dark:bg-gray-700 dark:text-gray-400">2</span>
+                  </button>
+
+                  <!-- Tab Event -->
+                  <button
+                    onclick="switchMonitorTab('event')"
+                    id="tab-monitor-event"
+                    class="monitor-tab-inactive group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-colors duration-200"
+                  >
+                    <i class="fas fa-calendar-day mr-2 text-lg"></i>
+                    <span>Event</span>
+                    <span class="ml-2 bg-gray-100 text-gray-600 py-0.5 px-2 rounded-full text-xs dark:bg-gray-700 dark:text-gray-400">2</span>
+                  </button>
+                </nav>
+              </div>
+
+              <!-- TAB PANELS -->
+              <div class="p-6 bg-gray-50 dark:bg-gray-900/30 min-h-[200px]">
+                
+                <!-- PANEL 1: BEASISWA (CARDS) -->
+                <div id="panel-monitor-beasiswa" class="monitor-panel grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Card 1 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-red-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-red-600 bg-red-100 rounded-md mb-2 dark:bg-red-900 dark:text-red-200">Segera Tutup</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">Beasiswa Djarum Plus</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Djarum Foundation</p>
+                      </div>
+                      <div class="text-center bg-red-50 dark:bg-red-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-red-600">05</span>
+                         <span class="text-xs text-red-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700 mb-4">
+                        <div class="bg-red-500 h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-teal-600 bg-teal-50 hover:bg-teal-100 rounded-lg dark:bg-gray-700 dark:text-teal-400 dark:hover:bg-gray-600 transition-colors">
+                        Lihat Detail 
+                    </button>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-yellow-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-yellow-600 bg-yellow-100 rounded-md mb-2 dark:bg-yellow-900 dark:text-yellow-200">Segera Buka</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">Beasiswa Unggulan</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Kemdikbud Ristek</p>
+                      </div>
+                      <div class="text-center bg-yellow-50 dark:bg-yellow-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-yellow-600">20</span>
+                         <span class="text-xs text-yellow-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700 mb-4">
+                        <div class="bg-yellow-500 h-2 rounded-full" style="width: 35%"></div>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        Pasang Pengingat
+                    </button>
+                  </div>
+                  
+                  <!-- Footer Link Tab -->
+                  <div class="col-span-1 md:col-span-2 text-center mt-2">
+                      <a href="beasiswa.html" class="text-sm font-medium text-teal-600 hover:text-teal-700 hover:underline dark:text-teal-400">Lihat Kalender Beasiswa Lengkap <i class="fas fa-arrow-right ml-1"></i></a>
+                  </div>
+                </div>
+
+                <!-- PANEL 2: JALUR MASUK (CARDS) -->
+                <div id="panel-monitor-jalur" class="monitor-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Card 1 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-green-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-green-600 bg-green-100 rounded-md mb-2 dark:bg-green-900 dark:text-green-200">Jadwal Penting</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">SNBP 2026</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Pengumuman Kuota Sekolah</p>
+                      </div>
+                      <div class="text-center bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-green-600">28</span>
+                         <span class="text-xs text-green-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>28 Desember 2025</span>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg dark:bg-gray-700 dark:text-blue-400 dark:hover:bg-gray-600 transition-colors">
+                        Cek Detail
+                    </button>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-blue-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-blue-600 bg-blue-100 rounded-md mb-2 dark:bg-blue-900 dark:text-blue-200">Segera Buka</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">Mandiri Prestasi ITS</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Institut Teknologi Sepuluh Nopember</p>
+                      </div>
+                      <div class="text-center bg-blue-50 dark:bg-blue-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-blue-600">15</span>
+                         <span class="text-xs text-blue-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Persiapan Berkas Raport</span>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        Lihat Persyaratan
+                    </button>
+                  </div>
+
+                  <!-- Footer Link Tab -->
+                  <div class="col-span-1 md:col-span-2 text-center mt-2">
+                      <a href="#" class="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400">Lihat Semua Jalur Masuk <i class="fas fa-arrow-right ml-1"></i></a>
+                  </div>
+                </div>
+
+                <!-- PANEL 3: EVENT (CARDS) -->
+                <div id="panel-monitor-event" class="monitor-panel hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Card 1 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-purple-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-purple-600 bg-purple-100 rounded-md mb-2 dark:bg-purple-900 dark:text-purple-200">Yuk Ikutan</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">Webinar Tips Lolos LPDP</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Online (Zoom Meeting)</p>
+                      </div>
+                      <div class="text-center bg-purple-50 dark:bg-purple-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-purple-600">03</span>
+                         <span class="text-xs text-purple-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        <span class="flex items-center"><i class="fas fa-clock mr-2 text-gray-400"></i> 09:00 WIB</span>
+                        <span class="flex items-center"><i class="fas fa-user-friends mr-2 text-gray-400"></i> 500+ Peserta</span>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-purple-600 bg-purple-50 hover:bg-purple-100 rounded-lg dark:bg-gray-700 dark:text-purple-400 dark:hover:bg-gray-600 transition-colors">
+                        Lihat Tiket Saya
+                    </button>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-5 border dark:border-gray-700 border-l-4 border-l-purple-500 hover:shadow-md transition-shadow duration-200">
+                    <div class="flex justify-between items-start mb-3">
+                      <div>
+                         <span class="inline-block px-2 py-1 text-xs font-semibold text-purple-600 bg-purple-100 rounded-md mb-2 dark:bg-purple-900 dark:text-purple-200">Workshop</span>
+                         <h4 class="font-bold text-gray-800 dark:text-white text-lg">Workshop UI/UX Basic</h4>
+                         <p class="text-sm text-gray-500 dark:text-gray-400">Bandung Creative Hub</p>
+                      </div>
+                      <div class="text-center bg-purple-50 dark:bg-purple-900/20 p-2 rounded-lg">
+                         <span class="block text-2xl font-bold text-purple-600">12</span>
+                         <span class="text-xs text-purple-600 font-medium">Hari Lagi</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
+                        <span class="flex items-center"><i class="fas fa-clock mr-2 text-gray-400"></i> 13:00 WIB</span>
+                        <span class="flex items-center"><i class="fas fa-map-marker-alt mr-2 text-gray-400"></i> Offline</span>
+                    </div>
+                    <button class="w-full py-2 text-sm font-medium text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-lg dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 transition-colors">
+                        Lihat Detail
+                    </button>
+                  </div>
+
+                  <!-- Footer Link Tab -->
+                  <div class="col-span-1 md:col-span-2 text-center mt-2">
+                      <a href="eventsaya.html" class="text-sm font-medium text-purple-600 hover:text-purple-700 hover:underline dark:text-purple-400">Lihat Semua Event <i class="fas fa-arrow-right ml-1"></i></a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <!-- ======================================================= -->
+            <!-- AKHIR SECTION MONITOR -->
+            <!-- ======================================================= -->
+
+
+            <!-- 4, 5, 6, 7. Statistik, Event, Kalender, Notifikasi -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Kolom Kiri (Lebar) -->
+              <div class="lg:col-span-2 space-y-6">
+                <!-- 5.1. Statistik Aktivitas (Grafik Batang) -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                  <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Statistik Pendaftaran Anda per Bulan</h3>
+                  <div class="h-72">
+                    <canvas id="barChart"></canvas>
+                  </div>
+                </div>
+
+                <!-- 4. Event Edukasi Terdekat -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                  <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-1">Event Edukasi yang Akan Datang</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Anda memiliki <span class="font-bold text-teal-600 dark:text-teal-400">2 event</span> terdaftar (1 belum dibayar).</p>
+                  <div class="space-y-4">
+                    <!-- Event Card 1 -->
+                    <a href="eventsaya.html" class="flex flex-col md:flex-row gap-4 p-4 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-300">
+                      <img class="w-full md:w-32 h-32 md:h-20 rounded-lg object-cover" src="https://placehold.co/300x200/0D9488/FFFFFF?text=Webinar+AI" alt="Webinar AI" />
+                      <div class="flex-1">
+                        <p class="font-semibold text-gray-800 dark:text-white">Webinar "Karir di Bidang AI"</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">Sabtu, 15 Nov 2025 · 10:00 WIB</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Penyelenggara: TechForward</p>
+                      </div>
+                      <div class="flex-shrink-0 flex flex-col items-start md:items-end gap-2">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"> Online </span>
+                        <button class="px-4 py-2 text-sm bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition-colors">Detail</button>
+                      </div>
+                    </a>
+                    <!-- Event Card 2 -->
+                    <a href="eventsaya.html" class="flex flex-col md:flex-row gap-4 p-4 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-300">
+                      <img class="w-full md:w-32 h-32 md:h-20 rounded-lg object-cover" src="https://placehold.co/300x200/6366F1/FFFFFF?text=Workshop+UI/UX" alt="Workshop UI/UX" />
+                      <div class="flex-1">
+                        <p class="font-semibold text-gray-800 dark:text-white">Workshop UI/UX Design Fundamental</p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">Selasa, 18 Nov 2025 · 13:00 WIB</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Penyelenggara: DesignHub ID</p>
+                      </div>
+                      <div class="flex-shrink-0 flex flex-col items-start md:items-end gap-2">
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"> Offline (Bandung) </span>
+                        <button class="px-4 py-2 text-sm bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition-colors">Detail</button>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kolom Kanan (Sempit) -->
+              <div class="lg:col-span-1 space-y-6">
+                <!-- 6. Kalender Mini -->
+                <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 p-5">
+                  <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-4">Kalender Event</h3>
+                  <!-- Konten Kalender Sederhana -->
+                  <div class="calendar-container">
+                    <div class="flex items-center justify-between mb-4">
+                      <button class="text-gray-500 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400">
+                        <i class="fas fa-chevron-left"></i>
+                      </button>
+                      <h4 class="font-semibold text-gray-700 dark:text-gray-200">November 2025</h4>
+                      <button class="text-gray-500 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400">
+                        <i class="fas fa-chevron-right"></i>
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">
+                      <div>Sen</div>
+                      <div>Sel</div>
+                      <div>Rab</div>
+                      <div>Kam</div>
+                      <div>Jum</div>
+                      <div>Sab</div>
+                      <div>Min</div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-sm">
+                      <!-- Hari-hari (contoh) -->
+                      <div class="text-gray-400 dark:text-gray-600">27</div>
+                      <div class="text-gray-400 dark:text-gray-600">28</div>
+                      <div class="text-gray-400 dark:text-gray-600">29</div>
+                      <div class="text-gray-400 dark:text-gray-600">30</div>
+                      <div class="text-gray-400 dark:text-gray-600">31</div>
+                      <div class="dark:text-white">1</div>
+                      <div class="dark:text-white">2</div>
+                      <!-- ... (lanjutkan hari) ... -->
+                      <div class="dark:text-white">3</div>
+                      <div class="dark:text-white">4</div>
+                      <div class="dark:text-white">5</div>
+                      <div class="dark:text-white">6</div>
+                      <div class="dark:text-white">7</div>
+                      <div class="dark:text-white">8</div>
+                      <div class="dark:text-white">9</div>
+                      <div class="dark:text-white">10</div>
+                      <div class="dark:text-white">11</div>
+                      <div class="dark:text-white">12</div>
+                      <div class="dark:text-white">13</div>
+                      <div class="dark:text-white">14</div>
+                      <!-- Event Hari Ini (Contoh) -->
+                      <div class="relative bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full h-8 w-8 flex items-center justify-center font-bold">15</div>
+                      <div class="dark:text-white">16</div>
+                      <div class="dark:text-white">17</div>
+                      <!-- Event Mendatang (Contoh) -->
+                      <div class="relative dark:text-white">
+                        18
+                        <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-teal-500 rounded-full"></span>
+                      </div>
+                      <div class="dark:text-white">19</div>
+                      <div class="dark:text-white">20</div>
+                      <div class="dark:text-white">21</div>
+                      <div class="dark:text-white">22</div>
+                      <div class="dark:text-white">23</div>
+                      <div class="dark:text-white">24</div>
+                      <div class="dark:text-white">25</div>
+                      <div class="dark:text-white">26</div>
+                      <div class="dark:text-white">27</div>
+                      <div class="dark:text-white">28</div>
+                      <div class="dark:text-white">29</div>
+                      <div class="dark:text-white">30</div>
+                    </div>
+                  </div>
+                  <div class="mt-4 space-y-2">
+                    <p class="text-sm font-medium text-gray-700 dark:text-gray-200">Event Mendatang:</p>
+                    <a href="eventsaya.html" class="flex items-center space-x-2 text-sm">
+                      <span class="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"></span>
+                      <span class="text-gray-600 dark:text-gray-300">15 Nov: Webinar "Karir di Bidang AI"</span>
+                    </a>
+                    <a href="eventsaya.html" class="flex items-center space-x-2 text-sm">
+                      <span class="w-2 h-2 bg-teal-500 rounded-full flex-shrink-0"></span>
+                      <span class="text-gray-600 dark:text-gray-300">18 Nov: Workshop UI/UX Design</span>
+                    </a>
+                  </div>
+                </div>
+
+                <!-- 7. Notifikasi Terbaru -->
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                  <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">Notifikasi Terbaru</h3>
+                  <div class="flow-root">
+                    <ul role="list" class="-mb-4">
+                      <!-- Notifikasi 1 -->
+                      <li class="pb-4 border-b dark:border-gray-700">
+                        <div class="flex items-start space-x-3">
+                          <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-green-100 dark:bg-green-900 rounded-full">
+                            <i class="fas fa-check text-sm text-green-600 dark:text-green-400"></i>
+                          </div>
+                          <div class="min-w-0 flex-1">
+                            <p class="text-sm font-medium text-gray-800 dark:text-white">Selamat! Anda telah terdaftar <span class="font-bold">Event Seminar</span>.</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">2 jam yang lalu</p>
+                          </div>
+                        </div>
+                      </li>
+                      <!-- Notifikasi 2 -->
+                      <li class="py-4 border-b dark:border-gray-700">
+                        <div class="flex items-start space-x-3">
+                          <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-blue-100 dark:bg-blue-900 rounded-full">
+                            <i class="fas fa-calendar-alt text-sm text-blue-600 dark:text-blue-400"></i>
+                          </div>
+                          <div class="min-w-0 flex-1">
+                            <p class="text-sm text-gray-800 dark:text-gray-200">Event <span class="font-bold">Webinar Karier AI</span> akan dimulai besok pukul 10.00.</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">8 jam yang lalu</p>
+                          </div>
+                        </div>
+                      </li>
+                      <!-- Notifikasi 3 -->
+                      <li class="pt-4">
+                        <div class="flex items-start space-x-3">
+                          <div class="flex-shrink-0 w-8 h-8 flex items-center justify-center bg-red-100 dark:bg-red-900 rounded-full">
+                            <i class="fas fa-times text-sm text-red-600 dark:text-red-400"></i>
+                          </div>
+                          <div class="min-w-0 flex-1">
+                            <p class="text-sm text-gray-800 dark:text-gray-200">Pendaftaran Anda untuk <span class="font-bold">Beasiswa X</span> perlu revisi berkas.</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">1 hari yang lalu</p>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <a
+                    href="pesan.html#notifikasi"
+                    class="mt-4 block text-center w-full px-4 py-2 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  >
+                    Lihat Semua Notifikasi
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Tombol WhatsApp (Bantuan Cepat) -->
+        <button
+          class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 flex items-center justify-center z-20"
+          aria-label="WhatsApp"
+          onclick="window.open('https://wa.me/6283173131170', '_blank')"
+        >
+          <i class="fab fa-whatsapp fa-2x"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // --- Dark Mode Toggle ---
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+        if (currentTheme === "dark") {
+          applyTheme("light");
+        } else {
+          applyTheme("dark");
+        }
+      });
+
+      // --- Sidebar Toggle ---
+      function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // --- Profile Dropdown Toggle ---
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById("profile-dropdown");
+        dropdown.classList.toggle("hidden");
+      }
+
+      document.addEventListener("click", function (event) {
+        const container = document.getElementById("profile-dropdown-container");
+        const dropdown = document.getElementById("profile-dropdown");
+        if (container && dropdown && !container.contains(event.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // --- Logika Tab Monitor 30 Hari (BARU) ---
+      function switchMonitorTab(tabName) {
+        // 1. Define Tabs and Panels
+        const tabs = {
+            'beasiswa': document.getElementById('tab-monitor-beasiswa'),
+            'jalur': document.getElementById('tab-monitor-jalur'),
+            'event': document.getElementById('tab-monitor-event')
+        };
+        const panels = {
+            'beasiswa': document.getElementById('panel-monitor-beasiswa'),
+            'jalur': document.getElementById('panel-monitor-jalur'),
+            'event': document.getElementById('panel-monitor-event')
+        };
+
+        // 2. Reset All Tabs to Inactive
+        Object.values(tabs).forEach(tab => {
+            tab.classList.remove('monitor-tab-active');
+            tab.classList.add('monitor-tab-inactive');
+        });
+
+        // 3. Hide All Panels
+        Object.values(panels).forEach(panel => {
+            panel.classList.add('hidden');
+        });
+
+        // 4. Activate Selected Tab and Show Panel
+        tabs[tabName].classList.add('monitor-tab-active');
+        tabs[tabName].classList.remove('monitor-tab-inactive');
+        panels[tabName].classList.remove('hidden');
+      }
+
+      // --- Logika Chart.js ---
+      document.addEventListener("DOMContentLoaded", () => {
+        const isDarkMode = document.documentElement.classList.contains("dark");
+        const gridColor = isDarkMode ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)";
+        const labelColor = isDarkMode ? "#cbd5e1" : "#4b5563";
+        const tooltipBg = isDarkMode ? "#1f2937" : "#FFFFFF";
+        const tooltipText = isDarkMode ? "#FFFFFF" : "#000000";
+
+        // Grafik Batang (Bar Chart)
+        const barCtx = document.getElementById("barChart");
+        if (barCtx) {
+          new Chart(barCtx, {
+            type: "bar",
+            data: {
+              labels: ["Jun", "Jul", "Ags", "Sep", "Okt", "Nov"],
+              datasets: [
+                {
+                  label: "Pendaftaran",
+                  data: [1, 2, 1, 3, 4, 2],
+                  backgroundColor: "#2dd4bf",
+                  borderColor: "#0d9488",
+                  borderWidth: 1,
+                  borderRadius: 4,
+                  barThickness: 20,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  enabled: true,
+                  backgroundColor: tooltipBg,
+                  titleColor: tooltipText,
+                  bodyColor: tooltipText,
+                  borderColor: gridColor,
+                  borderWidth: 1,
+                  titleFont: { family: "Inter", weight: "bold" },
+                  bodyFont: { family: "Inter" },
+                },
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: labelColor,
+                    font: { family: "Inter" },
+                    stepSize: 1,
+                  },
+                },
+                x: {
+                  grid: { display: false },
+                  ticks: {
+                    color: labelColor,
+                    font: { family: "Inter" },
+                  },
+                },
+              },
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

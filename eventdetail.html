@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Event - Santri Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+      .santri-hub-teal {
+        background-color: #12b3a9;
+      }
+      .santri-hub-dark-teal {
+        background-color: #0d8b83;
+      }
+      .accordion-content {
+        display: none;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      .accordion-content.open {
+        display: block;
+        max-height: 500px;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes pageFadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      body {
+        animation: pageFadeIn 0.7s ease-in-out;
+        font-family: "Inter", sans-serif;
+      }
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "santri-hub-dark": "#00505a",
+              "santri-hub-teal": "#14b8a6",
+              "santri-hub-light-teal": "#12B3A9",
+              "santri-hub-background": "#F0F5F9",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="font-sans bg-santri-hub-background text-gray-800">
+    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <img class="w-20" src="img/logo santri hub.png" alt="Santri Hub" />
+          </div>
+
+          <!-- Navigation (desktop) -->
+          <nav id="navbar" class="hidden md:flex space-x-8">
+            <a href="home.html" class="text-teal-400 font-bold">Home</a>
+            <a href="kampus.html" class="hover:text-custom-teal font-bold">Kampus</a>
+            <a href="jalurmasuk3.html" class="hover:text-custom-teal font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-custom-teal font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-custom-teal font-bold">Event</a>
+            <a href="blog.html" class="hover:text-custom-teal font-bold">Blog</a>
+            <div class="relative group">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
+                <span>Layanan</span>
+                <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+              </div>
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
+              </div>
+            </div>
+            <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
+          </nav>
+
+          <!-- Button (desktop) -->
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+              <i class="fa-solid fa-handshake text-teal-500"></i>
+              <span>Donasi</span>
+            </button>
+            <button class="bg-teal-500  text-white font-semibold px-5 py-2 hover:bg-[#EA580C]"> <a href="lp.html">Masuk</a> </button>
+          </div>
+
+          <!-- Hamburger (mobile) -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative w-full h-[30vh] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <h1 class="text-3xl md:text-4xl font-bold">Detail Event</h1>
+        <p class="mt-2 text-gray-200">Temukan peluang terbaikmu di sini</p>
+      </div>
+    </section>
+
+    <main class="container mx-auto px-4 lg:px-8 py-8">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Left Column: Image & Actions -->
+        <div class="w-full md:w-1/3 lg:w-1/3">
+          <div class="shadow-lg rounded-lg overflow-hidden">
+            <div class="bg-white relative h-64">
+              <img src="img/event.jpg" alt="Event Poster" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/999999?text=Poster+Event';" />
+              <span class="absolute top-0 left-0 bg-green-800 text-white text-[10px] font-bold px-3 py-1 rounded-br-xl z-10">BUKA</span>
+              <span class="absolute top-2 right-2 bg-white/90 text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm z-10">SENI</span>
+            </div>
+
+            <div class="p-5 bg-white">
+              <div class="mb-5 text-center">
+                <!-- 
+                  ALUR PENDAFTARAN MULTI-STEP
+                  Menggunakan Alpine.js untuk manajemen state (Identitas -> Pembayaran -> Sukses)
+                -->
+                <div
+                  x-data="{ 
+                    isOpen: false, 
+                    step: 1, 
+                    fileName: null,
+                    isLoading: false,
+                    
+                    resetModal() {
+                      this.isOpen = false;
+                      setTimeout(() => {
+                        this.step = 1;
+                        this.fileName = null;
+                        this.isLoading = false;
+                      }, 300);
+                    },
+
+                    handleFile(e) {
+                      const file = e.target.files[0];
+                      if(file) {
+                        this.fileName = file.name;
+                      }
+                    },
+
+                    submitFinal() {
+                      this.isLoading = true;
+                      // Simulasi loading proses upload ke server
+                      setTimeout(() => {
+                        this.isLoading = false;
+                        this.step = 3; // Pindah ke step notifikasi sukses
+                      }, 1500);
+                    }
+                }"
+                  class="relative block"
+                >
+                  <!-- Tombol Utama -->
+                  <button @click="isOpen = true" class="w-full py-3 bg-[#02b7b5] text-white font-bold rounded-md shadow-md hover:bg-[#02a5a2] transition duration-300 ease-in-out transform hover:scale-105">DAFTAR SEKARANG</button>
+
+                  <!-- MODAL WRAPPER -->
+                  <div x-show="isOpen" class="fixed inset-0 z-[999] flex items-center justify-center p-4" style="display: none">
+                    <!-- Backdrop -->
+                    <div
+                      x-show="isOpen"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0"
+                      x-transition:enter-end="opacity-100"
+                      x-transition:leave="transition ease-in duration-200"
+                      x-transition:leave-start="opacity-100"
+                      x-transition:leave-end="opacity-0"
+                      class="fixed inset-0 bg-gray-900 bg-opacity-75 backdrop-blur-sm"
+                      @click="resetModal()"
+                    ></div>
+
+                    <!-- Modal Content -->
+                    <div
+                      x-show="isOpen"
+                      x-transition:enter="transition ease-out duration-300"
+                      x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                      x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                      x-transition:leave="transition ease-in duration-200"
+                      x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                      x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                      class="relative bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh] overflow-y-auto"
+                    >
+                      <!-- STEP 1: FORM IDENTITAS -->
+                      <div x-show="step === 1" x-transition:enter="transition ease-in duration-200 delay-100">
+                        <div class="flex justify-between items-center p-5 border-b">
+                          <h3 class="text-xl font-bold text-gray-800">Data Diri Peserta</h3>
+                          <button @click="resetModal()" class="text-gray-400 hover:text-red-500">
+                            <i class="fa-solid fa-times text-xl"></i>
+                          </button>
+                        </div>
+                        <div class="p-6 space-y-4 overflow-y-auto">
+                          <!-- Info Event Singkat -->
+                          <div class="bg-teal-50 border-l-4 border-teal-500 p-3 rounded">
+                            <p class="text-xs text-teal-700 font-semibold uppercase">Anda Mendaftar ke:</p>
+                            <p class="text-sm font-bold text-teal-900 truncate">Webinar Digital Marketing 2025</p>
+                          </div>
+
+                          <form @submit.prevent="step = 2">
+                            <div class="space-y-4">
+                              <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                                <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition" placeholder="Sesuai KTP/Identitas" />
+                              </div>
+                              <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email Aktif</label>
+                                <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition" placeholder="email@contoh.com" />
+                              </div>
+                              <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">No. WhatsApp</label>
+                                <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none transition" placeholder="0812xxxx" />
+                              </div>
+                            </div>
+
+                            <div class="mt-6">
+                              <button type="submit" class="w-full bg-[#00505a] text-white font-bold py-3 rounded-lg hover:bg-[#003d45] transition shadow-lg flex justify-center items-center group">
+                                Lanjut Pembayaran
+                                <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                              </button>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+
+                      <!-- STEP 2: PEMBAYARAN QRIS & UPLOAD -->
+                      <div x-show="step === 2" style="display: none">
+                        <div class="flex justify-between items-center p-5 border-b bg-gray-50">
+                          <div class="flex items-center gap-2">
+                            <button @click="step = 1" class="text-gray-500 hover:text-teal-600 px-2"><i class="fa-solid fa-arrow-left"></i></button>
+                            <h3 class="text-xl font-bold text-gray-800">Pembayaran</h3>
+                          </div>
+                          <button @click="resetModal()" class="text-gray-400 hover:text-red-500">
+                            <i class="fa-solid fa-times text-xl"></i>
+                          </button>
+                        </div>
+
+                        <div class="p-6 overflow-y-auto text-center">
+                          <p class="text-sm text-gray-600 mb-1">Total Tagihan</p>
+                          <h2 class="text-3xl font-bold text-[#00505a] mb-6">Rp 150.000</h2>
+
+                          <!-- QRIS Container -->
+                          <div class="bg-white border-2 border-gray-200 rounded-xl p-4 mb-6 inline-block shadow-sm relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white px-2">
+                              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Logo_QRIS.svg/1200px-Logo_QRIS.svg.png" class="h-6" alt="Logo QRIS" />
+                            </div>
+                            <!-- Placeholder QRIS Image -->
+                            <img src="img/qris.PNG" alt="QRIS Code" class="w-48 h-48 mx-auto mt-2 object-contain" />
+                            <p class="text-xs text-gray-400 mt-2">Scan menggunakan e-wallet / m-banking</p>
+                          </div>
+
+                          <!-- Upload Section -->
+                          <div class="text-left">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload Bukti Transfer</label>
+                            <div class="relative border-2 border-dashed border-gray-300 rounded-lg p-4 hover:bg-gray-50 transition text-center cursor-pointer group">
+                              <input type="file" @change="handleFile" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                              <div class="space-y-2">
+                                <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-400 group-hover:text-teal-500 transition"></i>
+                                <p x-text="fileName ? fileName : 'Klik untuk upload bukti (JPG/PNG)'" :class="fileName ? 'text-teal-600 font-semibold break-all' : 'text-gray-500 text-sm'"></p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div class="mt-6">
+                            <button
+                              @click="submitFinal()"
+                              :disabled="!fileName || isLoading"
+                              :class="(!fileName || isLoading) ? 'bg-gray-300 cursor-not-allowed' : 'bg-[#00505a] hover:bg-[#003d45] text-white shadow-lg'"
+                              class="w-full font-bold py-3 rounded-lg transition flex justify-center items-center"
+                            >
+                              <span x-show="!isLoading">Konfirmasi Pembayaran</span>
+                              <span x-show="isLoading" class="flex items-center"> <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Memproses... </span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- STEP 3: SUCCESS / DASHBOARD NOTIFICATION -->
+                      <div x-show="step === 3" class="text-center" style="display: none">
+                        <div class="p-5 flex justify-end">
+                          <button @click="resetModal()" class="text-gray-400 hover:text-red-500">
+                            <i class="fa-solid fa-times text-xl"></i>
+                          </button>
+                        </div>
+                        <div class="px-8 pb-8 pt-0 flex flex-col items-center justify-center h-full">
+                          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mb-6 animate-bounce">
+                            <i class="fa-solid fa-check text-4xl text-green-600"></i>
+                          </div>
+
+                          <h3 class="text-2xl font-bold text-gray-900 mb-2">Pendaftaran Berhasil!</h3>
+                          <p class="text-gray-600 mb-6 text-sm leading-relaxed">Terima kasih telah mendaftar. Data dan bukti pembayaran Anda telah kami terima. Status pendaftaran Anda saat ini:</p>
+
+                          <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-8 w-full flex items-center justify-center text-orange-800">
+                            <i class="fa-solid fa-clock mr-2"></i>
+                            <span class="font-bold">Menunggu Verifikasi Admin</span>
+                          </div>
+
+                          <a href="user/dashboarduser.html" class="w-full block bg-[#00505a] text-white font-bold py-3 rounded-lg hover:bg-[#003d45] transition shadow-md"> Cek Dashboard Saya </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- END ALUR PENDAFTARAN -->
+              </div>
+
+              <!-- Event Summary -->
+              <div class="bg-gray-50 p-6 rounded-lg shadow-inner border border-gray-100">
+                <h3 class="text-center text-lg font-bold text-santri-hub-dark mb-4">Ringkasan Event</h3>
+                <div class="space-y-4 text-sm">
+                  <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500"><i class="fa-solid fa-calendar text-teal-500 mr-2"></i>Tanggal</span>
+                    <span class="font-semibold">15 Des 2025</span>
+                  </div>
+                  <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500"><i class="fa-solid fa-clock text-teal-500 mr-2"></i>Waktu</span>
+                    <span class="font-semibold">09:00 WIB</span>
+                  </div>
+                  <div class="flex justify-between border-b border-gray-200 pb-2">
+                    <span class="text-gray-500"><i class="fa-solid fa-location-dot text-teal-500 mr-2"></i>Lokasi</span>
+                    <span class="font-semibold text-right">Live Bandung, Uninus</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-gray-500"><i class="fa-solid fa-tag text-teal-500 mr-2"></i>Biaya</span>
+                    <span class="font-bold text-[#00505a]">Rp 150.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Details Accordion -->
+        <div class="w-full md:w-2/3 lg:w-2/3 space-y-6">
+          <!-- Title -->
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Webinar Digital Marketing 2025</h1>
+            <div class="flex items-center gap-3 text-sm text-gray-500">
+              <span><i class="fa-solid fa-building mr-1"></i> Diselenggarakan oleh <strong>SantriHub</strong></span>
+              <span>&bull;</span>
+              <span>Sertifikat Tersedia</span>
+            </div>
+          </div>
+
+          <div class="accordion space-y-3">
+            <!-- Item 1: Deskripsi (DIBUAT OTOMATIS TERBUKA) -->
+            <div class="border rounded-lg overflow-hidden shadow-sm">
+              <!-- Note: Added 'rotate-180' to icon -->
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-white p-4 hover:bg-gray-50 transition-colors">
+                <span class="font-bold text-gray-800"><i class="fa-solid fa-align-left mr-2 text-teal-500"></i> Deskripsi Event</span>
+                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300 rotate-180"></i>
+              </button>
+              <!-- Note: Added 'open' class here -->
+              <div class="accordion-content open bg-white px-4 pb-4 border-t text-gray-600 leading-relaxed">
+                <div class="mt-4">
+                  Bergabunglah dengan <strong>Webinar Digital Marketing 2025</strong> untuk mempelajari strategi terbaru dalam dunia pemasaran digital. Acara ini akan membahas tuntas tren, tools, dan teknik paling efektif untuk meningkatkan
+                  jangkauan brand Anda di tahun 2025. Dipandu oleh para ahli di industrinya, webinar ini cocok untuk pemula maupun profesional.
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: Materi -->
+            <div class="border rounded-lg overflow-hidden shadow-sm">
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-white p-4 hover:bg-gray-50 transition-colors">
+                <span class="font-bold text-gray-800"><i class="fa-solid fa-book-open mr-2 text-teal-500"></i> Materi Webinar</span>
+                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+              </button>
+              <div class="accordion-content bg-white px-4 pb-4 border-t text-gray-600">
+                <ul class="list-disc list-inside mt-4 space-y-1">
+                  <li>Strategi SEO & SEM Terkini 2025</li>
+                  <li>Memaksimalkan Jangkauan dengan AI-Powered Content</li>
+                  <li>Social Media Marketing: Beyond the Basics</li>
+                  <li>Data Analytics & Customer Insight</li>
+                  <li>Email Marketing & Automation</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Item 3: Benefit -->
+            <div class="border rounded-lg overflow-hidden shadow-sm">
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-white p-4 hover:bg-gray-50 transition-colors">
+                <span class="font-bold text-gray-800"><i class="fa-solid fa-gift mr-2 text-teal-500"></i> Benefit & Fasilitas</span>
+                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+              </button>
+              <div class="accordion-content bg-white px-4 pb-4 border-t text-gray-600">
+                <ul class="list-check mt-4 space-y-2">
+                  <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> E-Certificate (Sertifikat Digital)</li>
+                  <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Materi presentasi (slide PDF)</li>
+                  <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Rekaman ulang webinar (akses 14 hari)</li>
+                  <li class="flex items-center"><i class="fa-solid fa-check text-green-500 mr-2"></i> Grup Networking WhatsApp</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Item 4: Pembicara -->
+            <div class="border rounded-lg overflow-hidden shadow-sm">
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-white p-4 hover:bg-gray-50 transition-colors">
+                <span class="font-bold text-gray-800"><i class="fa-solid fa-user-tie mr-2 text-teal-500"></i> Pembicara</span>
+                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+              </button>
+              <div class="accordion-content bg-white px-4 pb-4 border-t text-gray-600">
+                <div class="space-y-4 mt-4">
+                  <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mr-3 flex-shrink-0">
+                      <i class="fa-solid fa-user text-gray-500"></i>
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-800">Ahmad B.</p>
+                      <p class="text-xs text-teal-600 font-semibold">Digital Strategist @ TechCorp</p>
+                      <p class="text-sm mt-1">Pakar SEO dengan 10 tahun pengalaman di industri SaaS.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center mr-3 flex-shrink-0">
+                      <i class="fa-solid fa-user text-gray-500"></i>
+                    </div>
+                    <div>
+                      <p class="font-bold text-gray-800">Citra Lestari</p>
+                      <p class="text-xs text-teal-600 font-semibold">Head of Social Media @ MarketIn</p>
+                      <p class="text-sm mt-1">Spesialis branding dan community building di media sosial.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5: Detail Pelaksanaan -->
+            <div class="border rounded-lg overflow-hidden shadow-sm">
+              <button class="accordion-toggle flex justify-between items-center w-full text-left bg-white p-4 hover:bg-gray-50 transition-colors">
+                <span class="font-bold text-gray-800"><i class="fa-solid fa-circle-info mr-2 text-teal-500"></i> Detail Pelaksanaan</span>
+                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+              </button>
+              <div class="accordion-content bg-white px-4 pb-4 border-t text-gray-600">
+                <ul class="space-y-2 mt-4 text-sm">
+                  <li><strong>Tanggal:</strong> 15 Desember 2025</li>
+                  <li><strong>Waktu:</strong> 09:00 - 12:00 WIB</li>
+                  <li><strong>Platform:</strong> Live Bandung, Uninus</li>
+                  <li><strong>Persyaratan:</strong> Terbuka untuk umum, memiliki laptop/smartphone.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="bg-gray-100 border border-gray-200 text-gray-500 text-xs p-4 rounded-lg mt-8">
+        <strong class="text-gray-700">Disclaimer:</strong>
+        SantriHub.id adalah platform informasi event dan beasiswa. Kami bukan penyelenggara langsung kecuali dinyatakan sebaliknya. Harap selalu verifikasi informasi sebelum melakukan transaksi.
+      </div>
+    </main>
+
+    <section class="mt-12 container mx-auto px-4 lg:px-8 mb-16">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-santri-hub-dark">Event Lainnya</h2>
+        <a href="event.html" class="text-teal-600 hover:text-teal-800 font-semibold text-sm">Lihat Semua <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+
+      <!-- Event Grid -->
+      <div id="event-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition group">
+          <div class="relative h-40 overflow-hidden">
+            <img src="img/event.jpg" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/999999?text=Event';" />
+            <span class="absolute top-2 right-2 bg-white/90 text-xs font-bold px-2 py-1 rounded-full shadow-sm">MUSIK</span>
+          </div>
+          <div class="p-4">
+            <p class="text-xs text-teal-600 font-bold mb-1">26 OKT 2025</p>
+            <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">Konser Jazz Malam Syahdu</h3>
+            <p class="text-xs text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i> Istora Senayan</p>
+            <div class="flex justify-between items-center border-t pt-3">
+              <span class="text-sm font-bold text-[#00505a]">Rp 250.000</span>
+              <button class="text-gray-400 hover:text-red-500"><i class="fa-regular fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition group">
+          <div class="relative h-40 overflow-hidden">
+            <img src="img/event.jpg" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/999999?text=Event';" />
+            <span class="absolute top-2 right-2 bg-white/90 text-xs font-bold px-2 py-1 rounded-full shadow-sm">BISNIS</span>
+          </div>
+          <div class="p-4">
+            <p class="text-xs text-teal-600 font-bold mb-1">12 NOV 2025</p>
+            <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">Seminar Digital Marketing Startup</h3>
+            <p class="text-xs text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i> Hilton Bandung</p>
+            <div class="flex justify-between items-center border-t pt-3">
+              <span class="text-sm font-bold text-[#00505a]">Rp 500.000</span>
+              <button class="text-gray-400 hover:text-red-500"><i class="fa-regular fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition group">
+          <div class="relative h-40 overflow-hidden">
+            <img src="img/event.jpg" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/999999?text=Event';" />
+            <span class="absolute top-2 right-2 bg-white/90 text-xs font-bold px-2 py-1 rounded-full shadow-sm">TEKNO</span>
+          </div>
+          <div class="p-4">
+            <p class="text-xs text-teal-600 font-bold mb-1">05 JAN 2026</p>
+            <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">Workshop AI untuk Pemula</h3>
+            <p class="text-xs text-gray-500 mb-3"><i class="fa-solid fa-video mr-1"></i> Online Zoom</p>
+            <div class="flex justify-between items-center border-t pt-3">
+              <span class="text-sm font-bold text-[#00505a]">Rp 75.000</span>
+              <button class="text-gray-400 hover:text-red-500"><i class="fa-regular fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition group">
+          <div class="relative h-40 overflow-hidden">
+            <img src="img/event.jpg" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" onerror="this.onerror=null;this.src='https://placehold.co/400x300/e0e0e0/999999?text=Event';" />
+            <span class="absolute top-2 right-2 bg-white/90 text-xs font-bold px-2 py-1 rounded-full shadow-sm">SENI</span>
+          </div>
+          <div class="p-4">
+            <p class="text-xs text-teal-600 font-bold mb-1">10 NOV 2025</p>
+            <h3 class="font-bold text-gray-800 mb-2 line-clamp-2">Pameran Seni Kontemporer</h3>
+            <p class="text-xs text-gray-500 mb-3"><i class="fa-solid fa-location-dot mr-1"></i> Galeri Nasional</p>
+            <div class="flex justify-between items-center border-t pt-3">
+              <span class="text-sm font-bold text-green-600">GRATIS</span>
+              <button class="text-gray-400 hover:text-red-500"><i class="fa-regular fa-heart"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-gray-800 text-white">
+      <div class="container mx-auto px-4 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <!-- Kolom 1: Info Perusahaan -->
+          <div>
+            <h3 class="text-2xl font-bold">Santri Hub</h3>
+            <p class="mt-4 text-gray-400">Platform edukasi terpadu untuk membantu santri Indonesia meraih masa depan gemilang.</p>
+          </div>
+
+          <!-- Kolom 2: Informasi Penting -->
+          <div>
+            <h4 class="text-lg font-semibold">Informasi Penting</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-school mr-2"></i>Kampus </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-signs-post mr-2"></i>Jalur Masuk </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-graduation-cap mr-2"></i>Beasiswa </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom 3: Bantuan -->
+          <div>
+            <h4 class="text-lg font-semibold">Bantuan</h4>
+            <ul class="mt-4 space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-white rounded">FAQ</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white rounded">Hubungi Kami</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white rounded">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+
+          <!-- Kolom 4: Subscribe & Media Sosial (MODIFIKASI DI SINI) -->
+          <div>
+            <h4 class="text-lg font-semibold">Subscribe</h4>
+            <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
+            <div class="mt-4 flex">
+              <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <!-- Mengganti bg-custom-teal dengan bg-teal-600 dan hover:bg-teal-700 -->
+              <button class="bg-teal-600 text-white px-4 py-2 rounded-r-md hover:bg-teal-700 transition-colors">Kirim</button>
+            </div>
+
+            <!-- Bagian Ikon Media Sosial Baru Ditambahkan Di Sini -->
+            <div class="mt-6">
+              <h5 class="text-lg font-semibold mb-3">Ikuti Kami</h5>
+              <div class="flex space-x-5">
+                <!-- Facebook -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+                  <span class="sr-only">Facebook</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- Instagram -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                  <span class="sr-only">Instagram</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.908 4.908 0 0 1-1.153 1.772 4.908 4.908 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.908 4.908 0 0 1-1.772-1.153 4.908 4.908 0 0 1-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.218-1.79.465-2.428a4.908 4.908 0 0 1 1.153-1.772A4.908 4.908 0 0 1 5.45 2.525c.637-.247 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.987.01-4.042.059-1.03.048-1.63.208-2.12.42-.52.217-.958.5-1.387 1.002-.45.43-.785.867-1.002 1.387-.213.49-.372 1.09-.42 2.12-.048 1.054-.059 1.372-.059 4.042s.01 2.987.059 4.042c.048 1.03.208 1.63.42 2.12.217.52.5 1.03.95 1.48s.96.73 1.48.95c.49.213 1.09.372 2.12.42 1.054.048 1.372.059 4.042.059s2.987-.01 4.042-.059c1.03-.048 1.63-.208 2.12-.42.52-.217 1.03-.5 1.48-.95s.73-.96.95-1.48c.213-.49.372-1.09.42-2.12.048-1.054.059-1.372.059-4.042s-.01-2.987-.059-4.042c-.048-1.03-.208-1.63-.42-2.12-.217-.52-.5-1.03-.95-1.48s-.96-.73-1.48-.95c-.49-.213-1.09-.372-2.12-.42C14.987 3.813 14.67 3.802 12 3.802zm0 2.953c-2.828 0-5.12 2.292-5.12 5.12s2.292 5.12 5.12 5.12 5.12-2.292 5.12-5.12-2.292-5.12-5.12-5.12zm0 8.44a3.32 3.32 0 1 1 0-6.64 3.32 3.32 0 0 1 0 6.64zm4.11-8.23a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- Twitter -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+                  <span class="sr-only">Twitter</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M22.46 6c-.77.34-1.6.57-2.46.67.89-.53 1.57-1.37 1.89-2.36-.83.49-1.75.85-2.72 1.04C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.27 0 .34.04.67.11.98-3.56-.18-6.72-1.89-8.84-4.48-.37.63-.58 1.37-.58 2.15 0 1.48.75 2.79 1.9 3.55-.7-.02-1.36-.21-1.94-.53v.05c0 2.07 1.47 3.8 3.42 4.19-.36.1-.74.15-1.13.15-.27 0-.54-.03-.8-.08.54 1.7 2.12 2.93 4 2.97-1.46 1.14-3.3 1.82-5.3 1.82-.34 0-.68-.02-1.01-.06 1.89 1.21 4.12 1.92 6.56 1.92 7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.22z"
+                    />
+                  </svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+                  <span class="sr-only">LinkedIn</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11.5 6.5H4V18h3.5V9.5zm-1.75-2.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM18 9.5V18h-3.5v-4.25c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36V18H7.79V9.5h3.37v1.54h.05c.46-.88 1.59-1.8 3.33-1.8 3.56 0 4.22 2.34 4.22 5.39V18H18v-8.5z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+                <!-- TikTok -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="TikTok">
+                  <span class="sr-only">TikTok</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-2.4.03-4.66-1.25-5.88-3.35-1.14-1.93-1.2-4.32-.14-6.38 1.1-2.14 3.28-3.57 5.72-3.62 2.33-.04 4.54 1.25 5.72 3.39v-4.04c-.01-1.21-.1-2.41-.23-3.61-.22-2.09-.83-4.14-2.02-5.83-.02-.02-.03-.04-.05-.05C13.69.07 13.11.02 12.53.02zM12 10.36c-1.07 0-2.14.01-3.21 0-.05.88.24 1.78.83 2.51 1.05 1.28 2.8 1.63 4.31 1.02.73-.29 1.3-.82 1.64-1.52.24-.49.38-1.03.4-1.58-.02-1.12-.5-2.21-1.37-2.92-.6-.5-1.3-.77-2.04-.77-.02 0-.04 0-.06.01z"
+                    />
+                  </svg>
+                </a>
+                <!-- YouTube -->
+                <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="YouTube">
+                  <span class="sr-only">YouTube</span>
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M19.615 7.197c.468.196.864.592.98 1.11.12.52.12 1.58.12 3.693s0 3.173-.12 3.693c-.116.518-.512.914-1.06 1.11-.548.197-2.18.197-6.535.197s-5.987 0-6.535-.197c-.548-.196-.944-.592-1.06-1.11C2 15.58 2 14.52 2 12s0-3.173.12-3.693c.116-.518.512-.914 1.06-1.11C3.727 7 5.358 7 9.713 7s5.987 0 6.535.197zM9.75 14.31l6-2.31-6-2.31v4.62z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Copyright (Tautan Medsos Asli Dihapus Dari Sini) -->
+        <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-center items-center text-center md:text-left">
+          <p class="text-gray-400">&copy; 2022 Santri Inovasi Indonesia</p>
+          <!-- Tautan media sosial yang lama sudah dihapus dari sini -->
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // --- Accordion Logic ---
+        const accordionToggles = document.querySelectorAll(".accordion-toggle");
+
+        accordionToggles.forEach((button) => {
+          button.addEventListener("click", () => {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector(".fa-chevron-down");
+
+            // Toggle current item
+            content.classList.toggle("open");
+            icon.classList.toggle("rotate-180");
+
+            // Close other items (Optional - uncomment if you want only one open at a time)
+            /*
+            accordionToggles.forEach((otherButton) => {
+              if (otherButton !== button) {
+                const otherContent = otherButton.nextElementSibling;
+                const otherIcon = otherButton.querySelector(".fa-chevron-down");
+                otherContent.classList.remove("open");
+                otherIcon.classList.remove("rotate-180");
+              }
+            });
+            */
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

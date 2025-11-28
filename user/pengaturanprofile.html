@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- JUDUL HALAMAN BARU -->
+    <title>Pengaturan Akun - Dasbor Pengguna</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- (BARU) Memuat Toastr CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+      xintegrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8MyKnFMS5GlnNbmOg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* Default background */
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Utilitas untuk menyembunyikan scrollbar */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Custom Toggle CSS */
+      .toggle-checkbox:checked {
+        @apply bg-teal-500;
+        right: 0;
+      }
+      .toggle-checkbox:checked + .toggle-label {
+        @apply bg-teal-500;
+      }
+      /* Kustomisasi Toastr */
+      #toast-container > .toast-success {
+        background-color: #10b981;
+      }
+      #toast-container > .toast-error {
+        background-color: #ef4444;
+      }
+      #toast-container > .toast-info {
+        background-color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Layout dasbor baru -->
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar (Gaya baru yang lebih kecil) -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <!-- Logo di Sidebar -->
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+          <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" />
+        </div>
+
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+            <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4"></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-300 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Latar belakang overlay untuk mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar / Header - Lebih pendek (h-16) -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Ketinggian diubah ke h-16 -->
+            <div class="flex justify-between items-center h-16">
+              <!-- Tombol Menu Mobile -->
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <!-- PERUBAHAN: Judul Halaman -->
+              <div class="hidden md:block">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Pengaturan Akun</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400">Kelola pengaturan akun, notifikasi, dan privasi Anda.</p>
+              </div>
+
+              <!-- Ikon Kanan (Notifikasi & Profil) - TETAP SAMA -->
+              <div class="flex items-center space-x-5">
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">3</span>
+                </a>
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski Julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- KONTEN HALAMAN BARU: PENGATURAN -->
+        <!-- ======================================================= -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-7xl">
+            <!-- Wrapper Kartu Tab -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+              <!-- Navigasi Tab -->
+              <div class="border-b border-gray-200 dark:border-gray-700">
+                <nav class="-mb-px flex space-x-6 overflow-x-auto no-scrollbar px-6" id="pengaturan-tabs">
+                  <button data-tab="akun" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Pengaturan Akun</button>
+                  <button data-tab="notifikasi" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Preferensi Notifikasi</button>
+                </nav>
+              </div>
+
+              <!-- Konten Tab -->
+              <div class="p-6">
+                <!-- Panel 1: Pengaturan Akun (Formulir) -->
+                <div id="tab-akun" class="tab-panel max-w-lg">
+                  <form class="space-y-6">
+                    <!-- (PERUBAHAN) Logika Ubah Email -->
+                    <div class="border-b dark:border-gray-700 pb-6">
+                      <h3 class="text-xl font-bold text-gray-800 dark:text-white">Ubah Alamat Email</h3>
+
+                      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Email Anda saat ini: <span class="font-medium">riski08julianti@gmail.com</span></p>
+
+                      <!-- Tombol verifikasi email LAMA (merah) DIHAPUS -->
+
+                      <div class="mt-4">
+                        <label for="new-email" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email Baru</label>
+                        <input
+                          type="email"
+                          id="new-email"
+                          placeholder="masukkan@emailbaru.com"
+                          class="mt-1 block w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        />
+                      </div>
+
+                      <!-- (BARU) Tombol Verifikasi untuk email BARU -->
+                      <div class="mt-3">
+                        <button type="button" onclick="sendNewEmailVerification()" class="w-full sm:w-auto px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors">
+                          <i class="fas fa-envelope-check fa-fw mr-1"></i>
+                          Verifikasi Gmail
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- (DIHAPUS) Bagian Ubah Password -->
+
+                    <!-- Tombol Simpan -->
+                    <div class="flex justify-end">
+                      <button type="button" onclick="saveSettings()" class="px-6 py-2 bg-teal-400 text-white font-semibold rounded-lg hover:bg-teal-500 transition-colors">Simpan Perubahan</button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- Panel 2: Preferensi Notifikasi (Toggle) -->
+                <div id="tab-notifikasi" class="tab-panel hidden max-w-lg">
+                  <form class="space-y-6">
+                    <div>
+                      <h3 class="text-xl font-bold text-gray-800 dark:text-white">Preferensi Notifikasi Email</h3>
+                      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Pilih notifikasi email yang ingin Anda terima.</p>
+                    </div>
+
+                    <!-- Daftar Toggle -->
+                    <div class="space-y-4">
+                      <!-- Toggle 1 -->
+                      <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div>
+                          <p class="font-medium text-gray-800 dark:text-white">Rekomendasi Beasiswa Mingguan</p>
+                          <p class="text-sm text-gray-500 dark:text-gray-400">Dapatkan email mingguan berisi beasiswa pilihan.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                          <input type="checkbox" class="sr-only toggle-checkbox" checked />
+                          <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full transition-colors toggle-label">
+                            <div class="dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform transform"></div>
+                          </div>
+                        </label>
+                      </div>
+                      <!-- Toggle 2 -->
+                      <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div>
+                          <p class="font-medium text-gray-800 dark:text-white">Peringatan Event Mendatang</p>
+                          <p class="text-sm text-gray-500 dark:text-gray-400">Dapatkan pengingat untuk event yang Anda ikuti.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                          <input type="checkbox" class="sr-only toggle-checkbox" checked />
+                          <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full transition-colors toggle-label">
+                            <div class="dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform transform"></div>
+                          </div>
+                        </label>
+                      </div>
+                      <!-- Toggle 3 -->
+                      <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                        <div>
+                          <p class="font-medium text-gray-800 dark:text-white">Pesan Baru</p>
+                          <p class="text-sm text-gray-500 dark:text-gray-400">Dapatkan notifikasi saat menerima pesan baru.</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                          <input type="checkbox" class="sr-only toggle-checkbox" />
+                          <div class="w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full transition-colors toggle-label">
+                            <div class="dot absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform transform"></div>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Tombol Simpan -->
+                    <div class="flex justify-end pt-6 border-t dark:border-gray-700">
+                      <button type="button" onclick="saveSettings()" class="px-6 py-2 bg-teal-400 text-white font-semibold rounded-lg hover:bg-teal-500 transition-colors">Simpan Preferensi</button>
+                    </div>
+                  </form>
+                </div>
+
+               
+              </div>
+            </div>
+          </div>
+        </main>
+        <!-- ======================================================= -->
+        <!-- AKHIR KONTEN HALAMAN BARU -->
+        <!-- ======================================================= -->
+      </div>
+    </div>
+
+    <!-- (BARU) Memuat jQuery & Toastr JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+      xintegrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+      xintegrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script>
+      // (BARU) Konfigurasi Toastr
+      toastr.options = {
+        closeButton: true,
+        debug: false,
+        newestOnTop: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        preventDuplicates: false,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        timeOut: "5000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+      };
+
+      // (PERUBAHAN) Fungsi Verifikasi Email untuk Email BARU
+      function sendNewEmailVerification() {
+        const newEmail = document.getElementById("new-email").value;
+        if (newEmail && newEmail.includes("@")) {
+          toastr.info(`Email verifikasi dikirim ke ${newEmail}. Silakan cek kotak masuk Anda.`, "Verifikasi Email Baru");
+          // Di aplikasi nyata, API dipanggil di sini
+        } else {
+          toastr.error("Silakan masukkan alamat email baru yang valid.", "Error");
+        }
+      }
+
+      // (BARU) Fungsi Simpan Pengaturan
+      function saveSettings() {
+        // Di aplikasi nyata, Anda akan mengumpulkan data form di sini
+        toastr.success("Pengaturan berhasil disimpan!", "Berhasil");
+      }
+
+      // --- Dark Mode Toggle ---
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+        if (currentTheme === "dark") {
+          applyTheme("light");
+        } else {
+          applyTheme("dark");
+        }
+      });
+
+      // --- Sidebar Toggle ---
+      function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // --- Profile Dropdown Toggle ---
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById("profile-dropdown");
+        dropdown.classList.toggle("hidden");
+      }
+
+      document.addEventListener("click", function (event) {
+        const container = document.getElementById("profile-dropdown-container");
+        const dropdown = document.getElementById("profile-dropdown");
+        if (container && dropdown && !container.contains(event.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // --- Logika Tab (Adaptasi dari eventsaya.html) ---
+      document.addEventListener("DOMContentLoaded", function () {
+        // PERUBAHAN: Target ID container tab baru
+        const tabsContainer = document.getElementById("pengaturan-tabs");
+        if (!tabsContainer) return; // Hanya jalankan jika tab ada di halaman ini
+
+        const tabButtons = tabsContainer.querySelectorAll(".tab-btn");
+        const tabPanels = document.querySelectorAll(".tab-panel");
+
+        const activeClasses = "border-teal-500 text-teal-600 dark:text-teal-400 font-semibold".split(" ");
+        const inactiveClasses = "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600 font-medium".split(" ");
+
+        function setActiveTab(tabName) {
+          tabButtons.forEach((btn) => {
+            btn.classList.add(...inactiveClasses);
+            btn.classList.remove(...activeClasses);
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.add("hidden");
+          });
+
+          const targetButton = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+          const targetPanel = document.getElementById(`tab-${tabName}`);
+
+          if (targetButton) {
+            targetButton.classList.add(...activeClasses);
+            targetButton.classList.remove(...inactiveClasses);
+          }
+          if (targetPanel) {
+            targetPanel.classList.remove("hidden");
+          }
+        }
+
+        // PERUBAHAN: Tab default adalah 'akun'
+        setActiveTab("akun");
+
+        tabButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            setActiveTab(button.dataset.tab);
+          });
+        });
+
+        // (BARU) Logika untuk toggle switch
+        const toggleCheckboxes = document.querySelectorAll(".toggle-checkbox");
+        toggleCheckboxes.forEach((checkbox) => {
+          const dot = checkbox.nextElementSibling.querySelector(".dot");
+          if (checkbox.checked) {
+            dot.style.transform = "translateX(1.25rem)";
+          }
+          checkbox.addEventListener("change", () => {
+            if (checkbox.checked) {
+              dot.style.transform = "translateX(1.25rem)";
+            } else {
+              dot.style.transform = "translateX(0)";
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Builder - Santri Hub</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet" />
+
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Merriweather", "serif"],
+            },
+            colors: {
+              "custom-teal": "#00bfa5",
+              "santri-hub-dark": "#003d4d",
+              teal: {
+                600: "#0d9488",
+                700: "#0f766e",
+              },
+            },
+            animation: {
+              "fade-in-up": "fadeInUp 0.8s ease-out forwards",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* A4 Paper Size Logic */
+      .a4-paper {
+        width: 210mm;
+        min-height: 297mm;
+        background: white;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        margin: 0 auto;
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      @media (max-width: 768px) {
+        .a4-paper {
+          width: 100%;
+          min-height: auto;
+          aspect-ratio: 210/297;
+        }
+      }
+
+      /* Print Logic: Hide everything except the CV Preview */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #cv-preview,
+        #cv-preview * {
+          visibility: visible;
+        }
+        #cv-preview {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+        /* Hide print specific elements */
+        .no-print {
+          display: none !important;
+        }
+        /* Ensure background colors print */
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 text-gray-800 font-sans flex flex-col min-h-screen">
+    <!-- HEADER (Konsisten dengan Santri Hub) -->
+   <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <img class="w-20" src="img/logo santri hub.png" alt="Santri Hub" />
+          </div>
+
+          <!-- Navigation (desktop) -->
+          <nav id="navbar" class="hidden md:flex space-x-8">
+            <a href="home.html" class="text-teal-400 font-bold">Home</a>
+            <a href="kampus.html" class="hover:text-custom-teal font-bold">Kampus</a>
+            <a href="jalurmasuk3.html" class="hover:text-custom-teal font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-custom-teal font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-custom-teal font-bold">Event</a>
+            <a href="blog.html" class="hover:text-custom-teal font-bold">Blog</a>
+            <div class="relative group">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
+                <span>Layanan</span>
+                <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+              </div>
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Layanan CV </a>
+              </div>
+            </div>
+            <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
+          </nav>
+
+          <!-- Button (desktop) -->
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+              <i class="fa-solid fa-handshake text-teal-500"></i>
+              <span>Donasi</span>
+            </button>
+            <button class="bg-teal-500  text-white font-semibold px-5 py-2 hover:bg-[#EA580C]"> <a href="lp.html">Masuk</a> </button>
+          </div>
+
+          <!-- Hamburger (mobile) -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION: CV TEMPLATE PREVIEW -->
+    <section id="hero-cv" class="bg-white pt-16 pb-24 no-print relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-1/3 h-full bg-teal-50 skew-x-12 translate-x-20 z-0"></div>
+
+      <div class="container mx-auto px-4 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+          <!-- Text Content -->
+          <div class="w-full lg:w-1/2 animate-fade-in-up">
+            <span class="text-teal-600 font-bold tracking-wider uppercase text-sm mb-2 block">Yuk bangun karir dengan Santrihub</span>
+            <h1 class="text-4xl lg:text-5xl font-bold mb-6 text-gray-900 leading-tight">
+              Buat CV Profesional <br />
+              <span class="text-teal-600">Tanpa Ribet</span>
+            </h1>
+            <p class="text-lg text-gray-600 mb-8">Template khusus yang didesain agar ramah ATS (Applicant Tracking System) dan menonjolkan potensi santri. Cukup isi data, langsung jadi PDF.</p>
+            <button onclick="scrollToEditor()" class="bg-[#00505a] text-white font-bold py-4 px-8 rounded-full hover:bg-teal-800 transition shadow-lg hover:shadow-teal-500/30 flex items-center gap-3">
+              <span>Buat CV Saya Sekarang</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="mt-8 flex items-center gap-4 text-sm text-gray-500">
+              <div class="flex items-center gap-1"><i class="fa-solid fa-check text-teal-500"></i> Gratis</div>
+              <div class="flex items-center gap-1"><i class="fa-solid fa-check text-teal-500"></i> Instan</div>
+              <div class="flex items-center gap-1"><i class="fa-solid fa-check text-teal-500"></i> Format A4</div>
+            </div>
+          </div>
+
+          <!-- Hero Image / Template Showcase -->
+          <div class="w-full lg:w-1/2 relative">
+            <!-- Background Blob -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-teal-100 rounded-full filter blur-3xl -z-10"></div>
+
+            <!-- Floating CV Card -->
+            <div class="relative w-[280px] md:w-[350px] mx-auto bg-white rounded-lg shadow-2xl border border-gray-200 transform -rotate-3 hover:rotate-0 transition duration-500 cursor-pointer" onclick="scrollToEditor()">
+              <!-- Mini CV Mockup -->
+              <div class="p-4 border-b border-gray-100 flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-gray-200"></div>
+                <div class="space-y-2 w-full">
+                  <div class="h-3 bg-gray-800 rounded w-3/4"></div>
+                  <div class="h-2 bg-teal-500 rounded w-1/2"></div>
+                </div>
+              </div>
+              <div class="p-4 space-y-3">
+                <div class="h-2 bg-gray-200 rounded w-full"></div>
+                <div class="h-2 bg-gray-200 rounded w-full"></div>
+                <div class="h-2 bg-gray-200 rounded w-5/6"></div>
+                <div class="mt-4 flex gap-2">
+                  <div class="w-1/3 h-20 bg-gray-100 rounded"></div>
+                  <div class="w-2/3 h-20 bg-gray-100 rounded"></div>
+                </div>
+              </div>
+              <!-- Overlay Button -->
+              <div class="absolute inset-0 bg-black/5 flex items-center justify-center opacity-0 hover:opacity-100 transition backdrop-blur-[1px] rounded-lg">
+                <span class="bg-white text-teal-800 px-4 py-2 rounded-full font-bold shadow-lg text-sm">Klik untuk Edit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN APP: CV BUILDER -->
+    <main id="cv-builder-app" class="flex-grow container mx-auto px-4 lg:px-8 py-12 hidden opacity-0 transition-opacity duration-700 my-3">
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- LEFT PANEL: INPUT FORM -->
+        <div class="w-full lg:w-5/12 no-print">
+          <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24 h-[85vh] overflow-y-auto border border-gray-200 custom-scrollbar">
+            <div class="flex justify-between items-center mb-6">
+              <h2 class="text-2xl font-bold text-[#00505a]">Isi Data Diri</h2>
+              <button onclick="printCV()" class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition"><i class="fa-solid fa-download"></i> Simpan PDF</button>
+            </div>
+
+            <form class="space-y-6">
+              <!-- 1. Profil -->
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">1. Profil Utama</h3>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Nama Lengkap</label>
+                  <input type="text" id="input-name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none transition" placeholder="Nama Lengkap Anda" oninput="updateCV()" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Posisi / Gelar</label>
+                  <input type="text" id="input-title" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none transition" placeholder="Contoh: Web Developer / Hafizh 30 Juz" oninput="updateCV()" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Tentang Saya</label>
+                  <textarea
+                    id="input-about"
+                    rows="4"
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none transition"
+                    placeholder="Deskripsi singkat tentang diri Anda..."
+                    oninput="updateCV()"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- 2. Kontak -->
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">2. Kontak</h3>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Email</label>
+                    <input type="email" id="input-email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="email@contoh.com" oninput="updateCV()" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-500 uppercase mb-1">No. HP</label>
+                    <input type="text" id="input-phone" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="+62 812..." oninput="updateCV()" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Lokasi</label>
+                  <input type="text" id="input-location" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Jakarta, Indonesia" oninput="updateCV()" />
+                </div>
+              </div>
+
+              <!-- 3. Pendidikan -->
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">3. Pendidikan Terakhir</h3>
+                <div>
+                  <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Nama Institusi / Pesantren</label>
+                  <input type="text" id="input-edu-school" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Universitas / Pondok Pesantren..." oninput="updateCV()" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Jurusan / Fokus</label>
+                    <input type="text" id="input-edu-major" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Teknik Informatika" oninput="updateCV()" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-gray-500 uppercase mb-1">Tahun</label>
+                    <input type="text" id="input-edu-year" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="2018 - 2022" oninput="updateCV()" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Keahlian -->
+              <div class="space-y-4">
+                <h3 class="text-lg font-semibold text-gray-700 border-b pb-2">4. Keahlian (Pisahkan dengan koma)</h3>
+                <input type="text" id="input-skills" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Public Speaking, Bahasa Arab, Desain Grafis..." oninput="updateSkills()" />
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: PREVIEW A4 -->
+        <div class="w-full lg:w-7/12 bg-gray-200 rounded-xl p-4 md:p-8 overflow-x-auto flex justify-center">
+          <!-- A4 PAGE START -->
+          <div id="cv-preview" class="a4-paper flex flex-col md:flex-row text-gray-800">
+            <!-- SIDEBAR (Left Column) -->
+            <div class="w-full md:w-1/3 bg-[#00505a] text-white p-8 flex flex-col h-full min-h-[297mm]">
+              <!-- Foto Profil Area -->
+              <div class="w-32 h-32 bg-teal-600 rounded-full mx-auto mb-6 flex items-center justify-center overflow-hidden border-4 border-white/20">
+                <i class="fa-solid fa-user text-5xl text-white/50"></i>
+              </div>
+
+              <!-- Kontak Info -->
+              <div class="mb-8">
+                <h3 class="text-teal-300 font-bold uppercase tracking-widest text-sm border-b border-teal-700 pb-2 mb-4">Kontak</h3>
+                <ul class="space-y-4 text-sm">
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-envelope mt-1 text-teal-300"></i>
+                    <span id="preview-email" class="break-all text-gray-200">email@anda.com</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-phone mt-1 text-teal-300"></i>
+                    <span id="preview-phone" class="text-gray-200">0812-xxxx-xxxx</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i class="fa-solid fa-location-dot mt-1 text-teal-300"></i>
+                    <span id="preview-location" class="text-gray-200">Kota, Negara</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Skills -->
+              <div class="mb-8 flex-grow">
+                <h3 class="text-teal-300 font-bold uppercase tracking-widest text-sm border-b border-teal-700 pb-2 mb-4">Keahlian</h3>
+                <ul id="preview-skills-list" class="space-y-2 text-sm text-gray-200">
+                  <li>• Keahlian 1</li>
+                  <li>• Keahlian 2</li>
+                  <li>• Keahlian 3</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- MAIN CONTENT (Right Column) -->
+            <div class="w-full md:w-2/3 bg-white p-8">
+              <!-- Header Nama -->
+              <div class="mb-10 pt-4">
+                <h1 id="preview-name" class="text-4xl font-bold text-[#00505a] uppercase leading-none mb-2">NAMA ANDA</h1>
+                <h2 id="preview-title" class="text-xl text-teal-600 font-medium tracking-wide">PROFESI / POSISI</h2>
+              </div>
+
+              <!-- Tentang Saya -->
+              <div class="mb-8">
+                <h3 class="text-gray-800 font-bold uppercase tracking-widest text-sm border-b-2 border-gray-200 pb-2 mb-4">Tentang Saya</h3>
+                <p id="preview-about" class="text-gray-600 text-sm leading-relaxed text-justify">
+                  Tuliskan deskripsi singkat mengenai profesionalisme, pengalaman, dan tujuan karir Anda di sini. Ini adalah bagian penting untuk menarik perhatian perekrut.
+                </p>
+              </div>
+
+              <!-- Pendidikan -->
+              <div class="mb-8">
+                <h3 class="text-gray-800 font-bold uppercase tracking-widest text-sm border-b-2 border-gray-200 pb-2 mb-4">Pendidikan</h3>
+                <div class="mb-4">
+                  <h4 id="preview-edu-school" class="font-bold text-gray-800 text-lg">Nama Institusi</h4>
+                  <div class="flex justify-between items-center mb-1">
+                    <span id="preview-edu-major" class="text-teal-600 font-medium text-sm">Jurusan</span>
+                    <span id="preview-edu-year" class="text-gray-500 text-xs bg-gray-100 px-2 py-1 rounded">Tahun</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pengalaman (Placeholder Static) -->
+              <div class="mb-8">
+                <h3 class="text-gray-800 font-bold uppercase tracking-widest text-sm border-b-2 border-gray-200 pb-2 mb-4">Pengalaman</h3>
+                <div class="mb-4">
+                  <h4 class="font-bold text-gray-800 text-lg">Posisi Pekerjaan</h4>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-teal-600 font-medium text-sm">Nama Perusahaan</span>
+                    <span class="text-gray-500 text-xs bg-gray-100 px-2 py-1 rounded">2020 - Sekarang</span>
+                  </div>
+                  <p class="text-gray-600 text-sm leading-relaxed">
+                    • Deskripsi tugas dan pencapaian Anda di posisi ini.<br />
+                    • Fokus pada hasil dan kontribusi yang diberikan.<br />
+                    • (Bagian ini statis sebagai contoh template).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- A4 PAGE END -->
+
+          
+        </div>
+      </div>
+    </main>
+    <div class="text-center my-12">
+            <a href="user/cv.html" class="bg-[#02b7b5] hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center space-x-2 shadow-lg">
+              <span>Mau buat cv yang lebih menarik ? Login Sekarang </span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+    <!-- FOOTER (Konsisten dengan Santri Hub) -->
+    <footer class="bg-gray-800 text-white mt-auto no-print">
+      <div class="container mx-auto px-4 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <h3 class="text-2xl font-bold">Santri Hub</h3>
+            <p class="text-gray-400 text-sm">Platform edukasi masa depan santri.</p>
+          </div>
+          <p class="text-gray-500 text-sm">&copy; 2022 Santri Inovasi Indonesia</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // Fungsi Scroll Transisi dari Hero ke Editor
+      function scrollToEditor() {
+        const hero = document.getElementById("hero-cv");
+        const app = document.getElementById("cv-builder-app");
+
+        // Tampilkan app
+        app.classList.remove("hidden");
+
+        // Animasi fade in
+        setTimeout(() => {
+          app.classList.remove("opacity-0");
+        }, 50);
+
+        // Scroll smooth ke app
+        app.scrollIntoView({ behavior: "smooth" });
+      }
+
+      // Fungsi Update Text Real-time
+      function updateCV() {
+        // Mapping ID input ke ID preview
+        const fields = [
+          { input: "input-name", preview: "preview-name", default: "NAMA ANDA" },
+          { input: "input-title", preview: "preview-title", default: "PROFESI / POSISI" },
+          { input: "input-about", preview: "preview-about", default: "Deskripsi tentang diri Anda..." },
+          { input: "input-email", preview: "preview-email", default: "email@anda.com" },
+          { input: "input-phone", preview: "preview-phone", default: "0812-xxxx-xxxx" },
+          { input: "input-location", preview: "preview-location", default: "Kota, Negara" },
+          { input: "input-edu-school", preview: "preview-edu-school", default: "Nama Institusi" },
+          { input: "input-edu-major", preview: "preview-edu-major", default: "Jurusan" },
+          { input: "input-edu-year", preview: "preview-edu-year", default: "Tahun" },
+        ];
+
+        fields.forEach((field) => {
+          const inputVal = document.getElementById(field.input).value;
+          const previewEl = document.getElementById(field.preview);
+
+          // Update text atau kembali ke default jika kosong
+          previewEl.textContent = inputVal.trim() !== "" ? inputVal : field.default;
+        });
+      }
+
+      // Fungsi Khusus Update Skill (Comma separated)
+      function updateSkills() {
+        const input = document.getElementById("input-skills").value;
+        const list = document.getElementById("preview-skills-list");
+
+        // Clear list
+        list.innerHTML = "";
+
+        if (input.trim() === "") {
+          list.innerHTML = "<li>• Keahlian 1</li><li>• Keahlian 2</li>";
+          return;
+        }
+
+        // Split by comma
+        const skills = input.split(",");
+        skills.forEach((skill) => {
+          if (skill.trim() !== "") {
+            const li = document.createElement("li");
+            li.textContent = "• " + skill.trim();
+            list.appendChild(li);
+          }
+        });
+      }
+
+      // Fungsi Cetak
+      function printCV() {
+        window.print();
+      }
+    </script>
+  </body>
+</html>

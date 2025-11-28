@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- (BARU) Judul Halaman Diubah -->
+    <title>Beasiswa Saya - Dasbor Pengguna</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Memuat Toastr CSS (Opsional, disimpan untuk konsistensi) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+      xintegrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8MyKnFMS5GlnNbmOg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* Default background */
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Utilitas untuk menyembunyikan scrollbar */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Kustomisasi Toastr */
+      #toast-container > .toast-success {
+        background-color: #10b981;
+      }
+      #toast-container > .toast-error {
+        background-color: #ef4444;
+      }
+      #toast-container > .toast-info {
+        background-color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Layout dasbor -->
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <!-- Logo di Sidebar -->
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+         <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" />
+        </div>
+
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+           <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4 "></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Latar belakang overlay untuk mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar / Header -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <!-- Tombol Menu Mobile -->
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <!-- (BARU) Judul Halaman Diubah -->
+              <div class="hidden md:block">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Beasiswa Saya</h2>
+              </div>
+
+              <!-- Ikon Kanan (Notifikasi & Profil) -->
+              <div class="flex items-center space-x-5">
+                <!-- Tombol Dark Mode -->
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">3</span>
+                </a>
+
+                <!-- Dropdown Profil -->
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <!-- Menu Dropdown -->
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- (BARU) KONTEN UTAMA HALAMAN BEASISWA -->
+        <!-- ======================================================= -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-7xl space-y-8">
+            <!-- Bagian 1: Kampus Tersimpan -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+              <div class="p-5 border-b dark:border-gray-700">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">🏛️ Kampus yang Anda Simpan</h2>
+              </div>
+              <div class="p-6">
+                <!-- Tampilan jika ada data -->
+                <ul class="space-y-4">
+                  <!-- Item 1 -->
+                  <li class="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg gap-3">
+                    <div class="flex items-center space-x-4">
+                      <img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" src="https://placehold.co/48x48/003366/FFFFFF?text=UI" alt="Logo UI" />
+                      <div>
+                        <p class="font-semibold text-gray-900 dark:text-white">Universitas Indonesia</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Depok, Jawa Barat</p>
+                      </div>
+                    </div>
+                    <a href="#" class="px-3 py-1 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors flex-shrink-0">Lihat Detail</a>
+                  </li>
+                  <!-- Item 2 -->
+                  <li class="flex flex-col sm:flex-row items-start sm:items-center sm:justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg gap-3">
+                    <div class="flex items-center space-x-4">
+                      <img class="w-12 h-12 rounded-lg object-cover flex-shrink-0" src="https://placehold.co/48x48/A6192E/FFFFFF?text=UH" alt="Logo Unhas" />
+                      <div>
+                        <p class="font-semibold text-gray-900 dark:text-white">Universitas Hasanuddin</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400">Makassar, Sulawesi Selatan</p>
+                      </div>
+                    </div>
+                    <a href="#" class="px-3 py-1 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors flex-shrink-0">Lihat Detail</a>
+                  </li>
+                </ul>
+
+                <!-- Tampilan jika kosong (hapus 'hidden' untuk menampilkan) -->
+                <div class="text-center py-8 hidden">
+                  <p class="text-gray-500 dark:text-gray-400 mb-4">Anda belum menyimpan kampus apa pun.</p>
+                  <a href="#" class="px-5 py-2 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors"> <i class="fas fa-globe mr-2"></i>Jelajahi Kampus </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 2: Jalur Masuk Tersimpan -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+              <div class="p-5 border-b dark:border-gray-700">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">🎯 Jalur Masuk Favorit Anda</h2>
+              </div>
+              <div class="p-6">
+                <!-- Tampilan jika ada data -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Item 1 -->
+                  <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+                    <p class="font-semibold text-gray-900 dark:text-white">Seleksi Nasional Berbasis Prestasi (SNBP)</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Jenjang: <span class="font-medium text-gray-800 dark:text-white">S1/D4</span></p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Periode: <span class="font-medium text-gray-800 dark:text-white">14 - 28 Februari 2025</span></p>
+                    <a href="#" class="inline-block mt-3 px-3 py-1 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors">Lihat Detail</a>
+                  </div>
+                  <!-- Item 2 -->
+                  <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600">
+                    <p class="font-semibold text-gray-900 dark:text-white">Jalur Mandiri Unhas (JNS)</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Jenjang: <span class="font-medium text-gray-800 dark:text-white">S1</span></p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300">Periode: <span class="font-medium text-gray-800 dark:text-white">1 - 30 Juni 2025</span></p>
+                    <a href="#" class="inline-block mt-3 px-3 py-1 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors">Lihat Detail</a>
+                  </div>
+                </div>
+
+                <!-- Tampilan jika kosong (hapus 'hidden' untuk menampilkan) -->
+                <div class="text-center py-8 hidden">
+                  <p class="text-gray-500 dark:text-gray-400">Belum ada jalur masuk yang Anda simpan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 3: Beasiswa Tersimpan -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+              <div class="p-5 border-b dark:border-gray-700">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">🎓 Beasiswa yang Anda Simpan</h2>
+              </div>
+              <div class="p-6">
+                <!-- Tampilan jika ada data -->
+                <div class="space-y-4">
+                  <!-- Item 1 (Aktif) -->
+                  <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                      <p class="font-semibold text-gray-900 dark:text-white">Beasiswa Unggulan Kemdikbud</p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Penyelenggara: <span class="font-medium text-gray-800 dark:text-white">Kemdikbud RISTEK</span></p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Deadline: <span class="font-medium text-teal-600 dark:text-teal-400">15 November 2025</span></p>
+                    </div>
+                    <a href="#" class="flex-shrink-0 px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors self-start md:self-center"> Lihat Detail <i class="fas fa-arrow-right ml-1"></i> </a>
+                  </div>
+                  <!-- Item 2 (Ditutup) -->
+                  <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-600 flex flex-col md:flex-row md:items-center md:justify-between gap-3 opacity-70">
+                    <div>
+                      <div class="flex items-center gap-3">
+                        <p class="font-semibold text-gray-900 dark:text-white">Djarum Beasiswa Plus</p>
+                        <span class="text-xs font-medium bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300 px-2 py-0.5 rounded-full flex-shrink-0">Ditutup ⏰</span>
+                      </div>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Penyelenggara: <span class="font-medium text-gray-800 dark:text-white">Djarum Foundation</span></p>
+                      <p class="text-sm text-gray-600 dark:text-gray-300">Deadline: <span class="font-medium text-red-600 dark:text-red-400">30 Mei 2025</span></p>
+                    </div>
+                    <a href="#" class="flex-shrink-0 px-4 py-2 text-sm bg-gray-500 text-white font-semibold rounded-lg cursor-not-allowed self-start md:self-center"> Lihat Detail </a>
+                  </div>
+                </div>
+
+                <!-- Tampilan jika kosong (hapus 'hidden' untuk menampilkan) -->
+                <div class="text-center py-8 hidden">
+                  <p class="text-gray-500 dark:text-gray-400 mb-4">Anda belum menyimpan beasiswa apa pun.</p>
+                  <a href="#" class="px-5 py-2 text-sm bg-teal-500 text-white font-semibold rounded-lg hover:bg-teal-600 transition-colors"> <i class="fas fa-search mr-2"></i>Jelajahi Beasiswa </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <!-- ======================================================= -->
+        <!-- AKHIR KONTEN UTAMA -->
+        <!-- ======================================================= -->
+      </div>
+    </div>
+
+    <!-- (BARU) Modal dan script spesifik profil dihapus, hanya script layout dasar yang disimpan -->
+
+    <!-- Memuat jQuery (Diperlukan oleh Toastr) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+      xintegrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- Memuat Toastr JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+      xintegrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script>
+      // --- Konfigurasi Toastr ---
+      toastr.options = {
+        closeButton: true,
+        debug: false,
+        newestOnTop: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        preventDuplicates: false,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        timeOut: "5000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+      };
+
+      // --- Dark Mode Toggle ---
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+        if (currentTheme === "dark") {
+          applyTheme("light");
+        } else {
+          applyTheme("dark");
+        }
+      });
+
+      // --- Sidebar Toggle ---
+      function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // --- Profile Dropdown Toggle ---
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById("profile-dropdown");
+        dropdown.classList.toggle("hidden");
+      }
+
+      document.addEventListener("click", function (event) {
+        const container = document.getElementById("profile-dropdown-container");
+        const dropdown = document.getElementById("profile-dropdown");
+        if (container && dropdown && !container.contains(event.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // (BARU) Script spesifik untuk modal profil, tab, edit, dll. telah dihapus
+      // karena tidak relevan untuk halaman 'beasiswa.html' ini.
+    </script>
+  </body>
+</html>

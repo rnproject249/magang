@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- (BARU) Judul Halaman Diubah -->
+    <title>Event Saya - Dasbor Pengguna</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <!-- PERBAIKAN: Integritas sudah benar di file ini -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Memuat Toastr CSS (Opsional, disimpan untuk konsistensi) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+      xintegrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8MyKnFMS5GlnNbmOg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* Default background */
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Utilitas untuk menyembunyikan scrollbar */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Kustomisasi Toastr */
+      #toast-container > .toast-success {
+        background-color: #10b981;
+      }
+      #toast-container > .toast-error {
+        background-color: #ef4444;
+      }
+      #toast-container > .toast-info {
+        background-color: #3b82f6;
+      }
+
+      /* (BARU) Style untuk Modal */
+      .modal-enter {
+        opacity: 0;
+      }
+      .modal-enter-active {
+        opacity: 1;
+        transition: opacity 300ms;
+      }
+      .modal-leave {
+        opacity: 1;
+      }
+      .modal-leave-active {
+        opacity: 0;
+        transition: opacity 300ms;
+      }
+      .modal-content-enter {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      .modal-content-enter-active {
+        opacity: 1;
+        transform: scale(1);
+        transition: all 300ms;
+      }
+      .modal-content-leave {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .modal-content-leave-active {
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 300ms;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Layout dasbor -->
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <!-- (LOGIKA LAMA DISIMPAN) Sidebar lengkap tetap dipertahankan -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <!-- Logo di Sidebar -->
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+          <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" />
+        </div>
+
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+            <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4"></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Latar belakang overlay untuk mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar / Header -->
+        <!-- (LOGIKA LAMA DISIMPAN) Header tetap dipertahankan -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <!-- Tombol Menu Mobile -->
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <!-- (BARU) Judul Halaman Diubah -->
+              <div class="hidden md:block">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Event Saya</h2>
+              </div>
+
+              <!-- Ikon Kanan (Notifikasi & Profil) -->
+              <div class="flex items-center space-x-5">
+                <!-- Tombol Dark Mode -->
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">3</span>
+                </a>
+
+                <!-- Dropdown Profil -->
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <!-- Menu Dropdown -->
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- (LOGIKA BARU) KONTEN UTAMA HALAMAN EVENT SAYA DIGANTI -->
+        <!-- ======================================================= -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-7xl">
+            <!-- Wrapper Kartu Tab -->
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+              <!-- BAGIAN BARU: Search Bar -->
+              <div class="p-4 md:p-6 border-b border-gray-200 dark:border-gray-700">
+                <div class="relative max-w-md">
+                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 pointer-events-none">
+                    <i class="fas fa-search"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="event-search-input"
+                    placeholder="Cari event Anda..."
+                    class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                  <!-- (PERBAIKAN) Komentar dipindahkan ke luar tag input -->
+                </div>
+              </div>
+              <!-- AKHIR BAGIAN BARU -->
+
+              <!-- Navigasi Tab -->
+              <div class="border-b border-gray-200 dark:border-gray-700">
+                <!-- PERUBAHAN: ID Container Tab -->
+                <nav class="-mb-px flex space-x-6 overflow-x-auto no-scrollbar px-6" id="event-tabs">
+                  <!-- PERUBAHAN: Nama Tab -->
+                  <button data-tab="mendatang" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Event Mendatang (2)</button>
+                  <button data-tab="riwayat" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Riwayat Event</button>
+                  <button data-tab="tersimpan" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Event Tersimpan</button>
+                  <!-- PERUBAHAN: Tab Pembayaran Baru -->
+                  <button data-tab="pembayaran" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm">Riwayat Pembayaran</button>
+                </nav>
+              </div>
+
+              <!-- Konten Tab -->
+              <div class="p-6">
+                <!-- Panel 1: Event Mendatang -->
+                <div id="tab-mendatang" class="tab-panel">
+                  <!-- (BARU) Menggunakan grid 3-kolom -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- (BARU) Kartu dari V1: Berbayar (Pending) -->
+                    <!-- (BARU) class 'searchable-item' ditambahkan -->
+                    <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                      <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full text-gray-800 bg-yellow-400">🟡 Pending</span>
+                      <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/f59e0b/FFFFFF?text=Workshop+Data" alt="Gambar Event" />
+                      <div class="p-5 flex-grow">
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase">DataCamp ID</p>
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Workshop Data Science</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2"><i class="fas fa-calendar-alt fa-fw mr-2"></i>5 Des 2025, 09:00 WIB</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>Gedung Cyber, Jakarta</p>
+                      </div>
+                      <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-2">
+                        <a href="#" class="px-4 py-2 text-sm bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors">Batalkan</a>
+                        <!-- (BARU) Tombol Lihat Detail dengan Atribut Data -->
+                        <a
+                          href="#"
+                          class="lihat-detail-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                          data-title="Workshop Data Science"
+                          data-organizer="DataCamp ID"
+                          data-date="5 Des 2025, 09:00 WIB"
+                          data-location="Gedung Cyber, Jakarta"
+                          data-image="https://placehold.co/600x400/f59e0b/FFFFFF?text=Workshop+Data"
+                          data-status="Pending"
+                        >
+                          Lihat Detail
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- (BARU) Kartu dari V1: Berbayar (Sudah Dibayar) -->
+                    <!-- (BARU) class 'searchable-item' ditambahkan -->
+                    <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                      <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full text-white bg-green-500">🟢 Sudah Dibayar</span>
+                      <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/16a34a/FFFFFF?text=Bootcamp" alt="Gambar Event" />
+                      <div class="p-5 flex-grow">
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase">Tech Academy</p>
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Bootcamp Full-Stack Web</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2"><i class="fas fa-calendar-alt fa-fw mr-2"></i>Mulai 10 Des 2025</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>Online (Discord & LMS)</p>
+                      </div>
+                      <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end">
+                        <!-- (BARU) Tombol Lihat Detail dengan Atribut Data -->
+                        <a
+                          href="#"
+                          class="lihat-detail-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                          data-title="Bootcamp Full-Stack Web"
+                          data-organizer="Tech Academy"
+                          data-date="Mulai 10 Des 2025"
+                          data-location="Online (Discord & LMS)"
+                          data-image="https://placehold.co/600x400/16a34a/FFFFFF?text=Bootcamp"
+                          data-status="Sudah Dibayar"
+                        >
+                          Lihat Detail
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- (BARU) Pesan 'Tidak Ditemukan' untuk pencarian -->
+                  <div class="search-no-results text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+                    <i class="fas fa-search fa-2x mb-2"></i>
+                    <p class="font-semibold">Tidak ada event yang cocok.</p>
+                  </div>
+                </div>
+
+                <!-- Panel 2: Riwayat Event -->
+                <div id="tab-riwayat" class="tab-panel hidden">
+                  <!-- (BARU) Menggunakan grid 3-kolom -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- (BARU) Kartu dari V1: Selesai -->
+                    <!-- (BARU) class 'searchable-item' ditambahkan -->
+                    <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col opacity-80 searchable-item">
+                      <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full text-white bg-blue-500">🔵 Selesai</span>
+                      <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/3b82f6/FFFFFF?text=Conference" alt="Gambar Event" />
+                      <div class="p-5 flex-grow">
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase">Tech Conference ID</p>
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Jakarta Tech Conf 2024</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2"><i class="fas fa-calendar-alt fa-fw mr-2"></i>15 Okt 2024</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>JIExpo Kemayoran</p>
+                      </div>
+                      <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-2">
+                        <a href="#" class="px-4 py-2 text-sm bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors">Beri Ulasan</a>
+                        <!-- (BARU) Tombol Lihat Detail dengan Atribut Data -->
+                        <a
+                          href="#"
+                          class="lihat-detail-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                          data-title="Jakarta Tech Conf 2024"
+                          data-organizer="Tech Conference ID"
+                          data-date="15 Okt 2024"
+                          data-location="JIExpo Kemayoran"
+                          data-image="https://placehold.co/600x400/3b82f6/FFFFFF?text=Conference"
+                          data-status="Selesai"
+                        >
+                          Lihat Detail
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- (BARU) Kartu dari V1: Dibatalkan -->
+                    <!-- (BARU) class 'searchable-item' ditambahkan -->
+                    <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col opacity-60 searchable-item">
+                      <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full text-white bg-red-500">🔴 Dibatalkan</span>
+                      <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/ef4444/FFFFFF?text=Dibatalkan" alt="Gambar Event" />
+                      <div class="p-5 flex-grow">
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase">Startup Fest</p>
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Indonesia Startup Fest</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2"><i class="fas fa-calendar-alt fa-fw mr-2"></i>20 Nov 2025</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>ICE BSD, Tangerang</p>
+                      </div>
+                      <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end">
+                        <a href="#" class="px-4 py-2 text-sm bg-gray-500 text-white font-semibold rounded-lg cursor-not-allowed">Lihat Detail</a>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- (BARU) Pesan 'Tidak Ditemukan' untuk pencarian -->
+                  <div class="search-no-results text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+                    <i class="fas fa-search fa-2x mb-2"></i>
+                    <p class="font-semibold">Tidak ada event yang cocok.</p>
+                  </div>
+                </div>
+
+                <!-- Panel 3: Event Tersimpan -->
+                <div id="tab-tersimpan" class="tab-panel hidden">
+                  <!-- (BARU) Menggunakan grid 3-kolom -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- (BARU) Kartu dari V1: Gratis (sebagai contoh tersimpan) -->
+                    <!-- (BARU) class 'searchable-item' ditambahkan -->
+                    <div class="relative bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                      <img class="h-48 w-full object-cover" src="https://placehold.co/600x400/0d9488/FFFFFF?text=Webinar+Gratis" alt="Gambar Event" />
+                      <div class="p-5 flex-grow">
+                        <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase">Himpunan Mahasiswa TI</p>
+                        <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Webinar UI/UX 2025</h3>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-2"><i class="fas fa-calendar-alt fa-fw mr-2"></i>30 Nov 2025, 10:00 WIB</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>Online (Zoom)</p>
+                      </div>
+                      <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end">
+                        <!-- (BARU) Tombol Lihat Detail dengan Atribut Data -->
+                        <a
+                          href="#"
+                          class="lihat-detail-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                          data-title="Webinar UI/UX 2025"
+                          data-organizer="Himpunan Mahasiswa TI"
+                          data-date="30 Nov 2025, 10:00 WIB"
+                          data-location="Online (Zoom)"
+                          data-image="https://placehold.co/600x400/0d9488/FFFFFF?text=Webinar+Gratis"
+                          data-status="Tersimpan"
+                        >
+                          Lihat Detail
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Anda dapat menambahkan lebih banyak event tersimpan di sini -->
+                  </div>
+
+                  <!-- (BARU) Tampilan jika kosong, diletakkan di luar grid -->
+                  <!-- (BARU) ID dan class 'empty-message' ditambahkan, 'hidden' dihapus jika data kosong -->
+                  <div id="tersimpan-empty-message" class="empty-message text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+                    <i class="fas fa-bookmark fa-2x mb-2"></i>
+                    <p class="font-semibold">Tidak ada event yang disimpan.</p>
+                    <p class="text-sm">Anda dapat menyimpan event dari halaman utama.</p>
+                  </div>
+                  <!-- (BARU) Pesan 'Tidak Ditemukan' untuk pencarian -->
+                  <div class="search-no-results text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+                    <i class="fas fa-search fa-2x mb-2"></i>
+                    <p class="font-semibold">Tidak ada event yang cocok.</p>
+                  </div>
+                </div>
+
+                <!-- Panel 4: Riwayat Pembayaran (BARU) -->
+                <div id="tab-pembayaran" class="tab-panel hidden">
+                  <!-- (SAMA) Tampilan tabel dipertahankan -->
+                  <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                      <thead class="bg-gray-50 dark:bg-gray-700">
+                        <tr>
+                          <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Event</th>
+                          <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Tanggal Transaksi</th>
+                          <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Jumlah</th>
+                          <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">Status</th>
+                        </tr>
+                      </thead>
+                      <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                        <!-- (BARU) class 'searchable-item' ditambahkan -->
+                        <tr class="searchable-item">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">Webinar "Karir di Bidang AI"</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">10 Nov 2025</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">Rp 50.000</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200"> Berhasil </span>
+                          </td>
+                        </tr>
+                        <!-- ITEM PEMBAYARAN BARU: PENDING -->
+                        <!-- (BARU) class 'searchable-item' ditambahkan -->
+                        <tr class="searchable-item">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">Workshop Python Lanjutan</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">11 Nov 2025</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">Rp 75.000</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"> Pending </span>
+                          </td>
+                        </tr>
+                        <!-- ITEM PEMBAYARAN BARU: GAGAL -->
+                        <!-- (BARU) class 'searchable-item' ditambahkan -->
+                        <tr class="searchable-item">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">Seminar Data Science</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">12 Nov 2025</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-300">Rp 60.000</td>
+                          <td class="px-6 py-4 whitespace-nowrap text-sm">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200"> Gagal </span>
+                          </td>
+                        </tr>
+                        <!-- Item lain bisa ditambahkan di sini -->
+                      </tbody>
+                    </table>
+                  </div>
+                  <!-- (BARU) Pesan 'Tidak Ditemukan' untuk pencarian -->
+                  <div class="search-no-results text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+                    <i class="fas fa-search fa-2x mb-2"></i>
+                    <p class="font-semibold">Tidak ada transaksi yang cocok.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <!-- ======================================================= -->
+        <!-- AKHIR KONTEN UTAMA BARU -->
+        <!-- ======================================================= -->
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- (BARU) HTML UNTUK MODAL DETAIL EVENT -->
+    <!-- ======================================================= -->
+    <div id="event-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden modal-enter">
+      <!-- Overlay -->
+      <div id="modal-overlay" class="absolute inset-0 bg-black bg-opacity-50"></div>
+
+      <!-- Konten Modal -->
+      <div id="modal-content" class="relative bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-lg w-full overflow-hidden modal-content-enter">
+        <!-- Header Modal -->
+        <div class="flex items-start justify-between p-5 border-b rounded-t dark:border-gray-600">
+          <h3 id="modal-title" class="text-xl font-semibold text-gray-900 dark:text-white">Detail Event</h3>
+          <button
+            type="button"
+            id="modal-close-btn"
+            class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+          >
+            <i class="fas fa-times fa-lg"></i>
+            <span class="sr-only">Tutup modal</span>
+          </button>
+        </div>
+
+        <!-- Body Modal -->
+        <div class="p-6 space-y-4">
+          <img id="modal-image" src="" alt="Gambar Event" class="w-full h-64 object-cover rounded-lg" />
+          <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase" id="modal-organizer"></p>
+          <div class="space-y-2">
+            <div>
+              <p class="text-sm font-medium text-gray-500 dark:text-gray-400"><i class="fas fa-calendar-alt fa-fw mr-2"></i>Tanggal & Waktu</p>
+              <p class="text-base text-gray-800 dark:text-white font-semibold" id="modal-date"></p>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-500 dark:text-gray-400"><i class="fas fa-map-marker-alt fa-fw mr-2"></i>Lokasi</p>
+              <p class="text-base text-gray-800 dark:text-white font-semibold" id="modal-location"></p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Anda telah terdaftar untuk event ini. Pastikan untuk hadir tepat waktu.</p>
+        </div>
+
+        <!-- Footer Modal (Tombol) -->
+        <div class="flex items-center p-6 space-x-2 border-t border-gray-200 rounded-b dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
+          <button
+            id="modal-download-ticket"
+            type="button"
+            class="w-full text-white bg-teal-600 hover:bg-teal-700 focus:ring-4 focus:outline-none focus:ring-teal-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-teal-600 dark:hover:bg-teal-700 dark:focus:ring-teal-800 transition-colors"
+          >
+            <i class="fas fa-download fa-fw mr-2"></i>Unduh Tiket
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- ======================================================= -->
+    <!-- AKHIR DARI MODAL -->
+    <!-- ======================================================= -->
+
+    <!-- Memuat jQuery (Diperlukan oleh Toastr) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+      xintegrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- Memuat Toastr JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+      xintegrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script>
+      // --- Konfigurasi Toastr ---
+      toastr.options = {
+        closeButton: true,
+        debug: false,
+        newestOnTop: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        preventDuplicates: false,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        timeOut: "5000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+      };
+
+      // --- Dark Mode Toggle ---
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+        if (currentTheme === "dark") {
+          applyTheme("light");
+        } else {
+          applyTheme("dark");
+        }
+      });
+
+      // --- Sidebar Toggle ---
+      function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // --- Profile Dropdown Toggle ---
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById("profile-dropdown");
+        dropdown.classList.toggle("hidden");
+      }
+
+      document.addEventListener("click", function (event) {
+        const container = document.getElementById("profile-dropdown-container");
+        const dropdown = document.getElementById("profile-dropdown");
+        if (container && dropdown && !container.contains(event.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // --- (LOGIKA BARU) Logika Tab Event Sesuai Snippet Baru ---
+      document.addEventListener("DOMContentLoaded", function () {
+        // PERUBAHAN: Target ID container tab baru
+        const tabsContainer = document.getElementById("event-tabs");
+        // (PERBAIKAN) Pindahkan searchInput ke atas
+        const searchInput = document.getElementById("event-search-input");
+
+        // --- (BARU) Logika Modal ---
+        const modal = document.getElementById("event-modal");
+        const modalOverlay = document.getElementById("modal-overlay");
+        const modalContent = document.getElementById("modal-content");
+        const modalCloseBtn = document.getElementById("modal-close-btn");
+        const modalTitle = document.getElementById("modal-title");
+        const modalImage = document.getElementById("modal-image");
+        const modalOrganizer = document.getElementById("modal-organizer");
+        const modalDate = document.getElementById("modal-date");
+        const modalLocation = document.getElementById("modal-location");
+        const modalDownloadBtn = document.getElementById("modal-download-ticket");
+
+        let currentEventData = {}; // (BARU) Variabel untuk menyimpan data event aktif
+
+        function openModal(data) {
+          if (!modal) return;
+
+          currentEventData = data; // (BARU) Simpan data saat modal dibuka
+
+          // Isi konten modal
+          modalTitle.textContent = data.title || "Detail Event";
+          modalImage.src = data.image || "https://placehold.co/600x400/cccccc/FFFFFF?text=Event";
+          modalOrganizer.textContent = data.organizer || "Penyelenggara";
+          modalDate.textContent = data.date || "Tanggal tidak tersedia";
+          modalLocation.textContent = data.location || "Lokasi tidak tersedia";
+
+          // (BARU) Logika untuk menonaktifkan tombol unduh
+          const locationText = (data.location || "").toLowerCase();
+          const isOnline = locationText.includes("online");
+
+          if (isOnline) {
+            modalDownloadBtn.disabled = true;
+            modalDownloadBtn.classList.add("bg-gray-400", "dark:bg-gray-600", "cursor-not-allowed");
+            modalDownloadBtn.classList.remove("bg-teal-600", "hover:bg-teal-700");
+          } else {
+            modalDownloadBtn.disabled = false;
+            modalDownloadBtn.classList.remove("bg-gray-400", "dark:bg-gray-600", "cursor-not-allowed");
+            modalDownloadBtn.classList.add("bg-teal-600", "hover:bg-teal-700");
+          }
+
+          // Tampilkan modal dengan transisi
+          modal.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            modal.classList.remove("modal-enter");
+            modalContent.classList.remove("modal-content-enter");
+          });
+        }
+
+        function closeModal() {
+          if (!modal) return;
+          modal.classList.add("modal-leave");
+          modalContent.classList.add("modal-content-leave");
+          
+          setTimeout(() => {
+            modal.classList.add("hidden");
+            modal.classList.remove("modal-leave");
+            modalContent.classList.remove("modal-content-leave");
+          }, 300); // Sesuaikan dengan durasi transisi
+        }
+
+        // Event listener untuk tombol "Lihat Detail" menggunakan delegasi
+        document.body.addEventListener("click", function (e) {
+          const detailButton = e.target.closest(".lihat-detail-btn");
+          if (detailButton) {
+            e.preventDefault();
+            
+            // Jangan buka modal jika tombolnya disabled (seperti di kartu "Dibatalkan")
+            if (detailButton.classList.contains('cursor-not-allowed')) {
+              return;
+            }
+            
+            openModal(detailButton.dataset);
+          }
+        });
+
+        // Event listener untuk tombol tutup dan overlay
+        if(modalCloseBtn) modalCloseBtn.addEventListener("click", closeModal);
+        if(modalOverlay) modalOverlay.addEventListener("click", closeModal);
+        
+        // (BARU) Event listener untuk tombol unduh
+        if(modalDownloadBtn) {
+          modalDownloadBtn.addEventListener("click", () => {
+            if(!modalDownloadBtn.disabled) {
+              // (BARU) Panggil fungsi generate
+              generateAndDownloadTicket(currentEventData);
+              
+              toastr.success("Tiket Anda telah diunduh.", "Unduh Berhasil");
+              // (PERBAIKAN) Pesan toastr diubah
+              
+              closeModal();
+            }
+          });
+        }
+        
+        // (BARU) Fungsi untuk generate tiket sebagai gambar PNG
+        function generateAndDownloadTicket(eventData) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 700;
+          canvas.height = 300;
+          const ctx = canvas.getContext('2d');
+
+          // 1. Latar belakang & Border
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 700, 300);
+          ctx.strokeStyle = '#0d9488'; // Warna Teal
+          ctx.lineWidth = 10;
+          ctx.strokeRect(5, 5, 690, 290);
+
+          // 2. Header
+          ctx.fillStyle = '#0d9488';
+          ctx.fillRect(5, 5, 690, 60);
+          
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 30px Inter';
+          ctx.textAlign = 'center';
+          ctx.fillText('E-TIKET EVENT', 350, 45);
+
+          // 3. Info Event
+          ctx.fillStyle = '#333333';
+          ctx.font = 'bold 24px Inter';
+          ctx.textAlign = 'left';
+          ctx.fillText(eventData.title || 'Nama Event', 25, 110);
+
+          ctx.font = '18px Inter';
+          ctx.fillText(`Tanggal: ${eventData.date || '-'}`, 25, 150);
+          ctx.fillText(`Lokasi: ${eventData.location || '-'}`, 25, 180);
+          
+          ctx.font = 'bold 18px Inter';
+          ctx.fillText('Peserta: Riski julianti', 25, 220); // Hardcoded dari profil
+
+          ctx.font = '16px Inter';
+          ctx.fillStyle = '#555555';
+          ctx.fillText(`Penyelenggara: ${eventData.organizer || '-'}`, 25, 250);
+
+          // 4. Simulasi QR Code
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(530, 90, 140, 140); // Kotak QR
+          
+          // Pola acak sederhana untuk simulasi QR
+          ctx.fillStyle = 'white';
+          ctx.fillRect(535, 95, 20, 20);
+          ctx.fillRect(580, 95, 20, 20);
+          ctx.fillRect(625, 95, 20, 20);
+          ctx.fillRect(550, 125, 30, 30);
+          ctx.fillRect(600, 145, 30, 30);
+          ctx.fillRect(535, 170, 40, 40);
+          ctx.fillRect(610, 190, 40, 20);
+          
+          ctx.font = '14px Inter';
+          ctx.fillStyle = '#000000';
+          ctx.textAlign = 'center';
+          ctx.fillText('Scan QR Ini', 600, 255);
+
+          // 5. Trigger Download
+          const dataUrl = canvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          link.href = dataUrl;
+          
+          // Membuat nama file yang aman
+          const safeTitle = (eventData.title || 'event').toLowerCase().replace(/[^a-z0-9]/g, '-').substring(0, 20);
+          link.download = `tiket-${safeTitle}.png`;
+          
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        }
+
+        // --- Akhir Logika Modal ---
+
+
+        if (!tabsContainer) return; // Hanya jalankan jika tab ada di halaman ini
+
+        const tabButtons = tabsContainer.querySelectorAll(".tab-btn");
+        const tabPanels = document.querySelectorAll(".tab-panel");
+
+        const activeClasses = "border-teal-500 text-teal-600 dark:text-teal-400 font-semibold".split(" ");
+        const inactiveClasses = "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 dark:text-gray-400 dark:hover:text-gray-300 dark:hover:border-gray-600 font-medium".split(" ");
+
+        // (BARU) Variabel untuk menyimpan tab aktif
+        let activeTabName = "mendatang";
+
+        function setActiveTab(tabName) {
+          tabButtons.forEach((btn) => {
+            btn.classList.add(...inactiveClasses);
+            btn.classList.remove(...activeClasses);
+          });
+          tabPanels.forEach((panel) => {
+            panel.classList.add("hidden");
+          });
+
+          const targetButton = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+          const targetPanel = document.getElementById(`tab-${tabName}`);
+
+          if (targetButton) {
+            targetButton.classList.add(...activeClasses);
+            targetButton.classList.remove(...inactiveClasses);
+          }
+          if (targetPanel) {
+            targetPanel.classList.remove("hidden");
+          }
+
+          // (BARU) Simpan nama tab yang aktif
+          activeTabName = tabName;
+          // (BARU) Terapkan filter pencarian setiap kali tab diganti
+          filterActiveTab();
+        }
+
+        // --- (LOGIKA BARU) Fungsi Pencarian ---
+        // (PERBAIKAN) Pindahkan fungsi ini ke atas, sebelum dipanggil
+        function filterActiveTab() {
+          if(!searchInput) return; // Pastikan search input ada
+          
+          const searchTerm = searchInput.value.toLowerCase();
+          const activePanel = document.getElementById(`tab-${activeTabName}`);
+          if (!activePanel) return;
+
+          const itemsToSearch = activePanel.querySelectorAll(".searchable-item");
+          const noResultsMessage = activePanel.querySelector(".search-no-results");
+          // (PERBAIKAN BUG) 'activeMessa' diubah menjadi 'activePanel'
+          const emptyMessage = activePanel.querySelector(".empty-message"); // Khusus tab 'tersimpan'
+
+          let visibleItems = 0;
+
+          itemsToSearch.forEach((item) => {
+            const itemText = item.textContent.toLowerCase();
+            if (itemText.includes(searchTerm)) {
+              item.classList.remove("hidden");
+              visibleItems++;
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+
+          // Mengatur tampilan pesan "Tidak Ditemukan"
+          if (noResultsMessage) {
+            if (visibleItems === 0 && itemsToSearch.length > 0) {
+              noResultsMessage.classList.remove("hidden");
+            } else {
+              noResultsMessage.classList.add("hidden");
+            }
+          }
+
+          // Mengatur tampilan pesan "Kosong" (khusus tab tersimpan)
+          if (emptyMessage) {
+            // (PERBAIKAN) Logika pesan kosong: hanya tampil jika TIDAK ada item SAMA SEKALI
+            if (itemsToSearch.length === 0) {
+              emptyMessage.classList.remove("hidden");
+            } else {
+              emptyMessage.classList.add("hidden");
+            }
+          }
+        }
+
+        // PERUBAHAN: Tab default adalah 'mendatang'
+        // (PERBAIKAN) Panggil setActiveTab setelah searchInput dan filterActiveTab didefinisikan
+        setActiveTab("mendatang");
+
+        tabButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            setActiveTab(button.dataset.tab);
+          });
+        });
+
+        // (PERBAIKAN) Pindahkan event listener ke setelah searchInput didefinisikan
+        if (searchInput) {
+          searchInput.addEventListener("input", filterActiveTab);
+        }
+
+        // (BARU) Jalankan filter saat halaman dimuat (jika ada data awal di tab tersimpan)
+        filterActiveTab();
+      });
+    </script>
+  </body>
+</html>

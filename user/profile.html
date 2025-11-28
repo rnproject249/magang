@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Saya - Dasbor Pengguna</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Memuat Toastr CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+      xintegrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8MyKnFMS5GlnNbmOg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6;
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar,
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar,
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      #toast-container > .toast-success {
+        background-color: #10b981;
+      }
+      #toast-container > .toast-error {
+        background-color: #ef4444;
+      }
+      #toast-container > .toast-info {
+        background-color: #3b82f6;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-200">
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+          <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" onerror="this.src='https://placehold.co/80x80/2dd4bf/FFFFFF?text=Logo'" />
+        </div>
+
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+            <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4"></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Overlay Mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <div>
+                <h1 class="text-xl font-bold text-gray-800 dark:text-white">Profil Saya</h1>
+              </div>
+              <div class="flex items-center space-x-5">
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">3</span>
+                </a>
+
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Isi Halaman Utama -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <!-- Kolom Kiri (Profil Utama) -->
+              <div class="md:col-span-1">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 p-6 sticky top-6">
+                  <div class="flex flex-col items-center">
+                    <div class="relative">
+                      <img
+                        id="profile-image-display"
+                        class="w-32 h-32 rounded-full object-cover border-4 border-gray-200 dark:border-gray-600"
+                        src="https://placehold.co/128x128/2dd4bf/FFFFFF?text=R"
+                        alt="Foto Profil"
+                        onerror="this.src='https://placehold.co/128x128/cccccc/FFFFFF?text=R'"
+                      />
+                      <button
+                        onclick="openEditMainProfile()"
+                        class="absolute -bottom-1 -right-1 w-8 h-8 bg-teal-500 text-white rounded-full border-2 border-white dark:border-gray-800 flex items-center justify-center hover:bg-teal-600 transition-colors shadow-md"
+                        title="Ganti Foto Profil"
+                      >
+                        <i class="fas fa-camera text-sm"></i>
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-2 mt-4">
+                      <h1 id="profile-name-display" class="text-2xl font-bold text-gray-800 dark:text-white">Riski julianti</h1>
+                      <button onclick="openEditMainProfile()" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors" title="Edit Profil">
+                        <i class="fas fa-pencil-alt"></i>
+                      </button>
+                    </div>
+                    <p id="profile-role-display" class="text-gray-600 dark:text-gray-300 font-light">Universitas Islam Nusantara</p>
+                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                      <i class="fas fa-map fa-fw mr-1"></i>
+                      <span id="profile-location-display">Teknik Informatika</span>
+                    </p>
+
+                    <div class="mt-6 w-full text-left">
+                      <h3 class="text-lg font-semibold text-gray-800 dark:text-white border-b dark:border-gray-600 pb-2 mb-3">Media Sosial</h3>
+                      <div class="space-y-2">
+                        <a href="#" target="_blank" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                          <i class="fab fa-linkedin fa-fw w-5 mr-3"></i>
+                          <span id="profile-linkedin-display">riski-julianti</span>
+                        </a>
+                        <a href="#" target="_blank" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                          <i class="fab fa-github fa-fw w-5 mr-3"></i>
+                          <span id="profile-github-display">riskijulianti</span>
+                        </a>
+                        <a href="#" target="_blank" class="flex items-center text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400 transition-colors">
+                          <i class="fas fa-globe fa-fw w-5 mr-3"></i>
+                          <span id="profile-website-display">portofolio.com</span>
+                        </a>
+                      </div>
+                    </div>
+                    <button
+                      onclick="openEditMainProfile()"
+                      class="mt-6 w-full py-2.5 px-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                    >
+                      <i class="fas fa-cog"></i> Edit Profil Utama
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kolom Kanan (Detail Profil) -->
+              <div class="md:col-span-2">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden">
+                  <div class="border-b border-gray-200 dark:border-gray-700">
+                    <nav class="-mb-px flex space-x-6 overflow-x-auto no-scrollbar px-6" id="profile-tabs">
+                      <button data-tab="overview" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-teal-500 text-teal-600 dark:text-teal-400 font-semibold">Ringkasan</button>
+                      <button data-tab="experience" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">Pengalaman</button>
+                      <button data-tab="education" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">Pendidikan</button>
+                      <button data-tab="achievements" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">Prestasi</button>
+                      <button data-tab="certifications" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">Sertifikasi</button>
+                      <button data-tab="skills" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">Keahlian</button>
+                      <button data-tab="cv" class="tab-btn whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400">CV</button>
+                    </nav>
+                  </div>
+
+                  <div class="p-6">
+                    <!-- Panel 1: Ringkasan -->
+                    <div id="tab-overview" class="tab-panel space-y-6">
+                      <div>
+                        <div class="flex justify-between items-center mb-2">
+                          <h3 class="text-xl font-bold text-gray-800 dark:text-white">Tentang Saya</h3>
+                          <button onclick="openEditAbout()" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors" title="Edit Tentang Saya">
+                            <i class="fas fa-pencil-alt"></i>
+                          </button>
+                        </div>
+                        <p id="profile-about-display" class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                          Saya adalah mahasiswa Teknik Informatika semester 5 yang bersemangat tentang pengembangan web dan data sains. Aktif mencari peluang magang dan beasiswa untuk mengembangkan keterampilan dan berkontribusi pada proyek
+                          yang menantang.
+                        </p>
+                      </div>
+                        <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Pendidikan Terakhir</h3>
+                        <button onclick="openTambahPendidikan()" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-plus-circle"></i> Tambah</button>
+                      </div>
+                      <div class="space-y-4" id="pendidikan-list">
+                        <div class="flex items-start" id="pendidikan-1">
+                          <div class="flex-shrink-0 h-10 w-10 bg-teal-400 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                          </div>
+                          <div class="ml-4 flex-1">
+                            <div class="flex justify-between items-center">
+                              <p class="font-semibold text-gray-900 dark:text-white">Universitas Bina Nusantara</p>
+                              <div class="flex-shrink-0 space-x-3">
+                                <button onclick="openEditPendidikan(this)" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400"><i class="fas fa-pencil-alt"></i></button>
+                                <button onclick="openHapusModal('pendidikan-1')" class="text-gray-400 hover:text-red-600 dark:hover:text-red-500"><i class="fas fa-trash"></i></button>
+                              </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300">Sarjana Komputer, Teknik Informatika</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">2023 - 2027</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IPK: 3.85</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="border-t pt-4 dark:border-gray-700">
+                        <div class="flex justify-between items-center mb-4">
+                          <h3 class="text-xl font-bold text-gray-800 dark:text-white">Informasi Kontak</h3>
+                          <button onclick="openEditContact()" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400 transition-colors" title="Edit Info Kontak">
+                            <i class="fas fa-pencil-alt"></i>
+                          </button>
+                        </div>
+                        <dl class="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+                          <div class="sm:col-span-1">
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Email</dt>
+                            <dd id="profile-email-display" class="mt-1 text-sm text-gray-900 dark:text-white">riski.julianti@example.com</dd>
+                          </div>
+                          <div class="sm:col-span-1">
+                            <dt class="text-sm font-medium text-gray-500 dark:text-gray-400">Telepon</dt>
+                            <dd id="profile-phone-display" class="mt-1 text-sm text-gray-900 dark:text-white">(+62) 812-3456-7890</dd>
+                          </div>
+                        </dl>
+
+                          <div class="text-center mt-12">
+                  <a
+                    href="cv.html"
+                    class="bg-[#02b7b5] hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition duration-300 inline-flex items-center space-x-2 shadow-xl animate-pulse ring-2 ring-[#02b7b5] ring-offset-2 ring-offset-white"
+                  >
+                    <span>Mau buat cv ? klik disini sekarang</span>
+                    <i class="fas fa-arrow-right"></i>
+                  </a>
+                </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 2: Pengalaman -->
+                    <div id="tab-experience" class="tab-panel hidden space-y-4">
+                      <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Pengalaman & Organisasi</h3>
+                        <button onclick="openTambahPengalaman()" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-plus-circle"></i> Tambah</button>
+                      </div>
+                      <ul role="list" class="-mb-8" id="pengalaman-list">
+                        <li id="pengalaman-1">
+                          <div class="relative pb-8">
+                            <span class="absolute left-4 top-4 -ml-px h-full w-0.5 bg-gray-200 dark:bg-gray-600" aria-hidden="true"></span>
+                            <div class="relative flex items-start space-x-3">
+                              <div class="h-8 w-8 bg-teal-400 rounded-full ring-8 ring-white dark:ring-gray-800 flex items-center justify-center">
+                                <i class="fas fa-briefcase text-white"></i>
+                              </div>
+                              <div class="min-w-0 flex-1 py-0">
+                                <div class="flex justify-between items-center">
+                                  <p class="font-semibold text-gray-900 dark:text-white">Web Developer Intern</p>
+                                  <div class="flex-shrink-0 space-x-3">
+                                    <button onclick="openEditPengalaman(this)" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400"><i class="fas fa-pencil-alt"></i></button>
+                                    <button onclick="openHapusModal('pengalaman-1')" class="text-gray-400 hover:text-red-600 dark:hover:text-red-500"><i class="fas fa-trash"></i></button>
+                                  </div>
+                                </div>
+                                <p class="font-medium text-gray-600 dark:text-gray-300">PT Maju Teknologi</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">Jun 2025 - Agu 2025</p>
+                                <p class="mt-2 text-gray-600 dark:text-gray-300 text-sm">Membantu pengembangan dashboard internal menggunakan React.js.</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Panel 3: Pendidikan -->
+                    <div id="tab-education" class="tab-panel hidden space-y-4">
+                      <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Pendidikan</h3>
+                        <button onclick="openTambahPendidikan()" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-plus-circle"></i> Tambah</button>
+                      </div>
+                      <div class="space-y-4" id="pendidikan-list-full">
+                        <!-- Pendidikan items will be mirrored here or separate logic if needed, for now using same structure -->
+                        <div class="flex items-start" id="pendidikan-main-1">
+                           <!-- Content mirrored manually for demo structure consistency -->
+                          <div class="flex-shrink-0 h-10 w-10 bg-teal-400 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                          </div>
+                          <div class="ml-4 flex-1">
+                            <div class="flex justify-between items-center">
+                              <p class="font-semibold text-gray-900 dark:text-white">Universitas Bina Nusantara</p>
+                              <div class="flex-shrink-0 space-x-3">
+                                <button onclick="openEditPendidikan(this)" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400"><i class="fas fa-pencil-alt"></i></button>
+                                <button onclick="openHapusModal('pendidikan-main-1')" class="text-gray-400 hover:text-red-600 dark:hover:text-red-500"><i class="fas fa-trash"></i></button>
+                              </div>
+                            </div>
+                            <p class="text-gray-600 dark:text-gray-300">Sarjana Komputer, Teknik Informatika</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">2023 - 2027</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IPK: 3.85</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 4: Prestasi -->
+                    <div id="tab-achievements" class="tab-panel hidden space-y-4">
+                        <div class="flex justify-between items-center mb-4">
+                          <h3 class="text-xl font-bold text-gray-800 dark:text-white">Prestasi</h3>
+                          <button onclick="openTambahPrestasi()" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-plus-circle"></i> Tambah</button>
+                        </div>
+                        <ul id="prestasi-list" class="space-y-4">
+                            <li id="prestasi-1"
+                              data-image="https://placehold.co/400x300/e2e8f0/475569?text=Hackathon"
+                              class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 flex items-start gap-4">
+                              <div class="flex-shrink-0 h-12 w-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center">
+                                <i class="fas fa-trophy text-yellow-600 dark:text-yellow-400 text-lg"></i>
+                              </div>
+                              <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                  <h4 class="font-bold text-gray-800 dark:text-white truncate">Juara 1 Hackathon Nasional</h4>
+                                  <div class="flex gap-2 ml-2">
+                                    <button onclick="openEditPrestasi(this)"
+                                            class="text-gray-400 hover:text-teal-600">
+                                      <i class="fas fa-pencil-alt"></i>
+                                    </button>
+                                    <button onclick="openHapusModal('prestasi-1')"
+                                            class="text-gray-400 hover:text-red-600">
+                                      <i class="fas fa-trash"></i>
+                                    </button>
+                                  </div>
+                                </div>
+                                <p class="text-teal-600 font-medium">Kominfo</p>
+                                <p class="text-sm text-gray-500 mt-1">2024</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">Membangun solusi smart city berbasis IoT.</p>
+                                <!-- IMAGE PREVIEW -->
+                                <img src="https://placehold.co/400x300/e2e8f0/475569?text=Hackathon"
+                                     class="mt-3 w-32 h-32 object-cover rounded-lg border border-gray-300">
+                              </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panel 5: Sertifikasi -->
+                    <div id="tab-certifications" class="tab-panel hidden space-y-4">
+                      <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Pelatihan & Sertifikasi</h3>
+                        <button onclick="openTambahSertifikasi()" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-plus-circle"></i> Tambah</button>
+                      </div>
+                      <div id="sertifikasi-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div id="sertifikasi-1" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 flex flex-col h-full relative group hover:shadow-md transition-shadow">
+                          <div class="absolute top-3 right-3 flex gap-2">
+                            <button onclick="openEditSertifikasi(this)" class="text-gray-400 hover:text-teal-600 dark:hover:text-teal-400"><i class="fas fa-pencil-alt"></i></button>
+                            <button onclick="openHapusModal('sertifikasi-1')" class="text-gray-400 hover:text-red-600 dark:hover:text-red-500"><i class="fas fa-trash"></i></button>
+                          </div>
+                          <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                              <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="overflow-hidden pr-12">
+                              <h4 class="font-bold text-gray-800 dark:text-white text-sm truncate" title="Google Data Analytics">Google Data Analytics</h4>
+                              <p class="text-xs text-gray-500 dark:text-gray-400">Coursera</p>
+                            </div>
+                          </div>
+                          <div class="mt-auto pt-3 border-t dark:border-gray-700 flex justify-between items-center text-xs">
+                            <span class="text-gray-500">Terbit: Des 2023</span>
+                            <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-gray-600 dark:text-gray-300 font-mono">ID: GD-12345</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Panel 6: Keahlian -->
+                    <div id="tab-skills" class="tab-panel hidden space-y-4">
+                      <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">Keahlian</h3>
+                        <button onclick="openModal('keahlian-modal')" class="text-teal-600 dark:text-teal-400 font-semibold text-sm hover:underline flex items-center gap-1"><i class="fas fa-pencil-alt mr-1"></i> Atur</button>
+                      </div>
+                      <div class="flex flex-wrap gap-2" id="tech-skills-container">
+                        <span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full">JavaScript</span>
+                        <span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full">React.js</span>
+                        <span class="bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200 text-sm font-medium px-3 py-1 rounded-full">Tailwind CSS</span>
+                      </div>
+                    </div>
+                    <div id="tab-cv" class="tab-panel hidden space-y-4">
+                      <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-gray-800 dark:text-white">CV</h3>
+                      </div>
+                      <div class="flex flex-wrap gap-2" id="tech-skills-container-2">
+                        <!-- GAYA 3: Card Style (Professional) -->
+                        <section class="bg-white p-6 rounded-xl shadow-sm w-full">
+                          <div class="flex items-center justify-center w-full">
+                            <div class="w-full rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
+                              <div class="flex flex-col sm:flex-row items-center gap-4">
+                                <!-- Icon Container -->
+                                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+                                  <i class="fa-regular fa-file-lines text-xl"></i>
+                                </div>
+
+                                <!-- Text Content -->
+                                <div class="flex-1 text-center sm:text-left">
+                                  <h3 class="text-base font-semibold text-gray-900">Resume / CV</h3>
+                                  <p class="text-sm text-gray-500">Upload CV terbaru Anda</p>
+                                </div>
+
+                                <!-- Button Wrapper -->
+                                <div class="relative">
+                                  <input type="file" id="cv-upload-btn" class="hidden" accept=".pdf,.doc,.docx" onchange="updateFileName('cv-upload-btn', 'file-name-3')" />
+                                  <label
+                                    for="cv-upload-btn"
+                                    class="cursor-pointer inline-flex items-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 transition-colors"
+                                  >
+                                    <i class="fa-solid fa-upload mr-2 text-gray-400"></i>
+                                    Pilih File
+                                  </label>
+                                </div>
+                              </div>
+                              <!-- Feedback Area -->
+                              <div class="mt-3 text-center sm:text-right">
+                                <span id="file-name-3" class="text-xs font-medium text-emerald-600"></span>
+                              </div>
+                            </div>
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Modal 1: Edit Profil Utama -->
+    <div id="main-profile-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50 transition-opacity" onclick="closeModal('main-profile-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2 transform transition-all">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col max-h-[90vh]">
+          <div class="flex justify-between items-center p-5 border-b dark:border-gray-700">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white">Edit Profil Utama</h3>
+            <button onclick="closeModal('main-profile-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white">
+              <i class="fas fa-times fa-lg"></i>
+            </button>
+          </div>
+          <div class="p-6 overflow-y-auto">
+            <form id="main-profile-form" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Foto Profil (Upload)</label>
+                <div class="flex items-center justify-center w-full">
+                  <label
+                    for="edit_foto_file"
+                    class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:border-gray-600 transition-colors"
+                  >
+                    <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                      <i class="fas fa-cloud-upload-alt text-2xl text-gray-500 dark:text-gray-400 mb-2"></i>
+                      <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Klik untuk upload</span></p>
+                      <p class="text-xs text-gray-500 dark:text-gray-400">JPG, PNG (Max 2MB)</p>
+                    </div>
+                    <input id="edit_foto_file" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nama Lengkap</label>
+                <input type="text" id="edit_nama" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Jabatan/Role</label>
+                <input type="text" id="edit_role" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Lokasi</label>
+                <input type="text" id="edit_lokasi" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+              </div>
+              <div class="border-t dark:border-gray-600 pt-4">
+                <h4 class="text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">Media Sosial</h4>
+                <div class="space-y-2">
+                  <input
+                    type="text"
+                    id="edit_linkedin"
+                    placeholder="LinkedIn Username"
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                  <input
+                    type="text"
+                    id="edit_github"
+                    placeholder="GitHub Username"
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                  <input
+                    type="text"
+                    id="edit_website"
+                    placeholder="Website URL"
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="flex justify-end items-center p-5 border-t dark:border-gray-700 space-x-3">
+            <button onclick="closeModal('main-profile-modal')" class="px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white rounded-lg hover:bg-gray-300 dark:hover:bg-gray-500 transition-colors">Batal</button>
+            <button id="save-main-profile-btn" onclick="saveMainProfile()" class="px-6 py-2 text-sm bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Simpan Perubahan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 2: Edit Tentang Saya -->
+    <div id="tentang-saya-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('tentang-saya-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+          <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white">Edit Tentang Saya</h3>
+            <button onclick="closeModal('tentang-saya-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white"><i class="fas fa-times fa-lg"></i></button>
+          </div>
+          <div class="p-6">
+            <textarea
+              id="edit_about"
+              rows="6"
+              class="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+            ></textarea>
+          </div>
+          <div class="flex justify-end items-center p-4 border-t dark:border-gray-700 space-x-3">
+            <button onclick="closeModal('tentang-saya-modal')" class="px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white rounded-lg">Batal</button>
+            <button id="save-about-btn" onclick="saveAbout()" class="px-6 py-2 text-sm bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: Edit Informasi Kontak -->
+    <div id="kontak-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('kontak-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+          <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-white">Edit Kontak</h3>
+            <button onclick="closeModal('kontak-modal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-white"><i class="fas fa-times fa-lg"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Email</label>
+              <input type="email" id="edit_email" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Telepon</label>
+              <input type="text" id="edit_phone" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+            </div>
+          </div>
+          <div class="flex justify-end items-center p-4 border-t dark:border-gray-700 space-x-3">
+            <button onclick="closeModal('kontak-modal')" class="px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-white rounded-lg">Batal</button>
+            <button id="save-contact-btn" onclick="saveContact()" class="px-6 py-2 text-sm bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 4: Tambah/Edit Pengalaman -->
+    <div id="pengalaman-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('pengalaman-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+          <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+            <h3 id="pengalaman-modal-title" class="text-xl font-bold text-gray-800 dark:text-white">Tambah Pengalaman</h3>
+            <button onclick="closeModal('pengalaman-modal')" class="text-gray-400"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <form id="pengalaman-form" class="space-y-4">
+              <input type="hidden" id="pengalaman_id" />
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Posisi</label>
+                <input
+                  type="text"
+                  id="pengalaman_posisi"
+                  placeholder="Contoh: Web Developer"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Perusahaan</label>
+                <input
+                  type="text"
+                  id="pengalaman_perusahaan"
+                  placeholder="Contoh: PT Maju Jaya"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Durasi</label>
+                <input
+                  type="text"
+                  id="pengalaman_tanggal"
+                  placeholder="Contoh: 2024 - Sekarang"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Deskripsi Singkat</label>
+                <textarea
+                  id="pengalaman_deskripsi"
+                  rows="3"
+                  placeholder="Jelaskan tanggung jawab Anda..."
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                ></textarea>
+              </div>
+            </form>
+          </div>
+          <div class="flex justify-end p-4 border-t dark:border-gray-700 space-x-3">
+            <button onclick="closeModal('pengalaman-modal')" class="px-4 py-2 bg-gray-200 rounded-lg text-sm">Batal</button>
+            <button id="save-pengalaman-btn" class="px-4 py-2 bg-teal-500 text-white rounded-lg text-sm hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 5: Tambah/Edit Pendidikan -->
+    <div id="pendidikan-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('pendidikan-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl flex flex-col">
+          <div class="flex justify-between items-center p-4 border-b dark:border-gray-700">
+            <h3 id="pendidikan-modal-title" class="text-xl font-bold text-gray-800 dark:text-white">Tambah Pendidikan</h3>
+            <button onclick="closeModal('pendidikan-modal')" class="text-gray-400"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <form id="pendidikan-form" class="space-y-4">
+              <input type="hidden" id="pendidikan_id" />
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Sekolah/Universitas</label>
+                <input
+                  type="text"
+                  id="pendidikan_sekolah"
+                  placeholder="Contoh: Universitas Indonesia"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Jurusan/Gelar</label>
+                <input
+                  type="text"
+                  id="pendidikan_jurusan"
+                  placeholder="Contoh: Teknik Informatika"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tahun</label>
+                <input
+                  type="text"
+                  id="pendidikan_tahun"
+                  placeholder="Contoh: 2023 - 2027"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">IPK (Opsional)</label>
+                <input
+                  type="text"
+                  id="pendidikan_ipk"
+                  placeholder="Contoh: 3.85"
+                  class="w-full px-3 py-2 border rounded-lg bg-gray-50 dark:bg-gray-700 dark:text-white dark:border-gray-600 focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="flex justify-end p-4 border-t dark:border-gray-700 space-x-3">
+            <button onclick="closeModal('pendidikan-modal')" class="px-4 py-2 bg-gray-200 rounded-lg text-sm">Batal</button>
+            <button id="save-pendidikan-btn" class="px-4 py-2 bg-teal-500 text-white rounded-lg text-sm hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 6: Prestasi -->
+    <div id="prestasi-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('prestasi-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div class="flex justify-between items-center p-5 border-b dark:border-gray-700">
+            <h3 id="prestasi-modal-title" class="text-lg font-bold text-gray-800 dark:text-white">Tambah Prestasi</h3>
+            <button onclick="closeModal('prestasi-modal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <form id="prestasi-form" class="space-y-4">
+              <input type="hidden" id="prestasi_id" />
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Judul Prestasi</label>
+                <input
+                  type="text"
+                  id="prestasi_judul"
+                  placeholder="Contoh: Juara 1 Lomba Coding"
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Penyelenggara</label>
+                <input
+                  type="text"
+                  id="prestasi_penyelenggara"
+                  placeholder="Contoh: Kominfo"
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Tahun</label>
+                <input
+                  type="text"
+                  id="prestasi_tahun"
+                  placeholder="Contoh: 2024"
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Deskripsi</label>
+                <textarea
+                  id="prestasi_deskripsi"
+                  rows="3"
+                  placeholder="Deskripsi singkat..."
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                ></textarea>
+              </div>
+              <div>
+                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Foto Bukti (Opsional)</label>
+                 <input type="file" id="prestasi_file" accept="image/*" class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+              </div>
+              <div id="prestasi_image_preview" class="hidden mt-2">
+                  <p class="text-sm text-gray-500 mb-1">Gambar saat ini:</p>
+                  <img id="prestasi_image_preview_img" 
+                      src="" 
+                      class="w-32 h-32 object-cover rounded-lg border border-gray-300 dark:border-gray-600">
+              </div>
+
+            </form>
+          </div>
+          <div class="p-5 border-t dark:border-gray-700 flex justify-end gap-3">
+            <button onclick="closeModal('prestasi-modal')" class="px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 rounded-lg">Batal</button>
+            <button id="save-prestasi-btn" class="px-4 py-2 text-sm bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 7: Sertifikasi -->
+    <div id="sertifikasi-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('sertifikasi-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div class="flex justify-between items-center p-5 border-b dark:border-gray-700">
+            <h3 id="sertifikasi-modal-title" class="text-lg font-bold text-gray-800 dark:text-white">Tambah Sertifikasi</h3>
+            <button onclick="closeModal('sertifikasi-modal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <form id="sertifikasi-form" class="space-y-4">
+              <input type="hidden" id="sertifikasi_id" />
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nama Sertifikasi</label>
+                <input
+                  type="text"
+                  id="sertifikasi_nama"
+                  placeholder="Contoh: AWS Certified"
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Penerbit</label>
+                <input
+                  type="text"
+                  id="sertifikasi_penerbit"
+                  placeholder="Contoh: Amazon"
+                  class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bulan/Tahun</label>
+                  <input
+                    type="text"
+                    id="sertifikasi_tahun"
+                    placeholder="Contoh: Jan 2024"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">ID Kredensial</label>
+                  <input
+                    type="text"
+                    id="sertifikasi_id_kredensial"
+                    placeholder="ID Sertifikat"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="p-5 border-t dark:border-gray-700 flex justify-end gap-3">
+            <button onclick="closeModal('sertifikasi-modal')" class="px-4 py-2 text-sm bg-gray-200 dark:bg-gray-600 rounded-lg">Batal</button>
+            <button id="save-sertifikasi-btn" class="px-4 py-2 text-sm bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 8: Keahlian -->
+    <div id="keahlian-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('keahlian-modal')"></div>
+      <div class="relative w-full max-w-lg p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl flex flex-col">
+          <div class="flex justify-between items-center p-5 border-b dark:border-gray-700">
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white">Atur Keahlian</h3>
+            <button onclick="closeModal('keahlian-modal')" class="text-gray-400"><i class="fas fa-times"></i></button>
+          </div>
+          <div class="p-6 space-y-4">
+            <div class="flex gap-2">
+              <input type="text" id="tambah_keahlian_input" class="flex-1 rounded-lg border bg-gray-50 dark:bg-gray-700 dark:text-white px-3 py-2 focus:ring-2 focus:ring-teal-500 focus:border-transparent" placeholder="Contoh: Docker" />
+              <button onclick="addSkillChip()" class="bg-teal-500 text-white px-4 py-2 rounded-lg hover:bg-teal-600 transition-colors">Tambah</button>
+            </div>
+            <div id="modal-skills-list" class="flex flex-wrap gap-2 p-3 border rounded-lg min-h-[100px] bg-gray-50 dark:bg-gray-900">
+              <span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-red-100 hover:text-red-800 transition-colors group" onclick="this.remove()"
+                >JavaScript <i class="fas fa-times ml-1 text-xs opacity-50 group-hover:opacity-100"></i
+              ></span>
+              <span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-red-100 hover:text-red-800 transition-colors group" onclick="this.remove()"
+                >React.js <i class="fas fa-times ml-1 text-xs opacity-50 group-hover:opacity-100"></i
+              ></span>
+            </div>
+          </div>
+          <div class="p-5 border-t dark:border-gray-700 flex justify-end">
+            <button onclick="closeModal('keahlian-modal')" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors">Selesai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 9: Hapus -->
+    <div id="hapus-modal" class="fixed inset-0 z-50 hidden">
+      <div class="fixed inset-0 bg-black bg-opacity-50" onclick="closeModal('hapus-modal')"></div>
+      <div class="relative w-full max-w-sm p-4 mx-auto top-1/2 -translate-y-1/2">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 text-center">
+          <h3 class="text-lg font-bold text-gray-800 dark:text-white mb-2">Hapus Data?</h3>
+          <div class="flex justify-center gap-4 mt-4">
+            <button onclick="closeModal('hapus-modal')" class="px-4 py-2 bg-gray-200 rounded-lg hover:bg-gray-300 transition-colors">Batal</button
+            ><button id="confirm-hapus-btn" class="px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors">Hapus</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+      toastr.options = { positionClass: "toast-bottom-right", timeOut: "3000" };
+
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        applyTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+      });
+
+      if (localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+
+      function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("-translate-x-full");
+        document.getElementById("sidebar-overlay").classList.toggle("hidden");
+      }
+
+      function toggleProfileDropdown() {
+        document.getElementById("profile-dropdown").classList.toggle("hidden");
+      }
+
+      function openModal(id) {
+        document.getElementById(id).classList.remove("hidden");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.add("hidden");
+      }
+
+      const tabs = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".tab-panel");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("border-teal-500", "text-teal-600", "dark:text-teal-400");
+            t.classList.add("border-transparent", "text-gray-500", "dark:text-gray-400");
+          });
+          panels.forEach((p) => p.classList.add("hidden"));
+          tab.classList.remove("border-transparent", "text-gray-500", "dark:text-gray-400");
+          tab.classList.add("border-teal-500", "text-teal-600", "dark:text-teal-400");
+          document.getElementById(`tab-${tab.getAttribute("data-tab")}`).classList.remove("hidden");
+        });
+      });
+
+      let itemToDeleteId = null;
+      function openHapusModal(id) {
+        itemToDeleteId = id;
+        openModal("hapus-modal");
+      }
+      document.getElementById("confirm-hapus-btn").addEventListener("click", () => {
+        if (itemToDeleteId) {
+          document.getElementById(itemToDeleteId)?.remove();
+          toastr.success("Data dihapus");
+          closeModal("hapus-modal");
+        }
+      });
+
+      // --- HELPER: Simulate Loading ---
+      function setLoading(btnId, isLoading, text = "Simpan") {
+        const btn = document.getElementById(btnId);
+        if (isLoading) {
+          btn.disabled = true;
+          btn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Menyimpan...`;
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = text;
+        }
+      }
+
+      function openEditMainProfile() {
+        document.getElementById("edit_nama").value = document.getElementById("profile-name-display").textContent;
+        document.getElementById("edit_role").value = document.getElementById("profile-role-display").textContent;
+        document.getElementById("edit_lokasi").value = document.getElementById("profile-location-display").textContent;
+        document.getElementById("edit_linkedin").value = document.getElementById("profile-linkedin-display").textContent;
+        document.getElementById("edit_github").value = document.getElementById("profile-github-display").textContent;
+        document.getElementById("edit_website").value = document.getElementById("profile-website-display").textContent;
+        document.getElementById("edit_foto_file").value = "";
+        openModal("main-profile-modal");
+      }
+
+      function saveMainProfile() {
+        setLoading("save-main-profile-btn", true);
+        setTimeout(() => {
+          document.getElementById("profile-name-display").textContent = document.getElementById("edit_nama").value;
+          document.getElementById("profile-role-display").textContent = document.getElementById("edit_role").value;
+          document.getElementById("profile-location-display").textContent = document.getElementById("edit_lokasi").value;
+          document.getElementById("profile-linkedin-display").textContent = document.getElementById("edit_linkedin").value;
+          document.getElementById("profile-github-display").textContent = document.getElementById("edit_github").value;
+          document.getElementById("profile-website-display").textContent = document.getElementById("edit_website").value;
+
+          const fileInput = document.getElementById("edit_foto_file");
+          if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              document.getElementById("profile-image-display").src = e.target.result;
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+          }
+          toastr.success("Profil diperbarui!");
+          closeModal("main-profile-modal");
+          setLoading("save-main-profile-btn", false, "Simpan Perubahan");
+        }, 1000);
+      }
+
+      function openEditAbout() {
+        document.getElementById("edit_about").value = document.getElementById("profile-about-display").innerText.trim();
+        openModal("tentang-saya-modal");
+      }
+      function saveAbout() {
+        setLoading("save-about-btn", true);
+        setTimeout(() => {
+          document.getElementById("profile-about-display").innerText = document.getElementById("edit_about").value;
+          toastr.success("Deskripsi diperbarui!");
+          closeModal("tentang-saya-modal");
+          setLoading("save-about-btn", false);
+        }, 1000);
+      }
+
+      function openEditContact() {
+        document.getElementById("edit_email").value = document.getElementById("profile-email-display").innerText.trim();
+        document.getElementById("edit_phone").value = document.getElementById("profile-phone-display").innerText.trim();
+        openModal("kontak-modal");
+      }
+      function saveContact() {
+        setLoading("save-contact-btn", true);
+        setTimeout(() => {
+          document.getElementById("profile-email-display").innerText = document.getElementById("edit_email").value;
+          document.getElementById("profile-phone-display").innerText = document.getElementById("edit_phone").value;
+          toastr.success("Kontak diperbarui!");
+          closeModal("kontak-modal");
+          setLoading("save-contact-btn", false);
+        }, 1000);
+      }
+
+      // --- PENGALAMAN ---
+      function openTambahPengalaman() {
+        document.getElementById("pengalaman-form").reset();
+        document.getElementById("pengalaman_id").value = "";
+        document.getElementById("pengalaman-modal-title").textContent = "Tambah Pengalaman";
+        document.getElementById("save-pengalaman-btn").onclick = savePengalaman;
+        openModal("pengalaman-modal");
+      }
+      function openEditPengalaman(btn) {
+        const item = btn.closest("li");
+        document.getElementById("pengalaman_id").value = item.id;
+        document.getElementById("pengalaman_posisi").value = item.querySelector(".font-semibold").textContent;
+        document.getElementById("pengalaman_perusahaan").value = item.querySelector(".font-medium").textContent;
+        document.getElementById("pengalaman_tanggal").value = item.querySelector(".text-sm.text-gray-500").textContent;
+        document.getElementById("pengalaman_deskripsi").value = item.querySelector(".mt-2").textContent;
+        document.getElementById("pengalaman-modal-title").textContent = "Edit Pengalaman";
+        document.getElementById("save-pengalaman-btn").onclick = savePengalaman;
+        openModal("pengalaman-modal");
+      }
+      function savePengalaman() {
+        const p = document.getElementById("pengalaman_posisi").value,
+          c = document.getElementById("pengalaman_perusahaan").value;
+        if (!p || !c) {
+          toastr.error("Posisi dan Perusahaan wajib diisi");
+          return;
+        }
+
+        setLoading("save-pengalaman-btn", true);
+        setTimeout(() => {
+          const id = document.getElementById("pengalaman_id").value,
+            t = document.getElementById("pengalaman_tanggal").value,
+            d = document.getElementById("pengalaman_deskripsi").value;
+          if (id) {
+            const i = document.getElementById(id);
+            i.querySelector(".font-semibold").textContent = p;
+            i.querySelector(".font-medium").textContent = c;
+            i.querySelector(".text-sm.text-gray-500").textContent = t;
+            i.querySelector(".mt-2").textContent = d;
+          } else {
+            const nid = "pengalaman-" + Date.now();
+            document
+              .getElementById("pengalaman-list")
+              .insertAdjacentHTML(
+                "beforeend",
+                `<li id="${nid}"><div class="relative pb-8"><span class="absolute left-4 top-4 -ml-px h-full w-0.5 bg-gray-200 dark:bg-gray-600"></span><div class="relative flex items-start space-x-3"><div class="h-8 w-8 bg-teal-400 rounded-full ring-8 ring-white dark:ring-gray-800 flex items-center justify-center"><i class="fas fa-briefcase text-white"></i></div><div class="min-w-0 flex-1 py-0"><div class="flex justify-between items-center"><p class="font-semibold text-gray-900 dark:text-white">${p}</p><div class="flex-shrink-0 space-x-3"><button onclick="openEditPengalaman(this)" class="text-gray-400 hover:text-teal-600"><i class="fas fa-pencil-alt"></i></button><button onclick="openHapusModal('${nid}')" class="text-gray-400 hover:text-red-600"><i class="fas fa-trash"></i></button></div></div><p class="font-medium text-gray-600 dark:text-gray-300">${c}</p><p class="text-sm text-gray-500 dark:text-gray-400">${t}</p><p class="mt-2 text-gray-600 dark:text-gray-300 text-sm">${d}</p></div></div></div></li>`
+              );
+          }
+          closeModal("pengalaman-modal");
+          toastr.success("Pengalaman disimpan");
+          setLoading("save-pengalaman-btn", false);
+        }, 1000);
+      }
+
+      // --- PENDIDIKAN ---
+      function openTambahPendidikan() {
+        document.getElementById("pendidikan-form").reset();
+        document.getElementById("pendidikan_id").value = "";
+        document.getElementById("pendidikan-modal-title").textContent = "Tambah Pendidikan";
+        document.getElementById("save-pendidikan-btn").onclick = savePendidikan;
+        openModal("pendidikan-modal");
+      }
+      function openEditPendidikan(btn) {
+        const item = btn.closest(".flex.items-start");
+        document.getElementById("pendidikan_id").value = item.id;
+        const paragraphs = item.querySelectorAll(".ml-4.flex-1 p");
+        document.getElementById("pendidikan_sekolah").value = paragraphs[0].textContent;
+        document.getElementById("pendidikan_jurusan").value = paragraphs[1].textContent;
+        document.getElementById("pendidikan_tahun").value = paragraphs[2].textContent;
+        const ipkText = paragraphs[3] ? paragraphs[3].textContent : "";
+        document.getElementById("pendidikan_ipk").value = ipkText.replace("IPK: ", "");
+        document.getElementById("pendidikan-modal-title").textContent = "Edit Pendidikan";
+        document.getElementById("save-pendidikan-btn").onclick = savePendidikan;
+        openModal("pendidikan-modal");
+      }
+      function savePendidikan() {
+        const s = document.getElementById("pendidikan_sekolah").value,
+          j = document.getElementById("pendidikan_jurusan").value;
+        if (!s || !j) {
+          toastr.error("Sekolah dan Jurusan wajib diisi");
+          return;
+        }
+
+        setLoading("save-pendidikan-btn", true);
+        setTimeout(() => {
+          const id = document.getElementById("pendidikan_id").value,
+            t = document.getElementById("pendidikan_tahun").value,
+            i = document.getElementById("pendidikan_ipk").value;
+          if (id) {
+            const item = document.getElementById(id);
+            const paragraphs = item.querySelectorAll(".ml-4.flex-1 p");
+            paragraphs[0].textContent = s;
+            paragraphs[1].textContent = j;
+            paragraphs[2].textContent = t;
+            if (i) {
+              if (paragraphs[3]) {
+                paragraphs[3].textContent = "IPK: " + i;
+              } else {
+                item.querySelector(".ml-4.flex-1").insertAdjacentHTML("beforeend", `<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IPK: ${i}</p>`);
+              }
+            } else if (paragraphs[3]) {
+              paragraphs[3].remove();
+            }
+          } else {
+            const nid = "pendidikan-" + Date.now();
+            const ipkHtml = i ? `<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">IPK: ${i}</p>` : "";
+            document
+              .getElementById("pendidikan-list")
+              .insertAdjacentHTML(
+                "beforeend",
+                `<div class="flex items-start" id="${nid}"><div class="flex-shrink-0 h-10 w-10 bg-teal-400 rounded-lg flex items-center justify-center"><i class="fas fa-graduation-cap text-white text-xl"></i></div><div class="ml-4 flex-1"><div class="flex justify-between items-center"><p class="font-semibold text-gray-900 dark:text-white">${s}</p><div class="flex-shrink-0 space-x-3"><button onclick="openEditPendidikan(this)" class="text-gray-400 hover:text-teal-600"><i class="fas fa-pencil-alt"></i></button><button onclick="openHapusModal('${nid}')" class="text-gray-400 hover:text-red-600"><i class="fas fa-trash"></i></button></div></div><p class="text-gray-600 dark:text-gray-300">${j}</p><p class="text-sm text-gray-500 dark:text-gray-400">${t}</p>${ipkHtml}</div></div>`
+              );
+          }
+          closeModal("pendidikan-modal");
+          toastr.success("Pendidikan disimpan");
+          setLoading("save-pendidikan-btn", false);
+        }, 1000);
+      }
+
+      // --- PRESTASI ---
+      function openTambahPrestasi() {
+        document.getElementById("prestasi-form").reset();
+        document.getElementById("prestasi_id").value = "";
+        document.getElementById("prestasi-modal-title").textContent = "Tambah Prestasi";
+        document.getElementById("save-prestasi-btn").onclick = savePrestasi;
+        // Reset image preview
+        document.getElementById("prestasi_image_preview").classList.add("hidden");
+        document.getElementById("prestasi_image_preview_img").src = "";
+        document.getElementById("prestasi_file").value = "";
+
+        openModal("prestasi-modal");
+      }
+
+      function openEditPrestasi(btn) {
+        const item = btn.closest("li");
+        document.getElementById("prestasi_id").value = item.id;
+        document.getElementById("prestasi_judul").value = item.querySelector("h4").textContent;
+        document.getElementById("prestasi_penyelenggara").value = item.querySelector(".text-teal-600").textContent;
+        document.getElementById("prestasi_tahun").value = item.querySelector(".text-gray-500").textContent;
+        document.getElementById("prestasi_deskripsi").value = item.querySelector(".text-gray-600").textContent;
+        
+        // Handle Image
+        const img = item.querySelector("img.object-cover");
+        if(img && img.src) {
+             document.getElementById("prestasi_image_preview").classList.remove("hidden");
+             document.getElementById("prestasi_image_preview_img").src = img.src;
+        } else {
+             document.getElementById("prestasi_image_preview").classList.add("hidden");
+             document.getElementById("prestasi_image_preview_img").src = "";
+        }
+        
+        // Clear file input so it doesn't carry over old selection
+        document.getElementById("prestasi_file").value = "";
+
+        document.getElementById("prestasi-modal-title").textContent = "Edit Prestasi";
+        document.getElementById("save-prestasi-btn").onclick = savePrestasi;
+
+        openModal("prestasi-modal");
+      }
+
+      function savePrestasi() {
+        const judul = document.getElementById("prestasi_judul").value;
+        if (!judul) {
+          toastr.error("Judul wajib diisi");
+          return;
+        }
+
+        setLoading("save-prestasi-btn", true);
+
+        const fileInput = document.getElementById("prestasi_file");
+        const id = document.getElementById("prestasi_id").value;
+        const p = document.getElementById("prestasi_penyelenggara").value;
+        const t = document.getElementById("prestasi_tahun").value;
+        const d = document.getElementById("prestasi_deskripsi").value;
+
+        const processSave = (imageUrl) => {
+            setTimeout(() => {
+                if (id) {
+                    // EDIT MODE
+                    const item = document.getElementById(id);
+                    item.querySelector("h4").textContent = judul;
+                    item.querySelector(".text-teal-600").textContent = p;
+                    item.querySelector(".text-gray-500").textContent = t;
+                    item.querySelector(".text-gray-600").textContent = d;
+                    
+                    const imgTag = item.querySelector("img.object-cover");
+                    if (imageUrl) {
+                        // If user uploaded a new image
+                        imgTag.src = imageUrl;
+                    } 
+                } else {
+                    // ADD MODE
+                    const nid = "prestasi-" + Date.now();
+                    // Use uploaded image or a placeholder
+                    const finalImg = imageUrl || "https://placehold.co/400x300/e2e8f0/475569?text=No+Image";
+
+                    document
+                    .getElementById("prestasi-list")
+                    .insertAdjacentHTML(
+                        "beforeend",
+                        `<li id="${nid}" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 flex items-start gap-4">
+                            <div class="flex-shrink-0 h-12 w-12 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center">
+                                <i class="fas fa-trophy text-yellow-600 dark:text-yellow-400 text-lg"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-gray-800 dark:text-white truncate">${judul}</h4>
+                                    <div class="flex gap-2 ml-2">
+                                        <button onclick="openEditPrestasi(this)" class="text-gray-400 hover:text-teal-600">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </button>
+                                        <button onclick="openHapusModal('${nid}')" class="text-gray-400 hover:text-red-600">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="text-teal-600 dark:text-teal-400 text-sm font-medium">${p}</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">${t}</p>
+                                <p class="text-sm text-gray-600 dark:text-gray-300 mt-2">${d}</p>
+                                <img src="${finalImg}" class="mt-3 w-32 h-32 object-cover rounded-lg border border-gray-300">
+                            </div>
+                        </li>`
+                    );
+                }
+                closeModal("prestasi-modal");
+                toastr.success("Prestasi disimpan");
+                setLoading("save-prestasi-btn", false);
+            }, 1000);
+        };
+
+        // Check if file is selected
+        if (fileInput.files && fileInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                processSave(e.target.result);
+            };
+            reader.readAsDataURL(fileInput.files[0]);
+        } else {
+            // No new file uploaded, pass null (for Edit to keep existing, or Add to use placeholder)
+            processSave(null);
+        }
+      }
+
+      // --- SERTIFIKASI ---
+      function openTambahSertifikasi() {
+        document.getElementById("sertifikasi-form").reset();
+        document.getElementById("sertifikasi_id").value = "";
+        document.getElementById("sertifikasi-modal-title").textContent = "Tambah Sertifikasi";
+        document.getElementById("save-sertifikasi-btn").onclick = saveSertifikasi;
+        openModal("sertifikasi-modal");
+      }
+      function openEditSertifikasi(btn) {
+        const item = btn.closest(".group");
+        document.getElementById("sertifikasi_id").value = item.id;
+        document.getElementById("sertifikasi_nama").value = item.querySelector("h4").getAttribute("title");
+        document.getElementById("sertifikasi_penerbit").value = item.querySelector(".text-xs.text-gray-500").textContent;
+        const f = item.querySelector(".mt-auto");
+        document.getElementById("sertifikasi_tahun").value = f.children[0].textContent.replace("Terbit: ", "");
+        document.getElementById("sertifikasi_id_kredensial").value = f.children[1].textContent.replace("ID: ", "");
+        document.getElementById("sertifikasi-modal-title").textContent = "Edit Sertifikasi";
+        document.getElementById("save-sertifikasi-btn").onclick = saveSertifikasi;
+        openModal("sertifikasi-modal");
+      }
+      function saveSertifikasi() {
+        const n = document.getElementById("sertifikasi_nama").value;
+        if (!n) {
+          toastr.error("Nama Sertifikasi wajib diisi");
+          return;
+        }
+
+        setLoading("save-sertifikasi-btn", true);
+        setTimeout(() => {
+          const id = document.getElementById("sertifikasi_id").value,
+            p = document.getElementById("sertifikasi_penerbit").value,
+            t = document.getElementById("sertifikasi_tahun").value,
+            k = document.getElementById("sertifikasi_id_kredensial").value;
+          if (id) {
+            const item = document.getElementById(id);
+            item.querySelector("h4").textContent = n;
+            item.querySelector("h4").setAttribute("title", n);
+            item.querySelector(".overflow-hidden p").textContent = p;
+            const f = item.querySelector(".mt-auto");
+            f.children[0].textContent = "Terbit: " + t;
+            f.children[1].textContent = "ID: " + k;
+          } else {
+            const nid = "sertifikasi-" + Date.now();
+            document
+              .getElementById("sertifikasi-list")
+              .insertAdjacentHTML(
+                "beforeend",
+                `<div id="${nid}" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 flex flex-col h-full relative group"><div class="absolute top-3 right-3 flex gap-2"><button onclick="openEditSertifikasi(this)" class="text-gray-400 hover:text-teal-600"><i class="fas fa-pencil-alt"></i></button><button onclick="openHapusModal('${nid}')" class="text-gray-400 hover:text-red-600"><i class="fas fa-trash"></i></button></div><div class="flex items-center gap-3 mb-3"><div class="w-10 h-10 rounded bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400"><i class="fas fa-certificate"></i></div><div class="overflow-hidden pr-12"><h4 class="font-bold text-gray-800 dark:text-white text-sm truncate" title="${n}">${n}</h4><p class="text-xs text-gray-500 dark:text-gray-400">${p}</p></div></div><div class="mt-auto pt-3 border-t dark:border-gray-700 flex justify-between items-center text-xs"><span class="text-gray-500">Terbit: ${t}</span><span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-gray-600 dark:text-gray-300 font-mono">ID: ${k}</span></div></div>`
+              );
+          }
+          closeModal("sertifikasi-modal");
+          toastr.success("Sertifikasi disimpan");
+          setLoading("save-sertifikasi-btn", false);
+        }, 1000);
+      }
+
+      function addSkillChip() {
+        const v = document.getElementById("tambah_keahlian_input").value.trim();
+        if (v) {
+          const c = `<span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-red-100 hover:text-red-800 transition-colors group" onclick="this.remove()">${v} <i class="fas fa-times ml-1 opacity-50 group-hover:opacity-100"></i></span>`;
+          document.getElementById("modal-skills-list").insertAdjacentHTML("beforeend", c);
+          document.getElementById("tech-skills-container").insertAdjacentHTML("beforeend", `<span class="bg-teal-100 text-teal-800 dark:bg-teal-900 dark:text-teal-200 text-sm font-medium px-3 py-1 rounded-full">${v}</span>`);
+          document.getElementById("tambah_keahlian_input").value = "";
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - Santri Hub</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'custom-teal': '#00bfa5', /* Warna teal cerah untuk hover */
+                        'santri-hub-dark': '#003d4d', /* Warna gelap untuk dropdown */
+                        teal: {
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'fade-in-left': 'fadeInLeft 0.8s ease-out forwards',
+                        'fade-in-right': 'fadeInRight 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        fadeInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00505a; 
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- HEADER (Sesuai Request) -->
+    <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <!-- Placeholder jika gambar tidak ada -->
+                    <div class="flex items-center gap-2">
+                         <!-- Fallback icon jika img gagal load -->
+                        <img class="w-20 object-contain" src="img/logo santri hub.png" alt="Santri Hub" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                        <div class="hidden flex-col" style="display:none;"> <!-- Fallback text -->
+                            <i class="fa-solid fa-mosque text-2xl"></i>
+                            <span class="font-bold text-sm">SantriHub</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation (desktop) -->
+                <nav id="navbar" class="hidden md:flex space-x-8 text-sm lg:text-base">
+                    <a href="home.html" class="hover:text-custom-teal font-bold transition-colors">Home</a>
+                    <a href="kampus.html" class="hover:text-custom-teal font-bold transition-colors">Kampus</a>
+                    <a href="jalurmasuk3.html" class="hover:text-custom-teal font-bold transition-colors">Jalur Masuk</a>
+                    <a href="beasiswa.html" class="hover:text-custom-teal font-bold transition-colors">Beasiswa</a>
+                    <a href="event.html" class="text-teal-400 font-bold transition-colors">Event</a>
+                    <a href="blog.html" class="hover:text-custom-teal font-bold transition-colors">Blog</a>
+                    <div class="relative group">
+                        <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
+                            <span>Layanan</span>
+                            <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+                        </div>
+                        <div class="absolute left-0 mt-2 w-60 bg-[#003d4d] text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 border border-teal-800">
+                            <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors rounded-md"> Grup & Konsultasi Beasiswa </a>
+                        </div>
+                    </div>
+                    <a href="#" class="hover:text-custom-teal font-bold text-teal-200">Kontak Kami</a>
+                </nav>
+
+                <!-- Button (desktop) -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="bg-white text-teal-800 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50 transition shadow-sm">
+                        <i class="fa-solid fa-handshake text-teal-600"></i>
+                        <span>Donasi</span>
+                    </button>
+                    <button class="bg-teal-500 text-white font-semibold px-5 py-2 rounded-md hover:bg-[#EA580C] transition shadow-md">
+                        <a href="lp.html">Masuk</a>
+                    </button>
+                </div>
+
+                <!-- Hamburger (mobile) -->
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-white focus:outline-none hover:text-teal-300 transition">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile menu (hidden by default) -->
+            <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4 border-t border-teal-800 mt-2 pt-4">
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Home</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Kampus</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Jalur Masuk</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Beasiswa</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Blog</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Layanan</a>
+                <a href="#" class="text-white hover:text-teal-200 font-semibold px-2 py-1">Kontak Kami</a>
+                <div class="flex gap-3 mt-2">
+                    <button class="flex-1 bg-white text-teal-800 font-semibold px-4 py-2 rounded-md flex justify-center items-center space-x-2 hover:bg-teal-50">
+                        <i class="fa-solid fa-handshake text-teal-600"></i>
+                        <span>Donasi</span>
+                    </button>
+                    <button class="flex-1 bg-teal-500 text-white font-semibold px-4 py-2 rounded-md hover:bg-[#EA580C]">Masuk</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION DENGAN ANIMASI & KARTUN -->
+    <!-- Menggunakan warna #00505a sebagai dasar gradient agar menyatu dengan header -->
+    <section class="relative bg-gradient-to-b from-[#00505a] to-gray-900 text-white overflow-hidden py-16 lg:py-24">
+        
+        <!-- Background Blobs Animation -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <div class="absolute top-10 right-10 w-64 h-64 bg-teal-400 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse-slow"></div>
+            <div class="absolute -bottom-10 left-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float"></div>
+        </div>
+
+        <div class="container mx-auto px-4 lg:px-8 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                
+                <!-- Text Content (Kiri) -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left animate-fade-in-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-teal-800/50 border border-teal-400 text-teal-200 text-sm font-semibold mb-4 shadow-lg">
+                        👋 Assalamu'alaikum, Teman Santri hub!
+                    </span>
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Kami Siap <br/>
+                        <span class="text-teal-400">Membantu Anda</span>
+                    </h1>
+                    <p class="text-lg text-gray-200 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                        Punya pertanyaan seputar beasiswa, pendaftaran kampus, atau program lainnya? Tim Santri Hub siap menjawab setiap pertanyaan Anda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact-form" class="inline-flex items-center justify-center px-8 py-4 bg-teal-500 text-white font-bold rounded-full hover:bg-[#EA580C] transition transform hover:-translate-y-1 shadow-lg hover:shadow-orange-500/50">
+                            Mulai Mengobrol
+                            <i class="fa-solid fa-paper-plane ml-2"></i>
+                        </a>
+                        <a href="#" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 border border-white/30 backdrop-blur-sm text-white font-semibold rounded-full hover:bg-white/20 transition">
+                            <i class="fa-brands fa-whatsapp mr-2 text-green-400 text-xl"></i>
+                            WhatsApp Admin
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cartoon Image (Kanan) -->
+                <div class="w-full lg:w-1/2 flex justify-center relative animate-fade-in-right">
+                    <!-- Lingkaran dekorasi di belakang kartun -->
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] lg:w-[500px] lg:h-[500px] bg-[#00505a] rounded-full border-2 border-teal-500/30 z-0"></div>
+                    
+                    <!-- SVG Cartoon Illustration (Support / Chat Theme) -->
+                    <div class="relative z-10 w-full max-w-md animate-float">
+                        <svg viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-2xl">
+                            <!-- Character Body -->
+                            <path d="M250 380C320 380 350 380 350 380V250C350 200 310 160 250 160C190 160 150 200 150 250V380C150 380 180 380 250 380Z" fill="#0d9488"/>
+                            <path d="M250 170C280 170 300 140 300 110C300 70 280 40 250 40C220 40 200 70 200 110C200 140 220 170 250 170Z" fill="#FFDBA4"/> <!-- Skin -->
+                            <path d="M200 110C200 70 220 40 250 40C280 40 300 60 300 90" stroke="#1f2937" stroke-width="0"/> <!-- Hair hint -->
+                            <path d="M200 100 C 195 130, 210 160, 200 140" fill="#1f2937" opacity="0.8"/> <!-- Hair Left -->
+                            <path d="M300 100 C 305 130, 290 160, 300 140" fill="#1f2937" opacity="0.8"/> <!-- Hair Right -->
+                            <circle cx="250" cy="40" r="50" fill="#1f2937"/> <!-- Hair Top -->
+
+                            <!-- Laptop / Desk -->
+                            <rect x="100" y="320" width="300" height="15" rx="5" fill="#e5e7eb"/> <!-- Desk Surface -->
+                            <path d="M140 320 L160 240 H340 L360 320 Z" fill="#374151"/> <!-- Laptop Back -->
+                            <rect x="150" y="250" width="200" height="60" fill="#00bfa5" opacity="0.9"/> <!-- Screen -->
+                            <circle cx="250" cy="280" r="15" fill="white" opacity="0.5"/> <!-- Logo on screen -->
+
+                            <!-- Floating Elements (Bubbles) -->
+                            <g class="animate-[bounce_3s_infinite]">
+                                <rect x="340" y="80" width="100" height="70" rx="15" fill="white"/>
+                                <path d="M340 130 L320 140 L350 140 Z" fill="white"/>
+                                <circle cx="365" cy="115" r="5" fill="#0d9488"/>
+                                <circle cx="390" cy="115" r="5" fill="#0d9488"/>
+                                <circle cx="415" cy="115" r="5" fill="#0d9488"/>
+                            </g>
+
+                            <g class="animate-[bounce_4s_infinite]">
+                                <rect x="50" y="140" width="90" height="60" rx="15" fill="white" opacity="0.9"/>
+                                <path d="M140 180 L160 190 L130 190 Z" fill="white" opacity="0.9"/>
+                                <path d="M70 160 L120 160" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M70 175 L100 175" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+    </section>
+
+    <!-- MAIN CONTENT: Grid Kontak & Form -->
+    <main class="flex-grow container mx-auto px-4 lg:px-8 py-16 relative z-20" id="contact-form">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+                
+                <!-- KOLOM KIRI: Informasi & Sosmed -->
+                <div class="bg-gray-50 p-8 lg:p-12 flex flex-col justify-between animate-fade-in-left">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Informasi Kontak</h2>
+                        <p class="text-gray-600 mb-8">
+                            Jangan ragu untuk menghubungi kami melalui saluran di bawah ini atau kunjungi kantor kami.
+                        </p>
+
+                        <!-- Contact Items -->
+                        <div class="space-y-6">
+                            <div class="flex items-start group">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300">
+                                        <i class="fa-solid fa-location-dot text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Kantor Pusat</h3>
+                                    <p class="text-gray-600 mt-1">Jl. Santri Inovatif No. 99,<br>Jakarta Selatan, Indonesia 12345</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start group">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300">
+                                        <i class="fa-solid fa-envelope text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Email</h3>
+                                    <p class="text-gray-600 mt-1">info@santrihub.id<br>support@santrihub.id</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start group">
+                                <div class="flex-shrink-0">
+                                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300">
+                                        <i class="fa-solid fa-phone text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-semibold text-gray-800">Telepon</h3>
+                                    <p class="text-gray-600 mt-1">+62 812-3456-7890<br>(021) 555-0123</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOCIAL MEDIA PROFESSIONAL SECTION -->
+                    <div class="mt-12">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Terhubung di Sosial Media</h3>
+                        <div class="grid grid-cols-4 gap-4">
+                            <!-- Facebook -->
+                            <a href="#" class="group flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-gray-200 hover:border-blue-600 hover:shadow-md transition duration-300">
+                                <i class="fa-brands fa-facebook text-2xl text-gray-400 group-hover:text-blue-600 transition"></i>
+                                <span class="text-xs mt-2 text-gray-500 font-medium">Facebook</span>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="#" class="group flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-gray-200 hover:border-pink-600 hover:shadow-md transition duration-300">
+                                <i class="fa-brands fa-instagram text-2xl text-gray-400 group-hover:text-pink-600 transition"></i>
+                                <span class="text-xs mt-2 text-gray-500 font-medium">Instagram</span>
+                            </a>
+                            <!-- Twitter/X -->
+                            <a href="#" class="group flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-gray-200 hover:border-black hover:shadow-md transition duration-300">
+                                <i class="fa-brands fa-x-twitter text-2xl text-gray-400 group-hover:text-black transition"></i>
+                                <span class="text-xs mt-2 text-gray-500 font-medium">Twitter</span>
+                            </a>
+                             <!-- LinkedIn -->
+                             <a href="#" class="group flex flex-col items-center justify-center p-3 rounded-xl bg-white border border-gray-200 hover:border-blue-700 hover:shadow-md transition duration-300">
+                                <i class="fa-brands fa-linkedin text-2xl text-gray-400 group-hover:text-blue-700 transition"></i>
+                                <span class="text-xs mt-2 text-gray-500 font-medium">LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN: Form Kontak -->
+                <div class="p-8 lg:p-12 bg-white animate-fade-in-right delay-200">
+                    <div class="mb-6">
+                         <span class="text-teal-600 font-semibold text-sm uppercase tracking-wider">Kirim Pesan</span>
+                        <h2 class="text-2xl font-bold text-gray-800">Ceritakan Kebutuhan Anda</h2>
+                    </div>
+                   
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Pesan terkirim! Terima kasih telah menghubungi Santri Hub.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Nama Depan -->
+                            <div>
+                                <label for="first-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Depan</label>
+                                <input type="text" id="first-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition outline-none" placeholder="Contoh: Ahmad">
+                            </div>
+                            <!-- Nama Belakang -->
+                            <div>
+                                <label for="last-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Belakang</label>
+                                <input type="text" id="last-name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition outline-none" placeholder="Contoh: Fauzi">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Alamat Email</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-envelope text-gray-400"></i>
+                                </div>
+                                <input type="email" id="email" class="w-full pl-10 px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition outline-none" placeholder="nama@email.com">
+                            </div>
+                        </div>
+
+                        <!-- Topik -->
+                        <div class="mb-6">
+                            <label for="topic" class="block text-sm font-medium text-gray-700 mb-1">Topik</label>
+                            <select id="topic" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition outline-none bg-white">
+                                <option>Informasi Pendaftaran</option>
+                                <option>Kerjasama & Mitra</option>
+                                <option>Masalah Teknis</option>
+                                <option>Lainnya</option>
+                            </select>
+                        </div>
+
+                        <!-- Pesan -->
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Pesan Anda</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition outline-none resize-none" placeholder="Tuliskan pertanyaan atau pesan Anda di sini..."></textarea>
+                        </div>
+
+                        <!-- Tombol Kirim -->
+                        <button type="submit" class="w-full bg-teal-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-[#EA580C] focus:ring-4 focus:ring-teal-500/50 transition-all duration-300 flex justify-center items-center gap-2 shadow-md">
+                            <span>Kirim Pesan</span>
+                            <i class="fa-solid fa-paper-plane transform group-hover:translate-x-1 transition"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FOOTER (Sesuai Kode yang Anda Berikan)     -->
+    <!-- ========================================== -->
+    <footer class="bg-gray-800 text-white mt-auto">
+        <div class="container mx-auto px-4 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Kolom 1: Info Perusahaan -->
+                <div>
+                    <h3 class="text-2xl font-bold">Santri Hub</h3>
+                    <p class="mt-4 text-gray-400">Platform edukasi terpadu untuk membantu santri Indonesia meraih masa depan gemilang.</p>
+                </div>
+
+                <!-- Kolom 2: Informasi Penting -->
+                <div>
+                    <h4 class="text-lg font-semibold">Informasi Penting</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-school mr-2"></i>Kampus </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-signs-post mr-2"></i>Jalur Masuk </a>
+                        </li>
+                        <li>
+                            <a href="#" class="text-gray-400 hover:text-white inline-flex items-center"> <i class="fa-solid fa-graduation-cap mr-2"></i>Beasiswa </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Bantuan -->
+                <div>
+                    <h4 class="text-lg font-semibold">Bantuan</h4>
+                    <ul class="mt-4 space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white rounded">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white rounded">Hubungi Kami</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white rounded">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Subscribe & Media Sosial -->
+                <div>
+                    <h4 class="text-lg font-semibold">Subscribe</h4>
+                    <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
+                    <div class="mt-4 flex">
+                        <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                        <button class="bg-teal-600 text-white px-4 py-2 rounded-r-md hover:bg-teal-700 transition-colors">Kirim</button>
+                    </div>
+
+                    <!-- Bagian Ikon Media Sosial -->
+                    <div class="mt-6">
+                        <h5 class="text-lg font-semibold mb-3">Ikuti Kami</h5>
+                        <div class="flex space-x-5">
+                            <!-- Facebook -->
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Facebook">
+                                <span class="sr-only">Facebook</span>
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <!-- Instagram -->
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Instagram">
+                                <span class="sr-only">Instagram</span>
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M12 2c2.717 0 3.056.01 4.122.06 1.065.05 1.79.217 2.428.465.66.254 1.217.598 1.772 1.153a4.908 4.908 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428.047 1.066.06 1.405.06 4.122s-.013 3.056-.06 4.122c-.05 1.065-.218 1.79-.465 2.428a4.908 4.908 0 0 1-1.153 1.772 4.908 4.908 0 0 1-1.772 1.153c-.637.247-1.363.415-2.428.465-1.066.047-1.405.06-4.122.06s-3.056-.013-4.122-.06c-1.065-.05-1.79-.218-2.428-.465a4.908 4.908 0 0 1-1.772-1.153 4.908 4.908 0 0 1-1.153-1.772c-.247-.637-.415-1.363-.465-2.428C2.013 15.056 2 14.717 2 12s.013-3.056.06-4.122c.05-1.065.218-1.79.465-2.428a4.908 4.908 0 0 1 1.153-1.772A4.908 4.908 0 0 1 5.45 2.525c.637-.247 1.363-.415 2.428-.465C8.944 2.013 9.283 2 12 2zm0 1.802c-2.67 0-2.987.01-4.042.059-1.03.048-1.63.208-2.12.42-.52.217-.958.5-1.387 1.002-.45.43-.785.867-1.002 1.387-.213.49-.372 1.09-.42 2.12-.048 1.054-.059 1.372-.059 4.042s.01 2.987.059 4.042c.048 1.03.208 1.63.42 2.12.217.52.5 1.03.95 1.48s.96.73 1.48.95c.49.213 1.09.372 2.12.42 1.054.048 1.372.059 4.042.059s2.987-.01 4.042-.059c1.03-.048 1.63-.208 2.12-.42.52-.217 1.03-.5 1.48-.95s.73-.96.95-1.48c.213-.49.372-1.09.42-2.12.048-1.054.059-1.372.059-4.042s-.01-2.987-.059-4.042c-.048-1.03-.208-1.63-.42-2.12-.217-.52-.5-1.03-.95-1.48s-.96-.73-1.48-.95c-.49-.213-1.09-.372-2.12-.42C14.987 3.813 14.67 3.802 12 3.802zm0 2.953c-2.828 0-5.12 2.292-5.12 5.12s2.292 5.12 5.12 5.12 5.12-2.292 5.12-5.12-2.292-5.12-5.12-5.12zm0 8.44a3.32 3.32 0 1 1 0-6.64 3.32 3.32 0 0 1 0 6.64zm4.11-8.23a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                            <!-- Twitter -->
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="Twitter">
+                                <span class="sr-only">Twitter</span>
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M22.46 6c-.77.34-1.6.57-2.46.67.89-.53 1.57-1.37 1.89-2.36-.83.49-1.75.85-2.72 1.04C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.27 0 .34.04.67.11.98-3.56-.18-6.72-1.89-8.84-4.48-.37.63-.58 1.37-.58 2.15 0 1.48.75 2.79 1.9 3.55-.7-.02-1.36-.21-1.94-.53v.05c0 2.07 1.47 3.8 3.42 4.19-.36.1-.74.15-1.13.15-.27 0-.54-.03-.8-.08.54 1.7 2.12 2.93 4 2.97-1.46 1.14-3.3 1.82-5.3 1.82-.34 0-.68-.02-1.01-.06 1.89 1.21 4.12 1.92 6.56 1.92 7.88 0 12.2-6.54 12.2-12.2 0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.22z" />
+                                </svg>
+                            </a>
+                            <!-- LinkedIn -->
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors" aria-label="LinkedIn">
+                                <span class="sr-only">LinkedIn</span>
+                                <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill-rule="evenodd" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-11.5 6.5H4V18h3.5V9.5zm-1.75-2.5a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5zM18 9.5V18h-3.5v-4.25c0-1.07-.02-2.44-1.49-2.44-1.49 0-1.72 1.16-1.72 2.36V18H7.79V9.5h3.37v1.54h.05c.46-.88 1.59-1.8 3.33-1.8 3.56 0 4.22 2.34 4.22 5.39V18H18v-8.5z" clip-rule="evenodd" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Copyright -->
+            <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-center items-center text-center md:text-left">
+                <p class="text-gray-400">&copy; 2022 Santri Inovasi Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu -->
+    <script>
+        const btn = document.getElementById('menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

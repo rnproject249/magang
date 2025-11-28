@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alur Pendaftaran Event</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Alpine.js -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <!-- Memuat Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      /* Style tambahan untuk body agar konten di tengah */
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-100 min-h-screen flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-2xl">
+      <!-- 
+        Struktur HTML asli Anda dimulai di sini.
+        Perubahan ada di dalam 'x-data'.
+      -->
+      <div class="pt-4">
+        <div class="grid grid-cols-1 gap-4 mb-5 text-center">
+          <!-- 
+            PERUBAHAN 1: 
+            Menambahkan `paymentModalOpen: false` dan `finalSuccessModalOpen: false` 
+            untuk mengelola state modal baru.
+          -->
+          <div
+            x-data="{ modalOpen: false, successModalOpen: false, paymentModalOpen: false, finalSuccessModalOpen: false }"
+            class="relative inline-block"
+          >
+            <button
+              @click="modalOpen = true"
+              class="inline-block py-3 bg-[#02b7b5] text-sm text-white font-semibold rounded-md shadow-md hover:bg-[#02a5a2] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition duration-300 ease-in-out"
+              style="padding-left: 100px; padding-right: 120px"
+            >
+              <!-- 
+                Tag <a> di dalam <button> tidak ideal untuk aksesibilitas.
+                Saya biarkan sesuai aslinya, tapi idealnya hanya <button>.
+              -->
+              <a href="#">DAFTAR SEKARANG</a>
+            </button>
+
+            <!-- MODAL 1: FORMULIR PENDAFTARAN -->
+            <div
+              x-show="modalOpen"
+              x-transition:enter="ease-out duration-300"
+              x-transition:enter-start="opacity-0"
+              x-transition:enter-end="opacity-100"
+              x-transition:leave="ease-in duration-200"
+              x-transition:leave-start="opacity-100"
+              x-transition:leave-end="opacity-0"
+              class="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style="display: none"
+            >
+              <!-- Overlay -->
+              <div
+                @click="modalOpen = false"
+                class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"
+              ></div>
+
+              <!-- Konten Modal -->
+              <div
+                x-show="modalOpen"
+                x-transition:enter="ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave="ease-in duration-200"
+                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                class="relative bg-white rounded-lg shadow-xl w-full max-w-lg overflow-hidden transform transition-all"
+              >
+                <div
+                  class="flex items-center justify-between p-5 border-b border-gray-200"
+                >
+                  <h3 class="text-2xl font-semibold text-gray-900">
+                    Formulir Pendaftaran Event
+                  </h3>
+                  <button
+                    @click="modalOpen = false"
+                    class="text-gray-400 hover:text-gray-600 transition"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Form di-submit (disimulasikan) -->
+                <form
+                  @submit.prevent="modalOpen = false; successModalOpen = true"
+                >
+                  <div class="p-6 space-y-5 text-left">
+                    <div
+                      class="bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-lg"
+                    >
+                      <p class="font-medium">Anda mendaftar untuk event:</p>
+                      <p class="text-lg font-semibold">
+                        Webinar Digital Marketing 2025
+                      </p>
+                    </div>
+
+                    <div>
+                      <label
+                        for="nama_lengkap"
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nama Lengkap</label
+                      >
+                      <input
+                        type="text"
+                        id="nama_lengkap"
+                        name="nama_lengkap"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="John Doe"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        for="email"
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Alamat Email</label
+                      >
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="john.doe@example.com"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        for="nomor_telepon"
+                        class="block text-sm font-medium text-gray-700 mb-1"
+                        >Nomor Telepon (WhatsApp)</label
+                      >
+                      <input
+                        type="tel"
+                        id="nomor_telepon"
+                        name="nomor_telepon"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="0812xxxxxxxx"
+                      />
+                    </div>
+                  </div>
+
+                  <div
+                    class="px-6 py-4 bg-gray-50 border-t border-gray-200 text-right"
+                  >
+                    <button
+                      type="button"
+                      @click="modalOpen = false"
+                      class="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 mr-3 transition"
+                    >
+                      Batal
+                    </button>
+                    <!-- 
+                      PERUBAHAN 2: 
+                      Mengganti type="button" menjadi type="submit"
+                      dan memindahkan logic @click ke @submit.prevent di <form>
+                    -->
+                    <button
+                      type="submit"
+                      class="px-5 py-2 bg-[#02b7b5] text-white font-semibold rounded-lg shadow-md hover:bg-[#02a5a2] focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition"
+                    >
+                      Kirim Pendaftaran
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- MODAL 2: SUKSES PENDAFTARAN -->
+            <div
+              x-show="successModalOpen"
+              x-transition:enter="ease-out duration-300"
+              x-transition:enter-start="opacity-0"
+              x-transition:enter-end="opacity-100"
+              x-transition:leave="ease-in duration-200"
+              x-transition:leave-start="opacity-100"
+              x-transition:leave-end="opacity-0"
+              class="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style="display: none"
+            >
+              <!-- Overlay -->
+              <div
+                @click="successModalOpen = false"
+                class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"
+              ></div>
+
+              <!-- Konten Modal -->
+              <div
+                x-show="successModalOpen"
+                x-transition:enter="ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave="ease-in duration-200"
+                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto text-center transform transition-all"
+              >
+                <div
+                  class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100"
+                >
+                  <svg
+                    class="h-6 w-6 text-green-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                </div>
+                <h3
+                  class="text-lg leading-6 font-medium text-gray-900 mt-4"
+                >
+                  Pendaftaran Berhasil!
+                </h3>
+                <div class="mt-2 px-7 py-3">
+                  <p class="text-sm text-gray-500">
+                    Pendaftaran berhasil silahkan lihat detail event di profile
+                    anda.
+                  </p>
+                </div>
+                <div class="mt-4">
+                  <!-- 
+                    PERUBAHAN 3: 
+                    Tombol "Lanjutkan" sekarang menutup modal ini
+                    DAN membuka modal pembayaran.
+                  -->
+                  <button
+                    @click="successModalOpen = false; paymentModalOpen = true"
+                    type="button"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#00505a] text-base font-medium text-white hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] sm:text-sm"
+                  >
+                    Lanjutkan ke Pembayaran
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODAL 3: MODAL PEMBAYARAN (BARU) -->
+            <div
+              x-show="paymentModalOpen"
+              x-transition:enter="ease-out duration-300"
+              x-transition:enter-start="opacity-0"
+              x-transition:enter-end="opacity-100"
+              x-transition:leave="ease-in duration-200"
+              x-transition:leave-start="opacity-100"
+              x-transition:leave-end="opacity-0"
+              class="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style="display: none"
+            >
+              <!-- Overlay -->
+              <div
+                @click="paymentModalOpen = false"
+                class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"
+              ></div>
+
+              <!-- Konten Modal -->
+              <div
+                x-show="paymentModalOpen"
+                x-transition:enter="ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave="ease-in duration-200"
+                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                class="relative bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden transform transition-all"
+              >
+                <div
+                  class="flex items-center justify-between p-5 border-b border-gray-200"
+                >
+                  <h3 class="text-2xl font-semibold text-gray-900">
+                    Pilih Metode Pembayaran
+                  </h3>
+                  <button
+                    @click="paymentModalOpen = false"
+                    class="text-gray-400 hover:text-gray-600 transition"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-6 w-6"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="p-6 space-y-4 text-left">
+                  <p class="text-sm text-gray-600">
+                    Silakan selesaikan pembayaran untuk mengkonfirmasi
+                    pendaftaran Anda.
+                  </p>
+                  <!-- Opsi BNI -->
+                  <button
+                    class="w-full text-left p-4 border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-lg text-blue-700"
+                        >BNI Virtual Account</span
+                      >
+                      <img
+                        src="https://placehold.co/60x20/004a99/FFFFFF?text=BNI&font=sans-serif"
+                        alt="Logo BNI"
+                        class="h-5"
+                      />
+                    </div>
+                    <p class="text-sm text-gray-700 mt-1">
+                      No. VA: 1234 5678 9012 3456
+                    </p>
+                  </button>
+                  <!-- Opsi BRI -->
+                  <button
+                    class="w-full text-left p-4 border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-lg text-blue-800"
+                        >BRI Virtual Account</span
+                      >
+                      <img
+                        src="https://placehold.co/60x20/00529C/FFFFFF?text=BRI&font=sans-serif"
+                        alt="Logo BRI"
+                        class="h-5"
+                      />
+                    </div>
+                    <p class="text-sm text-gray-700 mt-1">
+                      No. VA: 9876 5432 1098 7654
+                    </p>
+                  </button>
+                </div>
+
+                <div
+                  class="px-6 py-4 bg-gray-50 border-t border-gray-200 text-right"
+                >
+                  <button
+                    type="button"
+                    @click="paymentModalOpen = false"
+                    class="px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 mr-3 transition"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    @click="paymentModalOpen = false; finalSuccessModalOpen = true"
+                    class="px-5 py-2 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-75 transition"
+                  >
+                    Konfirmasi Pembayaran
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- MODAL 4: SUKSES PEMBAYARAN (BARU) -->
+            <div
+              x-show="finalSuccessModalOpen"
+              x-transition:enter="ease-out duration-300"
+              x-transition:enter-start="opacity-0"
+              x-transition:enter-end="opacity-100"
+              x-transition:leave="ease-in duration-200"
+              x-transition:leave-start="opacity-100"
+              x-transition:leave-end="opacity-0"
+              class="fixed inset-0 z-50 flex items-center justify-center p-4"
+              style="display: none"
+            >
+              <!-- Overlay -->
+              <div
+                @click="finalSuccessModalOpen = false"
+                class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity"
+              ></div>
+
+              <!-- Konten Modal -->
+              <div
+                x-show="finalSuccessModalOpen"
+                x-transition:enter="ease-out duration-300"
+                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave="ease-in duration-200"
+                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+                class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto text-center transform transition-all"
+              >
+                <div
+                  class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100"
+                >
+                  <svg
+                    class="h-6 w-6 text-green-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                </div>
+                <h3
+                  class="text-lg leading-6 font-medium text-gray-900 mt-4"
+                >
+                  Pembayaran Berhasil!
+                </h3>
+                <div class="mt-2 px-7 py-3">
+                  <p class="text-sm text-gray-500">
+                    Pembayaran Anda telah dikonfirmasi. Anda akan diarahkan ke
+                    dashboard.
+                  </p>
+                </div>
+                <div class="mt-4">
+                  <button
+                    @click="finalSuccessModalOpen = false"
+                    type="button"
+                    class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#00505a] text-base font-medium text-white hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] sm:text-sm"
+                  >
+                    OK
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 
+          Ini adalah sisa HTML Anda (bagian info fasilitas, dll).
+          Saya tidak mengubah bagian ini.
+        -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+          <div class="flex flex-col gap-8 items-center text-center">
+            <div>
+              <h3 class="text-xl font-semibold text-santri-hub-dark">
+                Pendaftaran
+              </h3>
+              <div class="flex justify-center items-center gap-2 my-3">
+                <div class="w-16 h-px bg-gray-400"></div>
+                <i class="fa-solid fa-server text-gray-500"></i>
+                <div class="w-16 h-px bg-gray-400"></div>
+              </div>
+
+              <div
+                class="inline-grid grid-cols-[auto_auto_auto] gap-x-2 gap-y-1 text-sm text-left"
+              >
+                <span class="flex items-center">
+                  <i
+                    class="fa-solid fa-calendar-check text-santri-hub-teal w-5 mr-2"
+                  ></i>
+                  Mulai
+                </span>
+                <span>:</span>
+                <span>1 April 2025</span>
+
+                <span class="flex items-center">
+                  <i
+                    class="fa-solid fa-calendar-times text-santri-hub-red w-5 mr-2"
+                  ></i>
+                  Deadline
+                </span>
+                <span>:</span>
+                <span>31 Desember 2025</span>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-xl font-semibold text-santri-hub-dark">
+                Fasilitas
+              </h3>
+              <div class="flex justify-center items-center gap-2 my-3">
+                <div class="w-16 h-px bg-gray-400"></div>
+                <i class="fa-solid fa-server text-gray-500"></i>
+                <div class="w-16 h-px bg-gray-400"></div>
+              </div>
+
+              <p class="text-gray-700 text-sm">Biaya Bulanan, Pembinaan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- MULAI: Konten Accordion Baru -->
+        <div class="w-full space-y-6 mt-8">
+          <div class="accordion space-y-2">
+            <!-- Item 1: Deskripsi -->
+            <div>
+              <button
+                class="accordion-toggle flex justify-between items-center w-full text-left bg-[#02b7b5] text-white font-semibold py-3 px-5 rounded-lg hover:bg-[#02a5a2] transition-colors"
+              >
+                <span>Deskripsi Event</span>
+                <i
+                  class="fa-solid fa-circle-arrow-down transition-transform duration-300 rotate-180"
+                ></i>
+              </button>
+              <!-- Konten pertama tidak memiliki kelas 'hidden' agar terbuka by default -->
+              <div
+                class="accordion-content bg-white p-5 rounded-b-lg shadow"
+              >
+                <p class="text-sm text-gray-700">
+                  Bergabunglah dengan
+                  <strong>Webinar Digital Marketing 2025</strong> untuk
+                  mempelajari strategi terbaru dalam dunia pemasaran digital.
+                  Acara ini akan membahas tuntas tren, tools, dan teknik paling
+                  efektif untuk meningkatkan jangkauan brand Anda di tahun 2025.
+                  Dipandu oleh para ahli di industrinya, webinar ini cocok untuk
+                  pemula maupun profesional yang ingin mempertajam keahlian
+                  mereka.
+                </p>
+              </div>
+            </div>
+            <!-- Item 2: Materi -->
+            <div>
+              <button
+                class="accordion-toggle flex justify-between items-center w-full text-left bg-[#02b7b5] text-white font-semibold py-3 px-5 rounded-lg hover:bg-[#02a5a2] transition-colors"
+              >
+                <span>Materi Webinar</span>
+                <i
+                  class="fa-solid fa-circle-arrow-down transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="accordion-content hidden bg-white p-5 rounded-b-lg shadow"
+              >
+                <p class="text-sm text-gray-700 font-semibold mb-2">
+                  Topik yang akan dibahas:
+                </p>
+                <ul
+                  class="list-disc list-outside space-y-2 text-sm text-gray-700 ml-5"
+                >
+                  <li>Strategi SEO & SEM Terkini 2025</li>
+                  <li>Memaksimalkan Jangkauan dengan AI-Powered Content</li>
+                  <li>Social Media Marketing: Beyond the Basics</li>
+                  <li>Data Analytics & Customer Insight</li>
+                  <li>Email Marketing & Automation</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Item 3: Benefit -->
+            <div>
+              <button
+                class="accordion-toggle flex justify-between items-center w-full text-left bg-[#02b7b5] text-white font-semibold py-3 px-5 rounded-lg hover:bg-[#02a5a2] transition-colors"
+              >
+                <span>Benefit & Fasilitas</span>
+                <i
+                  class="fa-solid fa-circle-arrow-down transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="accordion-content hidden bg-white p-5 rounded-b-lg shadow"
+              >
+                <p class="text-sm text-gray-700 mb-3">
+                  Peserta yang mengikuti webinar akan mendapatkan:
+                </p>
+                <ul
+                  class="list-disc list-outside space-y-2 text-sm text-gray-700 ml-5"
+                >
+                  <li>E-Certificate (Sertifikat Digital)</li>
+                  <li>Materi presentasi (slide PDF) dari semua pembicara</li>
+                  <li>Rekaman ulang webinar (akses 14 hari)</li>
+                  <li>Kesempatan networking eksklusif di grup WhatsApp</li>
+                  <li>Voucher diskon untuk workshop selanjutnya</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Item 4: Pembicara -->
+            <div>
+              <button
+                class="accordion-toggle flex justify-between items-center w-full text-left bg-[#02b7b5] text-white font-semibold py-3 px-5 rounded-lg hover:bg-[#02a5a2] transition-colors"
+              >
+                <span>Pembicara</span>
+                <i
+                  class="fa-solid fa-circle-arrow-down transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="accordion-content hidden bg-white p-5 rounded-b-lg shadow"
+              >
+                <ul class="space-y-3 text-sm text-gray-700">
+                  <li>
+                    <span class="font-semibold"
+                      >Ahmad B. (Digital Strategist @ TechCorp)</span
+                    ><br />
+                    Pakar SEO dengan 10 tahun pengalaman di industri SaaS.
+                  </li>
+                  <li>
+                    <span class="font-semibold"
+                      >Citra Lestari (Head of Social Media @ MarketIn)</span
+                    ><br />
+                    Spesialis branding dan community building di media sosial.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- Item 5: Detail Acara -->
+            <div>
+              <button
+                class="accordion-toggle flex justify-between items-center w-full text-left bg-[#02b7b5] text-white font-semibold py-3 px-5 rounded-lg hover:bg-[#02a5a2] transition-colors"
+              >
+                <span>Detail Acara</span>
+                <i
+                  class="fa-solid fa-circle-arrow-down transition-transform duration-300"
+                ></i>
+              </button>
+              <div
+                class="accordion-content hidden bg-white p-5 rounded-b-lg shadow"
+              >
+                <p class="text-sm text-gray-700 mb-3">
+                  Detail pelaksanaan webinar:
+                </p>
+                <ul class="list-none space-y-2 text-sm text-gray-700">
+                  <li><strong>Tanggal:</strong> 15 Desember 2025</li>
+                  <li><strong>Waktu:</strong> 09:00 - 12:00 WIB</li>
+                  <li><strong>Platform:</strong> Live via Zoom Webinar</li>
+                  <li>
+                    <strong>Link:</strong> Akan dikirimkan ke email terdaftar
+                    H-1 acara.
+                  </li>
+                  <li><strong>Persyaratan:</strong> Terbuka untuk umum.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- AKHIR: Konten Accordion Baru -->
+      </div>
+    </div>
+    <script>
+      // Script untuk Accordion
+      document.addEventListener("DOMContentLoaded", function () {
+        const accordionToggles = document.querySelectorAll(".accordion-toggle");
+
+        accordionToggles.forEach((button) => {
+          button.addEventListener("click", () => {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector("i");
+
+            // Cek apakah panel yang diklik ini SUDAH terbuka
+            const wasOpen = !content.classList.contains("hidden");
+
+            // 1. Tutup SEMUA panel
+            document.querySelectorAll(".accordion-content").forEach((c) => {
+              c.classList.add("hidden");
+              // Reset semua ikon
+              const btn = c.previousElementSibling;
+              if (btn && btn.querySelector("i")) {
+                btn.querySelector("i").classList.remove("rotate-180");
+              }
+            });
+
+            // 2. Jika panel yang diklik tadi TERTUTUP, maka BUKA
+            if (!wasOpen) {
+              content.classList.remove("hidden");
+              icon.classList.add("rotate-180");
+            }
+            // Jika wasOpen (tadi sudah terbuka), dia akan tetap tertutup
+            // karena loop di atas. Ini adalah perilaku akordion standar.
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

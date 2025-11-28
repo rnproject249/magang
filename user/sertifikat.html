@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sertifikat Saya - Dasbor Pengguna</title>
+
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <!-- Memuat ikon dari Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      xintegrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Memuat Toastr CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css"
+      xintegrity="sha512-vKMx8UnXk60zUwyUnUPM3HbQo8QfmNx7+ltw8Pm5zLusl1XIfwcxo8DbWCqMGKaWeNxWA8MyKnFMS5GlnNbmOg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Menggunakan font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f3f4f6; /* Default background */
+      }
+      .sidebar {
+        transition: transform 0.3s ease-in-out;
+      }
+      .sidebar::-webkit-scrollbar {
+        display: none;
+      }
+      .sidebar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Utilitas untuk menyembunyikan scrollbar */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* Kustomisasi Toastr */
+      #toast-container > .toast-success {
+        background-color: #10b981;
+      }
+      #toast-container > .toast-error {
+        background-color: #ef4444;
+      }
+      #toast-container > .toast-info {
+        background-color: #3b82f6;
+      }
+
+      /* Style untuk Modal (Sama seperti eventuser2.html) */
+      .modal-enter {
+        opacity: 0;
+      }
+      .modal-enter-active {
+        opacity: 1;
+        transition: opacity 300ms;
+      }
+      .modal-leave {
+        opacity: 1;
+      }
+      .modal-leave-active {
+        opacity: 0;
+        transition: opacity 300ms;
+      }
+      .modal-content-enter {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      .modal-content-enter-active {
+        opacity: 1;
+        transform: scale(1);
+        transition: all 300ms;
+      }
+      .modal-content-leave {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .modal-content-leave-active {
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 300ms;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900">
+    <!-- Layout dasbor -->
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-30 w-64 bg-white dark:bg-gray-800 dark:border-r dark:border-gray-700 shadow-lg transform -translate-x-full md:translate-x-0 md:static md:inset-0 h-screen overflow-y-auto">
+        <!-- Logo di Sidebar -->
+        <div class="flex items-center justify-center h-16 px-6 border-b dark:border-gray-700">
+          <img class="w-20 h-20" src="../img/logo santri hub.png" alt="Logo" />
+        </div>
+
+        <nav class="mt-4 flex flex-col h-[calc(100vh-80px)]">
+          <div>
+            <a href="dashboarduser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-home fa-fw w-5 mr-4"></i>
+              <span class="font-semibold">Beranda</span>
+            </a>
+            <a href="userprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-user fa-fw w-5 mr-4"></i>
+              <span>Profil Saya</span>
+            </a>
+            <a href="beasiswauser.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-graduation-cap fa-fw w-5 mr-4"></i>
+              <span>Beasiswa Saya</span>
+            </a>
+            <!-- (PERUBAHAN) Link Event Saya menjadi tidak aktif -->
+            <a href="eventuser2.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-calendar-check fa-fw w-5 mr-4"></i>
+              <span>Event Saya</span>
+            </a>
+            <!-- (PERUBAHAN) Link Sertifikat menjadi aktif -->
+            <a href="sertifikat.html" class="flex items-center px-4 py-3 text-sm text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-gray-700 transition-colors duration-200">
+              <i class="fas fa-trophy fa-fw w-5 mr-4"></i>
+              <span>Sertifikat</span>
+            </a>
+            <a href="pesan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-envelope fa-fw w-5 mr-4"></i>
+              <span>Pesan & Notifikasi</span>
+            </a>
+            <a href="dokumen.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-file-alt fa-fw w-5 mr-4"></i>
+              <span>Dokumen Saya</span>
+            </a>
+          </div>
+          <div class="flex-grow"></div>
+          <div class="border-t dark:border-gray-700">
+            <a href="bantuan.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-question-circle fa-fw w-5 mr-4"></i>
+              <span>Pusat Bantuan</span>
+            </a>
+            <a href="pengaturanprofile.html" class="flex items-center px-4 py-3 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-800 dark:hover:text-white transition-colors duration-200">
+              <i class="fas fa-cog fa-fw w-5 mr-4"></i>
+              <span>Pengaturan Akun</span>
+            </a>
+            <a href="#" class="flex items-center px-4 py-3 text-sm text-red-600 dark:text-red-400 hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-500 transition-colors duration-200">
+              <i class="fas fa-sign-out-alt fa-fw w-5 mr-4"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Latar belakang overlay untuk mobile -->
+      <div id="sidebar-overlay" class="fixed inset-0 bg-black opacity-50 z-20 hidden md:hidden" onclick="toggleMenu()"></div>
+
+      <!-- Konten Utama -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar / Header -->
+        <header class="relative bg-white dark:bg-gray-800 shadow-md dark:shadow-none dark:border-b dark:border-gray-700 z-10">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <!-- Tombol Menu Mobile -->
+              <button id="menu-toggle" class="md:hidden text-gray-700 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-400" onclick="toggleMenu()">
+                <i class="fas fa-bars fa-lg"></i>
+              </button>
+
+              <!-- (PERUBAHAN) Judul Halaman Diubah -->
+              <div class="hidden md:block">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Sertifikat Saya</h2>
+              </div>
+
+              <!-- Ikon Kanan (Notifikasi & Profil) -->
+              <div class="flex items-center space-x-5">
+                <!-- Tombol Dark Mode -->
+                <button id="theme-toggle-btn" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i id="moon-icon" class="fas fa-moon fa-lg hidden"></i>
+                  <i id="sun-icon" class="fas fa-sun fa-lg hidden"></i>
+                </button>
+
+                <a href="pesan.html#notifikasi" class="relative text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-400">
+                  <i class="fas fa-bell fa-lg"></i>
+                  <span class="absolute -top-2 -right-2 h-5 w-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center border-2 border-white">3</span>
+                </a>
+
+                <!-- Dropdown Profil -->
+                <div class="relative" id="profile-dropdown-container">
+                  <button class="flex items-center space-x-2" onclick="toggleProfileDropdown()">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/40x40/2dd4bf/FFFFFF?text=R" alt="Foto Profil" onerror="this.src='https://placehold.co/40x40/cccccc/FFFFFF?text=R'" />
+                    <div class="hidden md:block text-left">
+                      <div class="font-semibold text-gray-800 dark:text-white text-sm">Riski julianti</div>
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Mahasiswa Aktif</div>
+                    </div>
+                    <i class="fas fa-chevron-down text-gray-500 dark:text-gray-400 text-xs hidden md:block"></i>
+                  </button>
+                  <!-- Menu Dropdown -->
+                  <div id="profile-dropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-700 rounded-lg shadow-xl py-1 hidden">
+                    <a href="userprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Profil Saya</a>
+                    <a href="pengaturanprofile.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600">Pengaturan</a>
+                    <div class="border-t my-1 dark:border-gray-600"></div>
+                    <a href="#" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-600">Logout</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- (KONTEN BARU) KONTEN UTAMA HALAMAN SERTIFIKAT -->
+        <!-- ======================================================= -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6 md:p-8">
+          <div class="container mx-auto max-w-7xl">
+            <!-- Search Bar -->
+            <div class="mb-6 bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 p-4 md:p-6">
+              <div class="relative max-w-md">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400 pointer-events-none">
+                  <i class="fas fa-search"></i>
+                </span>
+                <input
+                  type="text"
+                  id="cert-search-input"
+                  placeholder="Cari sertifikat..."
+                  class="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                />
+              </div>
+            </div>
+
+            <!-- Galeri Sertifikat -->
+            <div id="certificate-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Kartu Sertifikat 1 -->
+              <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                <img
+                  class="h-48 w-full object-cover cursor-pointer"
+                  src="https://placehold.co/600x400/3b82f6/FFFFFF?text=Sertifikat+Tech+Conf"
+                  alt="Sertifikat Jakarta Tech Conf 2024"
+                  onclick="openCertificateModal(this.src, 'Sertifikat Jakarta Tech Conf 2024')"
+                />
+                <div class="p-5 flex-grow">
+                  <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Jakarta Tech Conf 2024</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tech Conference ID</p>
+                  <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Diterbitkan: 16 Okt 2024</p>
+                </div>
+                <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-2">
+                  <button
+                    class="lihat-sertifikat-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                    data-src="https://placehold.co/600x400/3b82f6/FFFFFF?text=Sertifikat+Tech+Conf"
+                    data-title="Sertifikat Jakarta Tech Conf 2024"
+                  >
+                    Lihat
+                  </button>
+                  <button
+                    class="unduh-sertifikat-btn px-4 py-2 text-sm bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+                    data-src="https://placehold.co/600x400/3b82f6/FFFFFF?text=Sertifikat+Tech+Conf"
+                    data-title="Sertifikat-Jakarta-Tech-Conf-2024"
+                  >
+                    Unduh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu Sertifikat 2 -->
+              <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                <img
+                  class="h-48 w-full object-cover cursor-pointer"
+                  src="https://placehold.co/600x400/16a34a/FFFFFF?text=Sertifikat+Bootcamp"
+                  alt="Sertifikat Bootcamp Full-Stack"
+                  onclick="openCertificateModal(this.src, 'Sertifikat Bootcamp Full-Stack')"
+                />
+                <div class="p-5 flex-grow">
+                  <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Bootcamp Full-Stack Web</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Tech Academy</p>
+                  <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Diterbitkan: 20 Des 2025</p>
+                </div>
+                <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-2">
+                  <button
+                    class="lihat-sertifikat-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                    data-src="https://placehold.co/600x400/16a34a/FFFFFF?text=Sertifikat+Bootcamp"
+                    data-title="Sertifikat Bootcamp Full-Stack"
+                  >
+                    Lihat
+                  </button>
+                  <button
+                    class="unduh-sertifikat-btn px-4 py-2 text-sm bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+                    data-src="https://placehold.co/600x400/16a34a/FFFFFF?text=Sertifikat+Bootcamp"
+                    data-title="Sertifikat-Bootcamp-Full-Stack"
+                  >
+                    Unduh
+                  </button>
+                </div>
+              </div>
+
+              <!-- Kartu Sertifikat 3 -->
+              <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md dark:border dark:border-gray-700 overflow-hidden flex flex-col searchable-item">
+                <img
+                  class="h-48 w-full object-cover cursor-pointer"
+                  src="https://placehold.co/600x400/0d9488/FFFFFF?text=Sertifikat+Webinar+UI/UX"
+                  alt="Sertifikat Webinar UI/UX 2025"
+                  onclick="openCertificateModal(this.src, 'Sertifikat Webinar UI/UX 2025')"
+                />
+                <div class="p-5 flex-grow">
+                  <h3 class="text-lg font-bold text-gray-800 dark:text-white mt-1">Webinar UI/UX 2025</h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Himpunan Mahasiswa TI</p>
+                  <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Diterbitkan: 1 Des 2025</p>
+                </div>
+                <div class="p-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex justify-end gap-2">
+                  <button
+                    class="lihat-sertifikat-btn px-4 py-2 text-sm bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+                    data-src="https://placehold.co/600x400/0d9488/FFFFFF?text=Sertifikat+Webinar+UI/UX"
+                    data-title="Sertifikat Webinar UI/UX 2025"
+                  >
+                    Lihat
+                  </button>
+                  <button
+                    class="unduh-sertifikat-btn px-4 py-2 text-sm bg-teal-600 text-white font-semibold rounded-lg hover:bg-teal-700 transition-colors"
+                    data-src="https://placehold.co/600x400/0d9488/FFFFFF?text=Sertifikat+Webinar+UI/UX"
+                    data-title="Sertifikat-Webinar-UI-UX-2025"
+                  >
+                    Unduh
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pesan 'Tidak Ditemukan' untuk pencarian -->
+            <div id="search-no-results" class="text-center text-gray-500 dark:text-gray-400 py-10 hidden">
+              <i class="fas fa-search fa-2x mb-2"></i>
+              <p class="font-semibold">Tidak ada sertifikat yang cocok.</p>
+            </div>
+          </div>
+        </main>
+        <!-- ======================================================= -->
+        <!-- AKHIR KONTEN UTAMA BARU -->
+        <!-- ======================================================= -->
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- (BARU) HTML UNTUK MODAL LIHAT SERTIFIKAT -->
+    <!-- ======================================================= -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden modal-enter">
+      <!-- Overlay -->
+      <div id="modal-cert-overlay" class="absolute inset-0 bg-black bg-opacity-75"></div>
+
+      <!-- Konten Modal -->
+      <div id="modal-cert-content" class="relative bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-3xl overflow-hidden modal-content-enter">
+        <!-- Header Modal -->
+        <div class="flex items-start justify-between p-4 border-b rounded-t dark:border-gray-600">
+          <h3 id="modal-cert-title" class="text-lg font-semibold text-gray-900 dark:text-white">Lihat Sertifikat</h3>
+          <button
+            type="button"
+            id="modal-cert-close"
+            class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm p-1.5 ml-auto inline-flex items-center dark:hover:bg-gray-600 dark:hover:text-white"
+          >
+            <i class="fas fa-times fa-lg"></i>
+            <span class="sr-only">Tutup modal</span>
+          </button>
+        </div>
+
+        <!-- Body Modal (Gambar) -->
+        <div class="p-6">
+          <img id="modal-cert-image" src="" alt="Sertifikat" class="w-full h-auto rounded-lg" />
+        </div>
+
+        <!-- Footer Modal (Tombol) -->
+        <div class="flex items-center justify-end p-6 space-x-2 border-t border-gray-200 rounded-b dark:border-gray-600 bg-gray-50 dark:bg-gray-700">
+          <button
+            id="modal-cert-download"
+            type="button"
+            class="text-white bg-teal-600 hover:bg-teal-700 focus:ring-4 focus:outline-none focus:ring-teal-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-teal-600 dark:hover:bg-teal-700 dark:focus:ring-teal-800 transition-colors"
+          >
+            <i class="fas fa-download fa-fw mr-2"></i>Unduh
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- ======================================================= -->
+    <!-- AKHIR DARI MODAL -->
+    <!-- ======================================================= -->
+
+    <!-- Memuat jQuery (Diperlukan oleh Toastr) -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"
+      xintegrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <!-- Memuat Toastr JS -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"
+      xintegrity="sha512-VEd+nq25CkR676O+pLBnDW09R7VQX9Mdiij052gVCp5yVH3jGtH70Ho/UUv4mJDsEdTvqRCFZg0NKGiojGnUCw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+
+    <script>
+      // --- Konfigurasi Toastr ---
+      toastr.options = {
+        closeButton: true,
+        debug: false,
+        newestOnTop: true,
+        progressBar: true,
+        positionClass: "toast-top-right",
+        preventDuplicates: false,
+        onclick: null,
+        showDuration: "300",
+        hideDuration: "1000",
+        timeOut: "5000",
+        extendedTimeOut: "1000",
+        showEasing: "swing",
+        hideEasing: "linear",
+        showMethod: "fadeIn",
+        hideMethod: "fadeOut",
+      };
+
+      // --- Dark Mode Toggle ---
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+      const sunIcon = document.getElementById("sun-icon");
+      const moonIcon = document.getElementById("moon-icon");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+          sunIcon.classList.remove("hidden");
+          moonIcon.classList.add("hidden");
+          localStorage.setItem("theme", "dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+          sunIcon.classList.add("hidden");
+          moonIcon.classList.remove("hidden");
+          localStorage.setItem("theme", "light");
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+        if (savedTheme === "dark" || (!savedTheme && systemPrefersDark)) {
+          applyTheme("dark");
+        } else {
+          applyTheme("light");
+        }
+      });
+
+      themeToggleBtn.addEventListener("click", () => {
+        const currentTheme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+        if (currentTheme === "dark") {
+          applyTheme("light");
+        } else {
+          applyTheme("dark");
+        }
+      });
+
+      // --- Sidebar Toggle ---
+      function toggleMenu() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebar-overlay");
+        sidebar.classList.toggle("-translate-x-full");
+        overlay.classList.toggle("hidden");
+      }
+
+      // --- Profile Dropdown Toggle ---
+      function toggleProfileDropdown() {
+        const dropdown = document.getElementById("profile-dropdown");
+        dropdown.classList.toggle("hidden");
+      }
+
+      document.addEventListener("click", function (event) {
+        const container = document.getElementById("profile-dropdown-container");
+        const dropdown = document.getElementById("profile-dropdown");
+        if (container && dropdown && !container.contains(event.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // --- (LOGIKA BARU) Logika Halaman Sertifikat ---
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("cert-search-input");
+        const gallery = document.getElementById("certificate-gallery");
+        const noResultsMessage = document.getElementById("search-no-results");
+
+        // --- Logika Pencarian ---
+        function filterCertificates() {
+          if (!searchInput || !gallery || !noResultsMessage) return;
+
+          const searchTerm = searchInput.value.toLowerCase();
+          const itemsToSearch = gallery.querySelectorAll(".searchable-item");
+          let visibleItems = 0;
+
+          itemsToSearch.forEach((item) => {
+            const itemText = item.textContent.toLowerCase();
+            if (itemText.includes(searchTerm)) {
+              item.classList.remove("hidden");
+              visibleItems++;
+            } else {
+              item.classList.add("hidden");
+            }
+          });
+
+          // Mengatur tampilan pesan "Tidak Ditemukan"
+          if (visibleItems === 0 && itemsToSearch.length > 0) {
+            noResultsMessage.classList.remove("hidden");
+          } else {
+            noResultsMessage.classList.add("hidden");
+          }
+        }
+
+        if (searchInput) {
+          searchInput.addEventListener("input", filterCertificates);
+        }
+
+        // --- Logika Modal Sertifikat ---
+        const modal = document.getElementById("certificate-modal");
+        const modalOverlay = document.getElementById("modal-cert-overlay");
+        const modalContent = document.getElementById("modal-cert-content");
+        const modalCloseBtn = document.getElementById("modal-cert-close");
+        const modalImage = document.getElementById("modal-cert-image");
+        const modalTitle = document.getElementById("modal-cert-title");
+        const modalDownloadBtn = document.getElementById("modal-cert-download");
+
+        // Data untuk tombol unduh di modal
+        let currentModalSrc = "";
+        let currentModalTitle = "";
+
+        // Fungsi Buka Modal (dibuat global agar bisa dipanggil dari onclick)
+        window.openCertificateModal = (src, title) => {
+          if (!modal) return;
+          
+          currentModalSrc = src;
+          currentModalTitle = title.replace(/ /g, '-').replace(/[^a-zA-Z0-9-]/g, '');
+
+          modalImage.src = src;
+          modalTitle.textContent = title;
+
+          // Tampilkan modal dengan transisi
+          modal.classList.remove("hidden");
+          requestAnimationFrame(() => {
+            modal.classList.remove("modal-enter");
+            modalContent.classList.remove("modal-content-enter");
+          });
+        };
+
+        function closeCertificateModal() {
+          if (!modal) return;
+          modal.classList.add("modal-leave");
+          modalContent.classList.add("modal-content-leave");
+          
+          setTimeout(() => {
+            modal.classList.add("hidden");
+            modal.classList.remove("modal-leave");
+            modalContent.classList.remove("modal-content-leave");
+          }, 300); // Sesuaikan dengan durasi transisi
+        }
+
+        if(modalCloseBtn) modalCloseBtn.addEventListener("click", closeCertificateModal);
+        if(modalOverlay) modalOverlay.addEventListener("click", closeCertificateModal);
+        
+        // --- Logika Unduh ---
+        function downloadCertificate(src, title) {
+          // Buat link sementara
+          const link = document.createElement('a');
+          link.href = src;
+          link.download = `${title}.png`; // Asumsikan PNG, bisa juga JPG
+          
+          // Memicu unduhan
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          toastr.success(`Sertifikat "${title}" telah diunduh.`, "Unduh Berhasil");
+        }
+
+        // Event listener untuk tombol di modal
+        if(modalDownloadBtn) {
+          modalDownloadBtn.addEventListener("click", () => {
+            downloadCertificate(currentModalSrc, currentModalTitle);
+            closeCertificateModal();
+          });
+        }
+
+        // Event listener untuk tombol di kartu (delegasi)
+        document.body.addEventListener("click", function(e) {
+          const lihatBtn = e.target.closest(".lihat-sertifikat-btn");
+          if(lihatBtn) {
+            e.preventDefault();
+            window.openCertificateModal(lihatBtn.dataset.src, lihatBtn.dataset.title);
+          }
+
+          const unduhBtn = e.target.closest(".unduh-sertifikat-btn");
+          if(unduhBtn) {
+            e.preventDefault();
+            downloadCertificate(unduhBtn.dataset.src, unduhBtn.dataset.title);
+          }
+        });
+
+      });
+    </script>
+  </body>
+</html>

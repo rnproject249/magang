@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jalur Mandiri Afirmasi Disabilitas UNHAS - Santri Hub</title>
+    <!-- Memuat Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Font Awesome 6.6.0 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      xintegrity="sha512-Kc323vGBOpQnTjZfB1sU+vGIMfQLQuBCcHQ7MvP/Bw/N/A/ADLgVSCgGzC/Q9aD/mS/cT/F9xJv2iJdA5LxgAg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- Memuat Google Font "Inter" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script>
+      // Konfigurasi Tailwind untuk menggunakan font Inter
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              primary: {
+                light: "#4CAF50", // Warna hijau muda
+                DEFAULT: "#2F855A", // Warna hijau utama (mirip logo)
+                dark: "#276749", // Warna hijau tua
+              },
+              secondary: "#3182CE", // Warna biru
+              "pink-custom": "#EC4899", // Warna pink untuk tombol WA
+              "santri-hub-dark": "#00505a", // Ditambahkan dari config sebelumnya
+              "santri-hub-teal": "#14b8a6", // Ditambahkan dari config sebelumnya
+              "santri-hub-light-teal": "#12B3A9", // Ditambahkan dari config sebelumnya
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom styling untuk marker <details> */
+      summary {
+        list-style: none; /* Menghilangkan marker default */
+      }
+      summary::-webkit-details-marker {
+        display: none; /* Menghilangkan marker di Chrome/Safari */
+      }
+      summary::marker {
+        display: none; /* Menghilangkan marker di Firefox */
+      }
+      /* Memastikan emoji sparkle render dengan baik */
+      .sparkle {
+        font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      }
+      /* Menggunakan body style dari file asli */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+      }
+    </style>
+  </head>
+  <body class="font-sans">
+     <header class="bg-[#00505a] shadow-md sticky text-white top-0 z-50">
+      <div class="container mx-auto px-4 lg:px-8">
+        <div class="flex justify-between items-center py-4">
+          <!-- Logo -->
+          <div class="flex items-center space-x-2">
+            <img class="w-20" src="img/logo santri hub.png" alt="Santri Hub" />
+          </div>
+
+          <!-- Navigation (desktop) -->
+          <nav id="navbar" class="hidden md:flex space-x-8">
+            <a href="home.html" class="hover:text-custom-teal font-bold">Home</a>
+            <a href="kampus.html" class="hover:text-custom-teal font-bold">Kampus</a>
+            <a href="jalurmasuk3.html" class="text-teal-400 font-bold">Jalur Masuk</a>
+            <a href="beasiswa.html" class="hover:text-custom-teal font-bold">Beasiswa</a>
+            <a href="event.html" class="hover:text-custom-teal font-bold">Event</a>
+            <a href="blog.html" class="hover:text-custom-teal font-bold">Blog</a>
+            <div class="relative group">
+              <div class="flex items-center hover:text-teal-400 transition-colors cursor-pointer font-bold">
+                <span>Layanan</span>
+                <i class="fa-solid fa-angle-down ml-1 text-sm"></i>
+              </div>
+              <div class="absolute left-0 mt-2 w-60 bg-santri-hub-dark text-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                <a href="#" class="block px-4 py-2 hover:bg-teal-700 hover:text-white transition-colors"> Grup & Konsultasi Beasiswa </a>
+              </div>
+            </div>
+            <a href="#" class="hover:text-custom-teal font-bold">Kontak Kami</a>
+          </nav>
+
+          <!-- Button (desktop) -->
+          <div class="hidden md:flex items-center space-x-4">
+            <button class="bg-white text-teal-500 font-semibold px-5 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+              <i class="fa-solid fa-handshake text-teal-500"></i>
+              <span>Donasi</span>
+            </button>
+            <button class="bg-teal-500  text-white font-semibold px-5 py-2 hover:bg-[#EA580C]"> <a href="lp.html">Masuk</a> </button>
+          </div>
+
+          <!-- Hamburger (mobile) -->
+          <div class="md:hidden">
+            <button id="menu-btn" class="text-white focus:outline-none">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden flex flex-col space-y-3 pb-4">
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Home</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kampus</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Jalur Masuk</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Beasiswa</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Blog</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Layanan</a>
+          <a href="#" class="text-white hover:text-teal-200 font-semibold">Kontak Kami</a>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-md flex items-center space-x-2 hover:bg-teal-50">
+            <i class="fa-solid fa-handshake text-teal-500"></i>
+            <span>Donasi</span>
+          </button>
+          <button class="bg-white text-teal-500 font-semibold px-4 py-2 rounded-3xl hover:bg-teal-50">Create Account</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="relative w-full h-[25vh] bg-cover bg-center" style="background-image: url('img/hai.jpg')">
+      <div class="absolute inset-0 bg-black/70"></div>
+      <div class="relative flex flex-col items-center justify-center h-full text-center text-white px-4">
+        <!-- Placeholder for logo -->
+        <h1 class="text-2xl md:text-3xl font-extrabold pb-8">Jalur Mandiri Afirmasi Disabilitas UNHAS</h1>
+      </div>
+    </section>
+
+    <!-- ===== Bagian Konten Utama ===== -->
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 my-8">
+      <!-- Judul Halaman -->
+
+      <!-- Wrapper Konten (2 Kolom) -->
+      <div class="flex flex-col md:flex-row gap-8">
+        <!-- ===== Kolom Kiri (Sidebar) ===== -->
+
+        <div class="w-full md:w-1/3 lg:w-1/3">
+          <div class="shadow-lg rounded-lg overflow-hidden">
+            <div class="bg-white relative h-auto p-4">
+              <img src="img/Logo-unhas.png" alt="Logo Beasiswa Mutual" class="w-full h-full object-cover" />
+
+              <!-- ID ditambahkan ke status badge -->
+              <span id="status-badge" class="absolute top-0 left-0 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-br-xl z-10"> Tutup </span>
+              <span class="absolute mt-3 mr-2 top-4 right-4 bg-white text-gray-800 text-xs font-bold px-3 py-1 rounded-full z-10 shadow-md"> UNHAS </span>
+
+              <span class="absolute bottom-2 left-0 text-[10px] font-semibold bg-black/70 text-white rounded-md px-2 py-0.5">S1</span>
+              <div class="absolute bottom-2 right-0 flex items-center gap-1 bg-black/70 text-white rounded-md px-2 py-0.5 text-[10px] font-bold"><i class="fa-solid fa-eye"></i><span>1.4K</span></div>
+            </div>
+
+            <!-- Konten Card -->
+            <div class="p-6">
+              <!-- Tombol-tombol Aksi -->
+              <!-- Container tombol diberi ID agar bisa dimanipulasi (opsional) atau tombolnya langsung -->
+              <div class="grid grid-cols-1 gap-4 mb-5">
+                <a id="btn-panduan" href="#" class="block w-full text-center bg-[#00505a] text-white font-semibold text-sm py-3 rounded-lg shadow hover:bg-teal-600 transition-colors">PANDUAN LENGKAP</a>
+                <a id="btn-daftar" href="#" class="block w-full text-center bg-[#00505a] text-white font-semibold text-sm py-3 rounded-lg shadow hover:bg-teal-600 transition-colors">DAFTAR SEKARANG</a>
+              </div>
+              <a href="#" class="block w-full text-center bg-pink-500 text-white font-semibold text-sm py-3 rounded-lg shadow hover:bg-teal-600 transition-colors mb-6">
+                <i class="fa-brands fa-whatsapp mr-2"></i>
+                AYO GABUNG GRUP JALUR MASUK
+              </a>
+
+              <!-- Info Pendaftaran & Fasilitas -->
+              <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                <div class="flex flex-col gap-8 items-center text-center">
+                  <!-- Pendaftaran -->
+                  <div>
+                    <h3 class="text-xl font-semibold text-santri-hub-dark">Pendaftaran</h3>
+                    <!-- Garis dekoratif dan ikon -->
+                    <div class="flex justify-center items-center gap-2 my-3">
+                      <div class="w-16 h-px bg-gray-400"></div>
+                      <i class="fa-solid fa-server text-gray-500"></i>
+                      <div class="w-16 h-px bg-gray-400"></div>
+                    </div>
+
+                    <div class="inline-grid grid-cols-[auto_auto_auto] gap-x-2 gap-y-1 text-sm text-left">
+                      <!-- Row 1 -->
+                      <span class="flex items-center">
+                        <i class="fa-solid fa-calendar-check text-santri-hub-teal w-5 mr-2"></i>
+                        Mulai
+                      </span>
+                      <span>:</span>
+                      <span>7 April 2025</span>
+
+                      <!-- Row 2 -->
+                      <span class="flex items-center">
+                        <i class="fa-solid fa-calendar-times text-santri-hub-red w-5 mr-2"></i>
+                        Deadline
+                      </span>
+                      <span>:</span>
+                      <span>11 Juni 2025</span>
+                    </div>
+                  </div>
+
+                  <!-- Fasilitas -->
+                  <div>
+                    <h3 class="text-xl font-semibold text-santri-hub-dark">Fasilitas</h3>
+                    <!-- Garis dekoratif dan ikon -->
+                    <div class="flex justify-center items-center gap-2 my-3">
+                      <div class="w-16 h-px bg-gray-400"></div>
+                      <i class="fa-solid fa-server text-gray-500"></i>
+                      <div class="w-16 h-px bg-gray-400"></div>
+                    </div>
+
+                    <p class="text-gray-700 text-sm">Biaya Bulanan, Pembinaan</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Kolom Kanan (Konten Utama) ===== -->
+        <section class="w-full md:w-2/3 lg:w-3/4 space-y-6">
+          <details class="group bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-accordion-item open>
+            <summary class="flex items-center justify-between p-4 cursor-pointer bg-[#14b8a6] text-white font-medium">
+              <span class="flex items-center">
+                <i class="fa-solid fa-file-alt w-5 h-5 mr-2"></i>
+                Deskripsi
+              </span>
+              <i class="fa-solid fa-chevron-down text-white transition-transform duration-300 group-open:rotate-180"></i>
+            </summary>
+            <div class="p-4 border-t border-gray-200">
+              <p class="text-gray-700 leading-relaxed text-md">
+                <strong>SantriHub.id</strong> - Jalur Mandiri Afirmasi Disabilitas UNHAS ditujukan khusus bagi calon mahasiswa penyandang disabilitas yang ingin melanjutkan pendidikan tinggi dengan dukungan penuh dan akses yang inklusif.
+              </p>
+              <p class="text-gray-700 leading-relaxed mt-2">
+                Peserta jalur afirmasi disabilitas UNHAS tidak dikenai biaya pendaftaran. Seluruh proses seleksi akan disesuaikan dengan kebutuhan... (dan seterusnya, teks placeholder) ...guna memastikan semua tahapan berlangsung adil,
+                nyaman, dan sesuai kebutuhan masing-masing peserta.
+              </p>
+
+              <h2 class="text-xl font-bold text-gray-900 mb-4 mt-6">Keunggulan Jalur Mandiri Afirmasi Disabilitas UNHAS</h2>
+              <ul class="space-y-2 list-inside">
+                <li class="flex items-start text-gray-700">
+                  <i class="fa-solid fa-circle-check w-5 h-5 mr-2 text-[#14b8a6] flex-shrink-0 mt-1"></i>
+                  <span>Pendaftaran gratis, tanpa biaya tambahan</span>
+                </li>
+                <li class="flex items-start text-gray-700">
+                  <i class="fa-solid fa-circle-check w-5 h-5 mr-2 text-[#14b8a6] flex-shrink-0 mt-1"></i>
+                  <span>Pendampingan khusus selama proses wawancara seleksi</span>
+                </li>
+                <li class="flex items-start text-gray-700">
+                  <i class="fa-solid fa-circle-check w-5 h-5 mr-2 text-[#14b8a6] flex-shrink-0 mt-1"></i>
+                  <span>Akses pendidikan tinggi yang inklusif dan setara</span>
+                </li>
+                <li class="flex items-start text-gray-700">
+                  <i class="fa-solid fa-circle-check w-5 h-5 mr-2 text-[#14b8a6] flex-shrink-0 mt-1"></i>
+                  <span>Dibuka khusus untuk mahasiswa disabilitas dari seluruh Indonesia</span>
+                </li>
+              </ul>
+            </div>
+          </details>
+
+          <!-- Bagian Accordion (Info Detail) -->
+          <div class="space-y-2">
+            <!-- Item 1: Persyaratan -->
+            <details class="group bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-accordion-item>
+              <summary class="flex items-center justify-between p-4 cursor-pointer bg-[#14b8a6] text-white font-medium">
+                <span>Persyaratan</span>
+                <i class="fa-solid fa-chevron-down text-white transition-transform duration-300 group-open:rotate-180"></i>
+              </summary>
+              <div class="p-4 border-t border-gray-200">
+                <ul>
+                  <li>1. Warga Indonesia</li>
+                  <li>2. Penyandang disabilitas.</li>
+                  <li>3. Calon peserta adalah lulusan SMA atau yang sederajat dalam tiga tahun terakhir (2022, 2023, 2024).</li>
+                  <li>4. Memiliki NISN yang terdaftar pada NPSN.</li>
+                  <li>5. Lulus Asesmen Awal yang diselenggarakan oleh Pusat disabilitas UNHAS.</li>
+                  <li>6. Bagi peserta yang telah dinyatakan lulus pada Jalur SNBP atau Jalur SNBT atau Jalur Mandiri lainnya di Universitas Hasanuddin tidak diperkenankan lagi mendaftar Seleksi Mandiri Afirmasi Disabilitas.</li>
+                </ul>
+              </div>
+              <ul class="ps-3 p-4 pt-0">
+                <li class="font-bold">Assesment Awal</li>
+                <li>1. Calon peserta jalur seleksi mandiri afirmasi disabilitas diwajibkan mengikuti asesmen awal di Pusat Disabilitas Universitas Hasanuddin.</li>
+                <li>2. Asesmen awal dilaksanakan Pusat Disabilitas bersama dengan Fakultas terkait</li>
+                <li>3. Hasil asesmen awal akan diberikan kepada peserta.</li>
+                <li>4. Peserta yang lulus asesmen awal, akan diberikan surat rekomendasi untuk dapat melanjukan proses registrasi seleksi penerimaan mahasiswa baru jalur seleksi Afirmasi Disabilitas</li>
+              </ul>
+            </details>
+
+            <!-- Item 2: Tata Cara Pendaftaran -->
+            <details class="group bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-accordion-item>
+              <summary class="flex items-center justify-between p-4 cursor-pointer bg-[#14b8a6] text-white font-medium">
+                <span>Tata Cara Pendaftaran</span>
+                <i class="fa-solid fa-chevron-down text-white transition-transform duration-300 group-open:rotate-180"></i>
+              </summary>
+              <div class="p-4 border-t border-gray-200">
+                <ul class="list-decimal list-inside space-y-3 text-gray-700 leading-relaxed">
+                  <li>
+                    Buka link pendaftaran
+                    <a href="https://regpmb.unhas.ac.id" target="_blank" class="text-teal-600 hover:underline"> https://regpmb.unhas.ac.id </a>
+                    sesuai jadwal yang ditetapkan.
+                  </li>
+                  <li>
+                    Pada laman pendaftaran, login ke akun dengan memasukkan
+                    <span class="font-semibold">Nomor Handphone</span> sebagai user ID dan password.
+                  </li>
+                  <li>
+                    Pilih
+                    <span class="font-semibold">Jenjang Pendidikan</span> (S1 atau D4) dan Program Studi.
+                  </li>
+                  <li>Isi Biodata yang mencakup identitas diri, alamat domisili, data orang tua, sekolah asal, dan sumber biaya.</li>
+                  <li>
+                    Upload kelengkapan berkas berupa:
+                    <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600 ps-5">
+                      <li>Pas foto terbaru latar belakang warna biru dengan pakaian rapi, warna putih, dan tanpa atribut (logo/lambang);</li>
+                      <li>Scan Kartu Tanda Penduduk;</li>
+                      <li>Scan Kartu Keluarga (KK);</li>
+                      <li>Scan Ijazah bagi lulusan 2022 dan 2023 / Surat Keterangan Lulus (SKL) bagi lulusan 2024;</li>
+                      <li>Scan rapor semester 1–6;</li>
+                      <li>
+                        Surat keterangan disabilitas dari rumah/sakit/puskesmas/lembaga yang diakui pemerintah dengan
+                        <span class="uppercase font-semibold">tanda tangan dan stempel resmi</span>
+                        dari pihak terkait;
+                      </li>
+                      <li>Bukti Lulus Hasil Asesmen Awal yang dikeluarkan oleh Pusat Disabilitas Unhas.</li>
+                    </ul>
+                  </li>
+                  <li>Cetak Formulir.</li>
+                  <li>Verifikasi Berkas dilakukan oleh Panitia.</li>
+                  <li>
+                    Cetak berwarna kartu ujian pada kertas A4 dengan mengklik menu
+                    <span class="font-semibold">Hasil Validasi</span> sesuai jadwal yang ditetapkan.
+                  </li>
+                  <li>Ikuti Ujian sesuai jadwal yang ditetapkan dan tertera di kartu ujian.</li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- Item 3: Tanggal Penting -->
+            <details class="group bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-accordion-item>
+              <summary class="flex items-center justify-between p-4 cursor-pointer bg-[#14b8a6] text-white font-medium">
+                <span>Tanggal Penting</span>
+                <i class="fa-solid fa-chevron-down text-white transition-transform duration-300 group-open:rotate-180"></i>
+              </summary>
+              <div class="p-4 border-t border-gray-200">
+                <ul class="list-disc list-inside space-y-2 text-gray-700 leading-relaxed">
+                  <li>
+                    <span class="font-semibold text-gray-900">Pendaftaran:</span>
+                    7 April hingga 11 Juni 2025
+                  </li>
+                  <li>
+                    <span class="font-semibold text-gray-900">Asesmen Awal:</span>
+                    8 April – 16 Juni 2025
+                  </li>
+                  <li>
+                    <span class="font-semibold text-gray-900">Tes Wawancara:</span>
+                    19 Juni 2025
+                  </li>
+                  <li>
+                    <span class="font-semibold text-gray-900">Pengumuman:</span>
+                    26 Juni 2025
+                  </li>
+                  <li>
+                    <span class="font-semibold text-gray-900">Registrasi Ulang:</span>
+                    27 Juni hingga 4 Juli 2025
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- Item 4: Info Lainnya -->
+            <details class="group bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden" data-accordion-item>
+              <summary class="flex items-center justify-between p-4 cursor-pointer bg-[#14b8a6] text-white font-medium">
+                <span>Info Lainnya</span>
+                <i class="fa-solid fa-chevron-down text-white transition-transform duration-300 group-open:rotate-180"></i>
+              </summary>
+              <div class="p-4 border-t border-gray-200">
+                <ul class="list-disc list-inside space-y-2 text-gray-700 leading-relaxed">
+                  <li>
+                    <span class="font-semibold text-gray-900">Penetapan UKT/SPP</span>
+                    ditentukan berdasarkan penghasilan Orang Tua / Wali.
+                  </li>
+                  <li>
+                    <span class="font-semibold text-gray-900">Registrasi Ulang / Pembayaran UKT Semester 1</span>
+                    dilakukan sesuai jadwal yang telah ditetapkan.
+                  </li>
+                </ul>
+
+                <p class="mt-4 text-gray-700">
+                  Pelajari selengkapnya:
+                  <a href="#" class="text-teal-600 font-medium hover:underline"> Informasi PMB Afirmasi Disabilitas 2024 </a>
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+      </div>
+    </main>
+    <section class="mx-auto max-w-7xl w-full rounded-lg shadow-lg my-10">
+      <div class="w-full relative">
+        <!-- Gambar untuk HP -->
+        <img
+          src="img/Poster-Grup-FOrm-Santri-Hub.png"
+          alt="Santri Hub Mobile"
+          class="block md:hidden w-full px-2 py-2 mx-auto animate-float-normal"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x800/e2e8f0/94a3b8?text=Banner+Mobile';"
+        />
+
+        <!-- Gambar untuk Laptop -->
+        <img
+          src="img/Banner-Grup-Santri-Hub-1.png"
+          alt="Santri Hub Desktop"
+          class="hidden md:block w-full h-auto object-cover animate-float-normal"
+          onerror="this.onerror=null;this.src='https://placehold.co/1200x300/e2e8f0/94a3b8?text=Banner+Desktop';"
+        />
+      </div>
+    </section>
+
+    <!-- ===== Bagian Jalur Masuk Lainnya ===== -->
+    <section class="container max-w-8xl mx-auto py-11 px-4">
+      <!-- Judul -->
+      <h2 class="text-xl font-bold text-[#02B7BC] py-3 mb-8 text-left pl-4 bg-[#CEFFFE]">Jalur Masuk Lainnya</h2>
+      <div id="jalur-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4"></div>
+      <p id="no-results" class="text-center text-gray-500 text-xl mt-12 hidden">Jalur masuk tidak ditemukan.</p>
+
+      <!-- Tombol 'Lihat Semua' -->
+      <div class="text-center mt-12">
+        <a href="jalurmasuk2.html" class="bg-[#02b7b5] hover:bg-orange-800 text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 inline-flex items-center space-x-2 shadow-lg">
+          <span>Lihat Semua Jalur Masuk</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <footer class="bg-[#00505a] text-white mt-4">
+      <div class="container mx-auto px-4 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div>
+            <h3 class="text-2xl font-bold">Santri Hub</h3>
+            <p class="mt-4 text-gray-400">Platform edukasi terpadu untuk membantu santri Indonesia meraih masa depan gemilang.</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Informasi Penting</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Info Kampus</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Info Beasiswa</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Blog</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Tentang Kami</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Bantuan</h4>
+            <ul class="mt-4 space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">FAQ</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Hubungi Kami</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white">Kebijakan Privasi</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold">Subscribe</h4>
+            <p class="mt-4 text-gray-400">Dapatkan info terbaru langsung di email Anda.</p>
+            <div class="mt-4 flex">
+              <input type="email" placeholder="Email Anda" class="w-full bg-gray-700 text-white px-4 py-2 rounded-l-md focus:outline-none" />
+              <button class="bg-santri-hub-teal text-white px-4 py-2 rounded-r-md hover:bg-opacity-90">Kirim</button>
+            </div>
+          </div>
+        </div>
+        <div class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+          <p class="text-gray-400">&copy; 2025 Santri Hub. All rights reserved.</p>
+          <div class="flex space-x-4 mt-4 md:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Script untuk mobile menu
+      document.getElementById("menu-btn").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      // ---
+      // Accordion Eksklusif
+      // ---
+      document.addEventListener("DOMContentLoaded", () => {
+        const accordionItems = document.querySelectorAll("[data-accordion-item]");
+
+        accordionItems.forEach((item) => {
+          item.addEventListener("toggle", (event) => {
+            if (event.target.open) {
+              // Jika item ini dibuka
+              accordionItems.forEach((otherItem) => {
+                if (otherItem !== event.target && otherItem.open) {
+                  // Tutup item lain yang sedang terbuka
+                  otherItem.open = false;
+                }
+              });
+            }
+          });
+        });
+      });
+
+      // ---
+      // LOGIKA UTAMA: Cek Status, Tombol Panduan & Tombol Daftar
+      // ---
+      function checkMainPageStatus() {
+        // 1. KONFIGURASI TANGGAL & LINK
+        // -----------------------------------------------------------
+        // Tanggal pendaftaran (7 April - 11 Juni 2025)
+        const startDate = new Date("2025-04-07T00:00:00");
+        const endDate = new Date("2025-06-11T23:59:59");
+        
+        // Tentukan Link Tujuan
+        const linkPanduan = "https://unhas.ac.id/id/page/penerimaan-mahasiswa-baru"; // Ganti dengan link PDF/Halaman Panduan yang asli
+        const linkDaftar = "https://regpmb.unhas.ac.id";
+        
+        // Pilih tanggal hari ini untuk kondisi real
+        // const now = new Date(); 
+        
+        // UNTUK TESTING (Hapus komentar salah satu baris di bawah untuk cek tampilan):
+        // const now = new Date("2025-03-01T10:00:00"); // Test Status: SEGERA -> Tombol HILANG
+        // const now = new Date("2025-05-01T10:00:00"); // Test Status: BUKA   -> Tombol MUNCUL
+        const now = new Date("2025-07-01T10:00:00"); // Test Status: TUTUP  -> Tombol HILANG
+
+        // 2. LOGIKA PENENTUAN STATUS
+        // -----------------------------------------------------------
+        let status;
+        let statusText;
+        let statusColorClass;
+
+        if (now >= startDate && now <= endDate) {
+          status = "Buka";
+          statusText = "Buka";
+          statusColorClass = "bg-green-500"; // Warna hijau
+        } else if (now < startDate) {
+          status = "Segera";
+          statusText = "Segera";
+          statusColorClass = "bg-orange-500"; // Warna oranye
+        } else {
+          status = "Tutup";
+          statusText = "Tutup";
+          statusColorClass = "bg-red-500"; // Warna merah
+        }
+
+        // 3. UPDATE UI (Badge & Tombol)
+        // -----------------------------------------------------------
+        const badge = document.getElementById("status-badge");
+        const btnPanduan = document.getElementById("btn-panduan");
+        const btnDaftar = document.getElementById("btn-daftar");
+
+        // Update Badge
+        if (badge) {
+          badge.textContent = statusText;
+          badge.classList.remove("bg-red-500", "bg-green-500", "bg-orange-500");
+          badge.classList.add(statusColorClass);
+        }
+
+        // Update Tombol
+        const buttons = [btnPanduan, btnDaftar];
+        
+        buttons.forEach(btn => {
+            if (!btn) return; // Skip jika elemen tidak ditemukan
+
+            const targetLink = (btn.id === "btn-panduan") ? linkPanduan : linkDaftar;
+
+            if (status === "Buka") {
+                // === STATUS BUKA: TAMPILKAN TOMBOL ===
+                // Hapus class 'hidden' agar tombol muncul
+                btn.classList.remove("hidden");
+                
+                // Pastikan link aktif
+                btn.href = targetLink;
+                
+                // Reset style (jaga-jaga)
+                btn.classList.remove("opacity-50", "cursor-not-allowed", "pointer-events-none");
+                
+            } else {
+                // === STATUS TUTUP / SEGERA: HILANGKAN TOMBOL ===
+                // Tambah class 'hidden' agar tombol lenyap dari layout
+                btn.classList.add("hidden");
+            }
+        });
+      }
+
+      // Script untuk render kartu "Jalur Masuk Lainnya"
+      const jalurMasukOriginalData = [
+        {
+          nama: "Jalur Mandiri Afirmasi Disabilitas Unhas",
+          logo: "img/universitas/logo unhas.png",
+          tanggalMulai: "2025-04-01",
+          tanggalSelesai: "2025-12-31",
+          jalurMasuk: "Jalur Ujian",
+          singkatan: "UNHAS",
+          provinsi: "Sulawesi Selatan",
+          namaKampus: "Universitas Hasanuddin",
+        },
+        {
+          nama: "Seleksi Jalur tes UNPATTI",
+          logo: "img/universitas/logo unpatti.png",
+          tanggalMulai: "2025-08-25",
+          tanggalSelesai: "2025-11-30",
+          jalurMasuk: "Jalur Prestasi",
+          singkatan: "UNPATTI",
+          provinsi: "Maluku",
+          namaKampus: "Universitas Pattimura",
+        },
+        {
+          nama: "Seleksi Jalur Kemitraan UM",
+          logo: "img/Logo-Institut-Teknologi-Sepuluh-November-ITS.png",
+          tanggalMulai: "2025-03-12",
+          tanggalSelesai: "2025-04-12",
+          jalurMasuk: "Jalur Mandiri",
+          singkatan: "UM",
+          provinsi: "Jawa Timur",
+          namaKampus: "Universitas Negeri Malang",
+        },
+        {
+          nama: "Jalur Ketua OSIS IPB",
+          logo: "img/universitas/logo ipb.png",
+          tanggalMulai: "2025-09-01",
+          tanggalSelesai: "2025-11-30",
+          jalurMasuk: "Jalur Prestasi",
+          singkatan: "IPB",
+          provinsi: "Jawa Barat",
+          namaKampus: "Institut Pertanian Bogor",
+        },
+        {
+          nama: "Jalur Ketua OSIS IPB",
+          logo: "img/universitas/logo ipb.png",
+          tanggalMulai: "2025-09-01",
+          tanggalSelesai: "2025-11-30",
+          jalurMasuk: "Jalur Prestasi",
+          singkatan: "IPB",
+          provinsi: "Jawa Barat",
+          namaKampus: "Institut Pertanian Bogor",
+        },
+      ];
+
+      let currentFilteredData = [];
+
+      const jalurListContainer = document.getElementById("jalur-list");
+      const noResultsMessage = document.getElementById("no-results");
+
+      function renderJalurMasuk(data) {
+        jalurListContainer.innerHTML = "";
+        noResultsMessage.classList.add("hidden");
+
+        if (data.length === 0) {
+          noResultsMessage.classList.remove("hidden");
+          return;
+        }
+
+        data.forEach((jalur) => {
+          let statusBadge;
+          if (jalur.status === "Buka") {
+            statusBadge = `<div class="absolute top-0 left-0 bg-green-600 text-white text-[10px] font-bold px-2 py-1 rounded-br-xl z-10">BUKA</div>`;
+          } else if (jalur.status === "Segera") {
+            statusBadge = `<div class="absolute top-0 left-0 bg-orange-500 text-white text-[10px] font-bold px-2 py-1 rounded-br-xl z-10">SEGERA</div>`;
+          } else {
+            statusBadge = `<div class="absolute top-0 left-0 bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-br-xl z-10">TUTUP</div>`;
+          }
+
+          const card = `
+                <div class="relative bg-white rounded-2xl shadow-md overflow-hidden border border-gray-200 group hover:-translate-y-1.5 transition-all duration-300 hover:shadow-xl flex flex-col">
+                    ${statusBadge}
+                    <div class="absolute top-3 right-3 bg-white/80 backdrop-blur-sm text-gray-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm z-10">${jalur.singkatan}</div>
+                <div class="px-1.5 pt-1.5"> 
+                  <div class="relative h-48 bg-gray-100 flex items-center justify-center overflow-hidden p-6 rounded-tr-2xl rounded-tl-2xl"
+                       style="background-image: url('img/Universitas/Logo UMNU Kebumen.png');
+                                      background-size: cover; background-position: center;"> 
+                      
+                    <img class="max-h-full max-w-full object-contain  "
+                         src="${jalur.logo}" 
+                         alt="Logo ${jalur.namaKampus}" 
+                         onerror="this.onerror=null;this.src='';">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent"></div>
+                  </div>
+                  </div>
+                  
+                  <div class="px-4 pb-4 flex flex-col items-center flex-grow"> 
+                  
+                    <div class="flex justify-center w-full -mt-4 z-10">
+                        <span class="inline-block bg-santri-hub-teal text-white text-[10px] font-semibold px-2 py-1 rounded-bl-md rounded-tr-md shadow-md" >${jalur.jalurMasuk}</span>
+                    </div>
+                    
+                    <div class="flex justify-center items-center gap-x-3 text-xs flex-nowrap mt-3">
+                        
+                        <div class="flex items-center justify-center gap-1.5 text-gray-700 font-medium text-[11px] whitespace-nowrap" title="Tanggal Mulai">
+                            <i class="fa-solid fa-calendar-check text-green-600"></i> 
+                            <span>${new Date(jalur.tanggalMulai).toLocaleDateString("id-ID", {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                            })}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-center gap-1.5 text-gray-700 font-medium text-[11px] whitespace-nowrap" title="Tanggal Selesai">
+                            <i class="fa-solid fa-calendar-xmark text-red-600"></i>
+                            <span>${new Date(jalur.tanggalSelesai).toLocaleDateString("id-ID", {
+                              day: "numeric",
+                              month: "short",
+                              year: "numeric",
+                            })}</span>
+                        </div>
+                    </div>
+                  </div>
+                  
+                  
+                <div class="bg-santri-hub-light-teal text-white px-3 py-2 flex flex-col text-center rounded-b-2xl min-h-[40px] mt-auto flex-grow justify-center">
+                  <h3 class="font-bold text-[14px] leading-tight " title="${jalur.nama}">
+                    ${jalur.nama}
+                  </h3>
+                </div>
+
+              </div>
+              `;
+          jalurListContainer.innerHTML += card;
+        });
+      }
+
+      function processAndRenderData() {
+        const now = new Date();
+
+        let processedData = jalurMasukOriginalData.map((item) => {
+          const startDate = new Date(item.tanggalMulai);
+          const endDate = new Date(item.tanggalSelesai);
+          endDate.setHours(23, 59, 59, 999);
+
+          let status;
+          if (now >= startDate && now <= endDate) {
+            status = "Buka";
+          } else if (now < startDate) {
+            status = "Segera";
+          } else {
+            status = "Tutup";
+          }
+          return {
+            ...item,
+            status,
+            startDateObj: startDate,
+            endDateObj: endDate,
+          };
+        });
+
+        const statusOrder = { Buka: 1, Segera: 2, Tutup: 3 };
+        processedData.sort((a, b) => {
+          if (statusOrder[a.status] !== statusOrder[b.status]) {
+            return statusOrder[a.status] - statusOrder[b.status];
+          }
+          if (a.status === "Buka") return a.endDateObj - b.endDateObj;
+          if (a.status === "Segera") return a.startDateObj - b.startDateObj;
+          return b.endDateObj - a.endDateObj;
+        });
+
+        currentFilteredData = processedData;
+
+        renderJalurMasuk(currentFilteredData);
+      }
+
+      // Memanggil fungsi untuk render kartu "Jalur Masuk Lainnya"
+      processAndRenderData();
+
+      // Memanggil fungsi untuk cek status halaman utama
+      checkMainPageStatus();
+    </script>
+  </body>
+</html>

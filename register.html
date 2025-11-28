@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Santri Hub Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+        /* Definisikan warna kustom untuk digunakan di Tailwind jika diperlukan */
+        .bg-santri-hub-dark {
+            background-color: #00505a;
+        }
+        /* Animasi Kustom */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Kelas Helper untuk Animasi dengan Delay */
+        .animated-item {
+            opacity: 0; /* Mulai dari tidak terlihat */
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+        
+        /* Sembunyikan scrollbar untuk dropdown kustom */
+        #kampusDropdown::-webkit-scrollbar,
+        #fakultasDropdown::-webkit-scrollbar,
+        #jurusanDropdown::-webkit-scrollbar {
+            width: 6px;
+        }
+        #kampusDropdown::-webkit-scrollbar-track,
+        #fakultasDropdown::-webkit-scrollbar-track,
+        #jurusanDropdown::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        #kampusDropdown::-webkit-scrollbar-thumb,
+        #fakultasDropdown::-webkit-scrollbar-thumb,
+        #jurusanDropdown::-webkit-scrollbar-thumb {
+            background: #c5c5c5;
+            border-radius: 10px;
+        }
+        #kampusDropdown::-webkit-scrollbar-thumb:hover,
+        #fakultasDropdown::-webkit-scrollbar-thumb:hover,
+        #jurusanDropdown::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="flex min-h-screen">
+      <!-- Kolom Kiri (Info Panel) -->
+      <div id="info-column" class="bg-[#00505A] info-panel-bg hidden lg:block lg:w-1/2 text-white p-12 xl:p-16">
+        <div class="h-full max-w-lg mx-auto">
+          <div class="mb-12 flex flex-col items-start text-left">
+            <img src="img/logo santri hub.png" class="w-40 rounded-full" alt="Logo Santri Hub" onerror="this.src='https://placehold.co/150x150?text=Logo';">
+            <h1 class="text-2xl xl:text-3xl font-bold leading-tight mt-6">SantriHub Siap Mendampingi Santri Masuk Kampus Favorit</h1>
+            <p class="mt-1 text-md text-[#E0F2F1]">Mari Bergabung dengan SantriHub</p>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-graduation-cap text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">01. Konsultasi Kampus & Jurusan Impian</h3>
+                <p class="text-sm text-[#E0F2F1]">Dapatkan rekomendasi kampus dan jurusan sesuai impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-book-open-reader text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">02. Bimbingan Belajar & Try Out</h3>
+                <p class="text-sm text-[#E0F2F1]">Akses ratusan video kelas dan latihan soal intensif.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-users text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">03. SantriHub Community</h3>
+                <p class="text-sm text-[#E0F2F1]">Terhubung dengan jaringan santri dan alumni se-Indonesia.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-award text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">04. Konsultasi Beasiswa</h3>
+                <p class="text-sm text-[#E0F2F1]">Panduan lengkap mendapatkan beasiswa impianmu.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0 pt-1">
+                <i class="fa-solid fa-flask-vial text-2xl text-[#00A8A8] w-8 text-center"></i>
+              </div>
+              <div>
+                <h3 class="text-2lg font-semibold">05. Konsultasi Riset</h3>
+                <p class="text-sm text-[#E0F2F1]">Bimbingan untuk karya ilmiah dan proyek penelitian.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan (Form Registrasi) -->
+      <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 overflow-y-auto">
+        <div class="w-full max-w-md">
+          <div class="animated-item mb-6 flex items-center lg:justify-start justify-center">
+            <img class="w-24" src="img/logo santri hub.png" alt="Logo Santri Hub" onerror="this.style.display='none'"/>
+            <!-- Fallback Text if image missing -->
+            <h2 class="text-2xl font-bold text-[#00505a] ml-2 lg:hidden">SantriHub</h2>
+          </div>
+
+          <div class="text-center lg:text-left mb-4">
+            <h1 class="animated-item text-3xl font-bold text-gray-800">Daftar Akun ke Santri Hub</h1>
+            <p class="animated-item text-sm text-gray-500 mt-2">Lengkapi data diri Anda untuk menyelesaikan pendaftaran.</p>
+          </div>
+
+          <div class="animated-item mb-6 w-full p-3.5 border border-gray-200 rounded-lg bg-gray-50 flex items-center gap-3">
+            <div class="flex-shrink-0 w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-semibold">
+                <i class="fa-solid fa-user text-lg"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800">Nama dari Google</p>
+              <p class="text-sm text-gray-500">email.google@gmail.com</p>
+            </div>
+          </div>
+
+
+<form id="registrationForm" class="space-y-4">
+    <!-- FIELD NAMA -->
+    <div class="animated-item">
+        <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-1">Nama Lengkap</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fa-solid fa-user text-gray-400 w-5"></i>
+            </span>
+            <input type="text" id="fullName" name="fullName" value="" placeholder="Masukkan nama lengkap" required
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow">
+        </div>
+    </div>
+
+    <!-- FIELD EMAIL -->
+    <div class="animated-item">
+        <label for="email" class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i class="fa-solid fa-envelope text-gray-400 w-5"></i>
+            </span>
+            <input type="email" id="email" name="email" value="email.google@gmail.com" required readonly
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg bg-gray-100 cursor-not-allowed">
+        </div>
+    </div>
+
+    <!-- FIELD PROVINSI -->
+    <div class="animated-item">
+        <label for="provinsi" class="block text-sm font-semibold text-gray-700 mb-1">Provinsi</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+               <i class="fa-solid fa-map text-gray-400 w-5"></i>
+            </span>
+            <select id="provinsi" name="provinsi" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih Provinsi</option>
+                <option value="DI Yogyakarta">DI Yogyakarta</option>
+                <option value="Jawa Barat">Jawa Barat</option>
+                <option value="Aceh">Aceh</option>
+                <option value="Sumatera Barat">Sumatera Barat</option>
+                <option value="Sumatera Utara">Sumatera Utara</option>
+                <option value="Riau">Riau</option>
+                <option value="Jambi">Jambi</option>
+                <option value="Lampung">Lampung</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+    
+    <!-- FIELD JENJANG -->
+    <div class="animated-item">
+        <label for="jenjang" class="block text-sm font-semibold text-gray-700 mb-1">Jenjang Pendidikan</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-user-graduate text-gray-400 w-5"></i>
+            </span>
+            <select id="jenjang" name="jenjang" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow appearance-none bg-white">
+                <option value="" disabled selected>Pilih jenjang pendidikan</option>
+                <option value="SD">SD</option>
+                <option value="SMP">SMP</option>
+                <option value="SMA">SMA</option>
+                <option value="D1">D1</option>
+                <option value="D2">D2</option>
+                <option value="D3">D3</option>
+                <option value="D4">D4</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+                <option value="S3">S3</option>
+                <option value="Tidak ada">Tidak Ada</option>
+                <option value="Profesi/Spesialis">Profesi/Spesialis</option>
+            </select>
+            <span class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+        </div>
+    </div>
+
+    <!-- FIELD KAMPUS DINAMIS (Z-30) -->
+    <div class="animated-item relative z-30">
+        <label for="kampusSearch" id="kampusLabel" class="block text-sm font-semibold text-gray-700 mb-1">Kampus</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                <i id="kampusIcon" class="fa-solid fa-university text-gray-400 w-5"></i>
+            </span>
+            
+            <input type="text" id="kampusSearch" name="kampusSearch" placeholder="Cari dan pilih kampus" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow bg-white" autocomplete="off" disabled>
+            
+            <input type="hidden" id="kampus" name="kampus" required>
+            
+            <span id="kampusDropdownArrow" class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+
+            <div id="kampusDropdown" class="hidden absolute z-50 w-full bg-white border border-gray-300 rounded-lg mt-1 max-h-60 overflow-y-auto shadow-lg">
+                <!-- Opsi akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FIELD FAKULTAS (Z-20) -->
+    <div id="fakultasContainer" class="animated-item relative z-20">
+        <label for="fakultasSearch" class="block text-sm font-semibold text-gray-700 mb-1">Fakultas</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-building-columns text-gray-400 w-5"></i>
+            </span>
+            
+            <input type="text" id="fakultasSearch" name="fakultasSearch" placeholder="Cari dan pilih fakultas" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow bg-white" autocomplete="off">
+            
+            <input type="hidden" id="fakultas" name="fakultas" required>
+            
+            <span id="fakultasDropdownArrow" class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+
+            <div id="fakultasDropdown" class="hidden absolute z-40 w-full bg-white border border-gray-300 rounded-lg mt-1 max-h-60 overflow-y-auto shadow-lg">
+                <!-- Opsi akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- BARU: FIELD JURUSAN (Z-10) -->
+    <div id="jurusanContainer" class="animated-item relative z-10">
+        <label for="jurusanSearch" class="block text-sm font-semibold text-gray-700 mb-1">Jurusan / Program Studi</label>
+        <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                <i class="fa-solid fa-book text-gray-400 w-5"></i>
+            </span>
+            
+            <input type="text" id="jurusanSearch" name="jurusanSearch" placeholder="Cari dan pilih jurusan" required
+                class="w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00505a] transition-shadow bg-white" autocomplete="off">
+            
+            <input type="hidden" id="jurusan" name="jurusan" required>
+            
+            <span id="jurusanDropdownArrow" class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                <i class="fa-solid fa-chevron-down text-gray-400 h-5"></i>
+            </span>
+
+            <div id="jurusanDropdown" class="hidden absolute z-30 w-full bg-white border border-gray-300 rounded-lg mt-1 max-h-60 overflow-y-auto shadow-lg">
+                <!-- Opsi akan di-generate oleh JavaScript -->
+            </div>
+        </div>
+    </div>
+    <!-- AKHIR FIELD JURUSAN -->
+
+    <div class="animated-item pt-2 relative z-0">
+        <button type="submit"
+            class="w-full bg-[#00505a] text-white font-bold py-3 px-4 rounded-lg hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] transition-all duration-300 ease-in-out transform hover:scale-[1.02]">
+            Daftar Sekarang
+        </button>
+    </div>
+</form> </div>
+</div>
+
+    <div id="successModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 transition-opacity duration-300 opacity-0">
+      <div class="bg-white rounded-lg shadow-xl p-8 max-w-sm mx-auto text-center transform transition-all scale-95 opacity-0" id="modal-content">
+          <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
+              <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+              </svg>
+          </div>
+          <h3 class="text-lg leading-6 font-medium text-gray-900 mt-4">Pendaftaran Berhasil!</h3>
+          <div class="mt-2 px-7 py-3">
+              <p class="text-sm text-gray-500">Akun Anda telah berhasil dibuat. Anda akan diarahkan ke halaman login.</p>
+          </div>
+          <div class="mt-4">
+              <button id="closeModal" type="button" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-[#00505a] text-base font-medium text-white hover:bg-[#003d45] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#00505a] sm:text-sm">
+                  Lanjutkan
+              </button>
+          </div>
+      </div>
+    </div>
+
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          // Animation logic
+          const itemsToAnimate = document.querySelectorAll(".animated-item");
+          const infoColumn = document.getElementById("info-column"); 
+
+          if (infoColumn) {
+              infoColumn.style.opacity = "0";
+              setTimeout(() => {
+                  infoColumn.style.transition = "opacity 0.7s ease-out";
+                  infoColumn.style.opacity = "1";
+              }, 100);
+          }
+
+          itemsToAnimate.forEach((item, index) => {
+              item.style.animationDelay = `${index * 100 + 300}ms`;
+              item.classList.add("animate-fade-in-up");
+          });
+
+          setTimeout(() => {
+              document.body.style.overflow = "auto";
+          }, 1000);
+          
+          
+          // --- LOGIKA BARU UNTUK FORM DINAMIS ---
+
+          // 1. Data Sumber
+          const campusList = [
+              { value: "ITB", text: "Institut Teknologi Bandung (ITB)" },
+              { value: "UPI", text: "Universitas Pendidikan Indonesia (UPI)" },
+              { value: "TELKOM", text: "Universitas Telkom (TEL-U)" },
+              { value: "UGM", text: "Universitas Gadjah Mada (UGM)" },
+              { value: "UNHAS", text: "Universitas Hasanuddin (UNHAS)" },
+              { value: "UNLA", text: "Universitas Langlangbuana (UNLA)" },
+              { value: "UNILA", text: "Universitas Lampung (UNILA)" },
+              { value: "UNRI", text: "Universitas Riau (UNRI)" },
+              { value: "UNAND", text: "Universitas Andalas (UNAND)" },
+              { value: "UIN", text: "Universitas Islam Negeri (UIN)" },
+              { value: "UI", text: "Universitas Indonesia (UI)" },
+              { value: "IPB", text: "Institut Pertanian Bogor (IPB)" },
+              { value: "UNPAD", text: "Universitas Padjadjaran (UNPAD)" },
+              { value: "UNAIR", text: "Universitas Airlangga (UNAIR)" },
+              { value: "ITS", text: "Institut Teknologi Sepuluh Nopember (ITS)" }
+          ];
+
+          const facultyList = [
+              { value: "teknik", text: "Fakultas Teknik" },
+              { value: "ekonomi", text: "Fakultas Ekonomi dan Bisnis" },
+              { value: "mipa", text: "Fakultas MIPA" },
+              { value: "hukum", text: "Fakultas Hukum" },
+              { value: "kedokteran", text: "Fakultas Kedokteran" },
+              { value: "ilmu_sosial", text: "Fakultas Ilmu Sosial dan Ilmu Politik" },
+              { value: "ilmu_budaya", text: "Fakultas Ilmu Budaya" },
+              { value: "psikologi", text: "Fakultas Psikologi" },
+              { value: "pertanian", text: "Fakultas Pertanian" },
+              { value: "peternakan", text: "Fakultas Peternakan" },
+              { value: "kehutanan", text: "Fakultas Kehutanan" },
+              { value: "lainnya", text: "Lainnya" }
+          ];
+
+          // BARU: Data Sumber Jurusan
+          const majorList = [
+              { value: "informatika", text: "Teknik Informatika" },
+              { value: "sipil", text: "Teknik Sipil" },
+              { value: "mesin", text: "Teknik Mesin" },
+              { value: "industri", text: "Teknik Industri" },
+              { value: "akuntansi", text: "Akuntansi" },
+              { value: "manajemen", text: "Manajemen" },
+              { value: "hukum", text: "Ilmu Hukum" },
+              { value: "kedokteran_umum", text: "Kedokteran Umum" },
+              { value: "psikologi", text: "Psikologi" },
+              { value: "komunikasi", text: "Ilmu Komunikasi" },
+              { value: "hi", text: "Hubungan Internasional" },
+              { value: "sastra_inggris", text: "Sastra Inggris" },
+              { value: "sastra_jepang", text: "Sastra Jepang" },
+              { value: "dkv", text: "Desain Komunikasi Visual" },
+              { value: "farmasi", text: "Farmasi" },
+              { value: "matematika", text: "Matematika" },
+              { value: "biologi", text: "Biologi" },
+              { value: "fisika", text: "Fisika" },
+              { value: "kimia", text: "Kimia" }
+          ];
+
+
+          // 2. Dapatkan Elemen-elemen
+          const jenjangSelect = document.getElementById('jenjang');
+          const kampusLabel = document.getElementById('kampusLabel');
+          const kampusIcon = document.getElementById('kampusIcon');
+          const kampusSearchInput = document.getElementById('kampusSearch');
+          const kampusHiddenInput = document.getElementById('kampus');
+          const kampusDropdownArrow = document.getElementById('kampusDropdownArrow');
+          const kampusDropdown = document.getElementById('kampusDropdown');
+
+          // Elemen Fakultas
+          const fakultasContainer = document.getElementById('fakultasContainer');
+          const fakultasSearchInput = document.getElementById('fakultasSearch');
+          const fakultasHiddenInput = document.getElementById('fakultas');
+          const fakultasDropdown = document.getElementById('fakultasDropdown');
+
+          // BARU: Elemen Jurusan
+          const jurusanContainer = document.getElementById('jurusanContainer');
+          const jurusanSearchInput = document.getElementById('jurusanSearch');
+          const jurusanHiddenInput = document.getElementById('jurusan');
+          const jurusanDropdown = document.getElementById('jurusanDropdown');
+
+          // 3. Simpan state awal
+          const originalKampusLabel = "Kampus";
+          const originalKampusIcon = "fa-university";
+          const originalKampusPlaceholder = "Cari dan pilih kampus";
+
+          // --- Fungsi untuk mengisi dropdown (Generic) ---
+          function populateDropdown(list, dropdown, searchInput, hiddenInput, filter = '') {
+              dropdown.innerHTML = '';
+              const filteredList = list.filter(item => 
+                  item.text.toLowerCase().includes(filter.toLowerCase())
+              );
+
+              if (filteredList.length === 0) {
+                  dropdown.innerHTML = `<div class="p-2.5 text-gray-500">Tidak ada hasil</div>`;
+                  return;
+              }
+
+              filteredList.forEach(item => {
+                  const optionDiv = document.createElement('div');
+                  optionDiv.className = 'p-2.5 hover:bg-gray-100 cursor-pointer text-sm';
+                  optionDiv.textContent = item.text;
+                  optionDiv.dataset.value = item.value;
+                  
+                  // Gunakan mousedown agar event ter-trigger sebelum blur
+                  optionDiv.addEventListener('mousedown', (e) => { 
+                      e.preventDefault();
+                      searchInput.value = item.text;
+                      hiddenInput.value = item.value;
+                      dropdown.classList.add('hidden');
+                      hiddenInput.dispatchEvent(new Event('input', { bubbles: true }));
+                  });
+                  dropdown.appendChild(optionDiv);
+              });
+          }
+
+          // --- Event Handlers Kampus ---
+          function onKampusSearchFocus() {
+              populateDropdown(campusList, kampusDropdown, kampusSearchInput, kampusHiddenInput, kampusSearchInput.value);
+              kampusDropdown.classList.remove('hidden');
+          }
+          function onKampusSearchInput() {
+              populateDropdown(campusList, kampusDropdown, kampusSearchInput, kampusHiddenInput, kampusSearchInput.value);
+              kampusDropdown.classList.remove('hidden');
+              kampusHiddenInput.value = '';
+          }
+          function onKampusSearchBlur() {
+              setTimeout(() => {
+                  kampusDropdown.classList.add('hidden');
+                  const match = campusList.find(c => c.text.toLowerCase() === kampusSearchInput.value.toLowerCase());
+                  if (match) {
+                       kampusSearchInput.value = match.text; 
+                       kampusHiddenInput.value = match.value;
+                  } else {
+                        const jenjangValue = jenjangSelect.value;
+                        if (!["SD", "SMP", "SMA"].includes(jenjangValue)) {
+                          kampusSearchInput.value = '';
+                          kampusHiddenInput.value = '';
+                        }
+                  }
+              }, 200);
+          }
+
+          // --- Event Handlers Fakultas ---
+          function onFakultasSearchFocus() {
+              populateDropdown(facultyList, fakultasDropdown, fakultasSearchInput, fakultasHiddenInput, fakultasSearchInput.value);
+              fakultasDropdown.classList.remove('hidden');
+          }
+          function onFakultasSearchInput() {
+              populateDropdown(facultyList, fakultasDropdown, fakultasSearchInput, fakultasHiddenInput, fakultasSearchInput.value);
+              fakultasDropdown.classList.remove('hidden');
+              fakultasHiddenInput.value = '';
+          }
+          function onFakultasSearchBlur() {
+              setTimeout(() => {
+                  fakultasDropdown.classList.add('hidden');
+                  const match = facultyList.find(f => f.text.toLowerCase() === fakultasSearchInput.value.toLowerCase());
+                  if (match) {
+                        fakultasSearchInput.value = match.text; 
+                        fakultasHiddenInput.value = match.value;
+                  } else {
+                        fakultasSearchInput.value = '';
+                        fakultasHiddenInput.value = '';
+                  }
+              }, 200);
+          }
+
+          // BARU: Event Handlers Jurusan
+          function onJurusanSearchFocus() {
+              populateDropdown(majorList, jurusanDropdown, jurusanSearchInput, jurusanHiddenInput, jurusanSearchInput.value);
+              jurusanDropdown.classList.remove('hidden');
+          }
+          function onJurusanSearchInput() {
+              populateDropdown(majorList, jurusanDropdown, jurusanSearchInput, jurusanHiddenInput, jurusanSearchInput.value);
+              jurusanDropdown.classList.remove('hidden');
+              jurusanHiddenInput.value = '';
+          }
+          function onJurusanSearchBlur() {
+              setTimeout(() => {
+                  jurusanDropdown.classList.add('hidden');
+                  const match = majorList.find(m => m.text.toLowerCase() === jurusanSearchInput.value.toLowerCase());
+                  if (match) {
+                        jurusanSearchInput.value = match.text; 
+                        jurusanHiddenInput.value = match.value;
+                  } else {
+                        jurusanSearchInput.value = '';
+                        jurusanHiddenInput.value = '';
+                  }
+              }, 200);
+          }
+
+
+          // --- Event Handler untuk Mode Input Manual (SD/SMP/SMA) ---
+          function onKampusManualInput() {
+              kampusHiddenInput.value = kampusSearchInput.value;
+          }
+
+          // --- Fungsi utama pengubah state ---
+          function updateKampusField() {
+              const selectedJenjang = jenjangSelect.value;
+              
+              // Aktifkan input
+              kampusSearchInput.disabled = false;
+              
+              // Hapus nilai sebelumnya
+              kampusSearchInput.value = '';
+              kampusHiddenInput.value = '';
+              
+              // Reset Listeners
+              kampusSearchInput.removeEventListener('focus', onKampusSearchFocus);
+              kampusSearchInput.removeEventListener('input', onKampusSearchInput);
+              kampusSearchInput.removeEventListener('blur', onKampusSearchBlur);
+              kampusSearchInput.removeEventListener('input', onKampusManualInput);
+              
+              const isSchool = ["SD", "SMP", "SMA"].includes(selectedJenjang);
+              
+              // --- LOGIKA VISIBILITAS FAKULTAS & JURUSAN ---
+              // Perilaku disamakan: Muncul default, sembunyi HANYA jika SD/SMP/SMA
+              if (isSchool) {
+                  // Sembunyikan Fakultas
+                  fakultasContainer.classList.add('hidden');
+                  fakultasSearchInput.removeAttribute('required');
+                  fakultasHiddenInput.removeAttribute('required');
+                  fakultasSearchInput.value = '';
+                  fakultasHiddenInput.value = '';
+
+                  // Sembunyikan Jurusan
+                  jurusanContainer.classList.add('hidden');
+                  jurusanSearchInput.removeAttribute('required');
+                  jurusanHiddenInput.removeAttribute('required');
+                  jurusanSearchInput.value = '';
+                  jurusanHiddenInput.value = '';
+              } else {
+                  // Tampilkan Fakultas
+                  fakultasContainer.classList.remove('hidden');
+                  fakultasSearchInput.setAttribute('required', '');
+                  fakultasHiddenInput.setAttribute('required', '');
+
+                  // Tampilkan Jurusan
+                  jurusanContainer.classList.remove('hidden');
+                  jurusanSearchInput.setAttribute('required', '');
+                  jurusanHiddenInput.setAttribute('required', '');
+              }
+
+              if (isSchool) {
+                  // --- MODE: Input Teks Manual (Sekolah) ---
+                  kampusLabel.textContent = "Nama Sekolah";
+                  kampusIcon.className = "fa-solid fa-school text-gray-400 w-5";
+                  kampusSearchInput.placeholder = "Masukkan nama sekolah";
+                  kampusDropdownArrow.classList.add('hidden');
+                  kampusDropdown.classList.add('hidden');
+                  
+                  kampusSearchInput.addEventListener('input', onKampusManualInput);
+                  
+              } else if (selectedJenjang) {
+                  // --- MODE: Dropdown dengan Pencarian (Kampus) ---
+                  kampusLabel.textContent = originalKampusLabel;
+                  kampusIcon.className = `fa-solid ${originalKampusIcon} text-gray-400 w-5`;
+                  kampusSearchInput.placeholder = originalKampusPlaceholder;
+                  kampusDropdownArrow.classList.remove('hidden');
+
+                  kampusSearchInput.addEventListener('focus', onKampusSearchFocus);
+                  kampusSearchInput.addEventListener('input', onKampusSearchInput);
+                  kampusSearchInput.addEventListener('blur', onKampusSearchBlur);
+              } else {
+                  // --- MODE: Belum dipilih ---
+                  kampusLabel.textContent = originalKampusLabel;
+                  kampusIcon.className = `fa-solid ${originalKampusIcon} text-gray-400 w-5`;
+                  kampusSearchInput.placeholder = "Pilih jenjang terlebih dahulu";
+                  kampusSearchInput.disabled = true;
+                  kampusDropdownArrow.classList.remove('hidden');
+              }
+          }
+
+          // Listeners
+          if (jenjangSelect) {
+              jenjangSelect.addEventListener('change', updateKampusField);
+          }
+          
+          // Initial Call
+          updateKampusField(); 
+
+          // Listeners Fakultas
+          if (fakultasSearchInput) {
+              fakultasSearchInput.addEventListener('focus', onFakultasSearchFocus);
+              fakultasSearchInput.addEventListener('input', onFakultasSearchInput);
+              fakultasSearchInput.addEventListener('blur', onFakultasSearchBlur);
+          }
+
+          // BARU: Listeners Jurusan
+          if (jurusanSearchInput) {
+              jurusanSearchInput.addEventListener('focus', onJurusanSearchFocus);
+              jurusanSearchInput.addEventListener('input', onJurusanSearchInput);
+              jurusanSearchInput.addEventListener('blur', onJurusanSearchBlur);
+          }
+
+
+          // Form logic (Existing)
+          const form = document.getElementById('registrationForm')
+          const successModal = document.getElementById('successModal');
+          const modalContent = document.getElementById('modal-content');
+          const closeModalBtn = document.getElementById('closeModal');
+
+          if (form) {
+              form.addEventListener('submit', function(event) {
+                  event.preventDefault(); 
+                  showModal();
+              });
+          }
+
+          // Modal logic
+          function showModal() {
+              if (successModal && modalContent) {
+                  successModal.classList.remove('hidden');
+                  setTimeout(() => {
+                      successModal.classList.add('opacity-100');
+                      modalContent.classList.remove('scale-95', 'opacity-0');
+                      modalContent.classList.add('scale-100', 'opacity-100');
+                  }, 10);
+              }
+          }
+
+          function hideModal() {
+              if (successModal && modalContent) {
+                  modalContent.classList.remove('scale-100', 'opacity-100');
+                  modalContent.classList.add('scale-95', 'opacity-0');
+                  successModal.classList.remove('opacity-100');
+                  setTimeout(() => {
+                      successModal.classList.add('hidden');
+                      window.location.href = 'login.html';
+                  }, 300);
+              }
+          }
+
+          if (closeModalBtn) {
+              closeModalBtn.addEventListener('click', hideModal);
+          }
+          if (successModal) {
+              successModal.addEventListener('click', (event) => {
+                  if (event.target === successModal) {
+                      hideModal();
+                  }
+              });
+          }
+      });
+    </script>
+</body>
+</html>
